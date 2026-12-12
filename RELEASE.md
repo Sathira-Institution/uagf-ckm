@@ -57,16 +57,21 @@ W2-B `test-results.txt` cited above.
 1. From the source root in the configured environment, run
    `python tests/run_release_preparation.py`. It uses isolated preparation fixtures.
    Require exit 0 and inspect its assertions; this is separate from E2E.
-2. Follow the complete [isolated verification sequence](docs/GUIDE.md#alpha-verification-without-make):
-   validate the copied release base, migrate into isolated staging, then run
-   `tests/run_e2e.py` with the release base, ledger, migration report, and committed
-   baselines. Keep reports outside the source checkout. Migration must precede E2E.
-   The migrated E2E dataset is separate from the copied preparation snapshot, so those E2E results do not automatically validate that specific snapshot.
-3. Run all four explicit render commands in that sequence: `registry-doc`,
+2. Follow the [isolated verification sequence](docs/GUIDE.md#alpha-verification-without-make)
+   on the pinned source revision: validate the copied release base, then run E2E
+   against the committed overlay, ledger, committed migration report and baselines.
+   Keep reports outside the source checkout. This verifies a temporary merged
+   view; it does not verify the overlay-only output of technical preparation.
+3. If evaluating reproducibility from legacy inputs, use the
+   [separate migration diagnostic](docs/GUIDE.md#replay-migration-separately-diagnostic)
+   with its own new overlay and report. The fresh overlay does not match the
+   committed JSON-LD baseline. Preserve the failure for investigation; do not use
+   the diagnostic outputs to replace the committed overlay or baselines.
+4. Run all four explicit render commands in that sequence: `registry-doc`,
    `registry-json`, `registry-jsonld`, and `registry-ai-context` (UGR-15 scope).
    Preserve outputs and loss manifests. These standalone renders use the release
    base; E2E uses a temporary merged release-plus-overlay view.
-4. Inspect exit codes and reports. Apply FAIL-CLOSED interpretation: unknown or
+5. Inspect exit codes and reports. Apply FAIL-CLOSED interpretation: unknown or
    failed implemented gates cannot authorize a PASS. A scoped technical PASS cannot
    authorize institutional publication. Preserve evidence for separate Founder review.
 
@@ -78,5 +83,9 @@ E2E's five normal gates do not establish full G1–G11 coverage; it does not per
 migration, release-hash verification, red/green fixture execution, or an audit of
 arbitrary generated-file edits. See [runner scope](README.md#4-what-the-runner-checks).
 
-**Verification ≠ Compliance Certification.** This document makes no claim of
-production readiness or governance ratification; see [FINAL_READINESS.md](FINAL_READINESS.md).
+UAGF provides verification infrastructure. Verification is not compliance certification.
+Organizational applicability and legal compliance remain the responsibility of the user
+and their qualified advisors.
+
+This document makes no claim of production readiness or governance ratification;
+see [FINAL_READINESS.md](FINAL_READINESS.md).

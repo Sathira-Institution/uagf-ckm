@@ -5,6 +5,12 @@
 **Commits:** `15520e3`, `c67ea5a`, `6ee2ba0`  
 **Evidence Base:** CI Run #9 (Timestamp: 2026-08-18T08:25 UTC)
 
+> **Historical report, not current readiness or ratification evidence.** Its closure
+> statements are retained as recorded. For the current scope and limitations, see
+> [Alpha readiness evidence](../FINAL_READINESS.md) and the [operator guide](GUIDE.md).
+> Use the [Founder ledger](../governance/UFD_Decisions_Ledger.yaml) for recorded
+> decision scope; this report does not resolve outstanding decisions.
+
 ---
 
 ## 1. Executive Summary
