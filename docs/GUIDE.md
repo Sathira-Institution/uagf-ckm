@@ -99,15 +99,23 @@ python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifes
 python tests/run_e2e.py --ckm ckm-staging-fresh --release-base ckm-2.0.0-alpha --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/fresh_migration_report.json --baseline-dir generated/baseline --out-summary reports/fresh_migration_e2e.json
 ```
 
-At base `368ac15`, this fresh-view comparison fails: lifecycle values from the
-newly migrated overlay differ from the committed JSON-LD baseline. That failure
-is not a failure of the separate committed-view check and is not a reason to
-overwrite baselines, promote source records or broaden an exception without review.
+At base `368ac15`, the committed overlay contains 25 objects; a fresh migration
+generates 57. The fresh overlay takes precedence on matching paths, so it can
+replace fields from the release base that the committed overlay leaves intact.
+The fresh-view E2E comparison fails against the committed JSON-LD baseline.
+The rendered comparison is not a full source-object comparison: domain concern
+statements, authority fields and external-reference metadata can differ even
+where a rendered profile does not report those fields. The committed-view PASS
+does not establish equivalence to fresh migration. Preserve the failure without
+overwriting baselines, promoting records or broadening a governance exception.
 See the [overlay semantics](validation-merge-semantics.md).
 
 
-**Verification ≠ Compliance Certification.** A PASS is bounded by the
-[implemented runner checks](../README.md#4-what-the-runner-checks); it does not
+UAGF provides verification infrastructure. Verification is not compliance certification.
+Organizational applicability and legal compliance remain the responsibility of the user
+and their qualified advisors.
+
+A PASS is bounded by the [implemented runner checks](../README.md#4-what-the-runner-checks); it does not
 establish full G1–G11 coverage, release hash verification, red/green fixture
 execution, or rejection of arbitrary generated-file edits. Authority remains with
 the [authority contract](authority-contract.md) and Founder decisions. F-414 remains
