@@ -4,9 +4,13 @@ Reads the WP-005 manifest as configuration. Transforms are mechanical only (M-1/
 verbatim | trim | split | parse_int_id | casefold_token | parse_numbered_list | parse_sources.
 Violations are FLAGGED (TO_VERIFY / CONFLICT / REJECTED) — never silently corrected.
 """
-import sys, os, re, json, hashlib, argparse, datetime
+import sys, os, re, json, hashlib, argparse, datetime, shutil, tempfile
+from pathlib import Path
 import yaml
-from strict_yaml import load_yaml_file
+from reconcile_ckm import (
+    DISCLAIMER, ReconciliationError, check_preconditions, compare,
+    load_dataset, load_mapping, safe_outputs, write_new,
+)
 
 TODAY = "2026-07-28"
 
@@ -48,7 +52,7 @@ REQTYPE = {"legal": "legal", "standard": "standard", "principle": "principle",
            "guideline": "guideline", "best practice": "best-practice"}
 
 def sha256(p):
-    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def clean(s):
     return re.sub(r"\s+", " ", s.replace("**", "").strip())
@@ -190,44 +194,44 @@ def transform(rec, valid_ids, refs, disp):
     obj["provenance"] = prov
     return obj
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--legacy", default="legacy/UAGF-002_v1.0_source.md")
-    ap.add_argument("--manifest", default="manifest.yaml")
-    ap.add_argument("--cv-dir", default="ckm/cv")
-    ap.add_argument("--out", default="ckm-staging")
-    ap.add_argument("--report", default="reports/migration_report.json")
-    ap.add_argument("--batch-b", default="batch-b", help="dir of Founder-activated Batch B objects")
-    a = ap.parse_args()
-    manifest = load_yaml_file(a.manifest)
-    report = {"runner": "uagf-migration-runner/0.1", "manifest_id": manifest["manifest"]["id"],
+def generate_candidate(a, manifest, output):
+    """Mechanical replay into an isolated, disposable directory only."""
+    report = {"runner": "uagf-migration-runner/0.2", "manifest_id": manifest["manifest"]["id"],
               "pipeline": "WP-005 S1-S7 (S5 identification-only; D-06 verification pending)",
               "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
               "source_hash_sha256": sha256(a.legacy), "batches": {}}
     disp = []
     records, domains = parse_legacy(a.legacy, report)
-    valid_ids = {f"UGR-{int(re.search(r'(\d+)', r['_fields'].get('UGR ID', r['_legacy_id'])).group(1))}"
-                 for r in records}
+    legacy_ids = [f"UGR-{int(re.search(r'(\d+)', r['_fields'].get('UGR ID', r['_legacy_id'])).group(1))}"
+                  for r in records]
+    if len(legacy_ids) != len(set(legacy_ids)):
+        raise ReconciliationError("Duplicate canonical ids in legacy source; no silent overwrite")
+    if not legacy_ids:
+        raise ReconciliationError("Legacy source contains no extractable requirement records")
+    valid_ids = set(legacy_ids)
     batch_b_objs = []
     if a.batch_b and not os.path.isdir(a.batch_b):
         print(f"WARN: Batch B directory absent: {a.batch_b}; no Batch B objects activated")
         disp.append({"class": "BATCH-B-ABSENT", "object": "batch-b", "field": "batch_b", "value": a.batch_b})
     if a.batch_b and os.path.isdir(a.batch_b):
-        for fn in sorted(os.listdir(a.batch_b)):
-            if fn.endswith(".yaml"):
-                bo = load_yaml_file(os.path.join(a.batch_b, fn))
-                batch_b_objs.append(bo)
-                if bo.get("type") == "Requirement":
-                    valid_ids.add(bo["id"])
+        for filename, bo in load_dataset(a.batch_b, allow_empty=True).items():
+            if "/" in filename:
+                raise ReconciliationError("Batch B expects flat YAML object files")
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", bo["id"]):
+                raise ReconciliationError(f"Unsafe Batch B identifier: {bo['id']!r}")
+            batch_b_objs.append(bo)
+            if bo.get("type") == "Requirement":
+                valid_ids.add(bo["id"])
     refs = {}
     ugrs = [transform(r, valid_ids, refs, disp) for r in records]
-    for d in sorted(os.listdir(a.cv_dir)) if os.path.isdir(a.cv_dir) else []:
-        pass
+    cv_objects = load_dataset(a.cv_dir)
+    if any("/" in name for name in cv_objects):
+        raise ReconciliationError("CV input expects flat YAML files")
     # S7 atomic staging write
     for sub in ("requirements", "domains", "references", "cv"):
-        os.makedirs(os.path.join(a.out, sub), exist_ok=True)
+        os.makedirs(os.path.join(output, sub), exist_ok=True)
     for u in ugrs:
-        yaml.safe_dump(u, open(os.path.join(a.out, "requirements", f"{u['id']}.yaml"), "w",
+        yaml.safe_dump(u, open(os.path.join(output, "requirements", f"{u['id']}.yaml"), "w",
                        encoding="utf-8"), sort_keys=False, allow_unicode=True, width=1000)
     for dom_id, name in domains.items():
         canon = DOMAIN_CANON.get(dom_id)
@@ -246,7 +250,7 @@ def main():
             disp.append({"class": "TO_VERIFY", "object": dom_id, "field": "concern_statement",
                          "value": "category-heading interim text",
                          "hint": "Batch C sources the canonical description from UAGF-001 Section 8."})
-        yaml.safe_dump(dom, open(os.path.join(a.out, "domains", f"{dom_id}.yaml"), "w",
+        yaml.safe_dump(dom, open(os.path.join(output, "domains", f"{dom_id}.yaml"), "w",
                        encoding="utf-8"), sort_keys=False, allow_unicode=True, width=1000)
     for rid, meta in sorted(refs.items()):
         ref = {"id": rid, "type": "ExternalReference", "tier": 1, "version": "0.1",
@@ -257,28 +261,115 @@ def main():
                "jurisdiction": meta["jurisdiction"], "verification": "pending",
                "provenance": {"batch": "D", "minted_by": "Migration S4",
                               "note": "Identification only; D-06 verification (S5) pending."}}
-        yaml.safe_dump(ref, open(os.path.join(a.out, "references", f"{rid}.yaml"), "w",
+        yaml.safe_dump(ref, open(os.path.join(output, "references", f"{rid}.yaml"), "w",
                        encoding="utf-8"), sort_keys=False, allow_unicode=True, width=1000)
     # CVs: ratification-pending copies (K-4: data must bind to CV objects in scope)
-    import shutil
-    for fn in os.listdir(a.cv_dir):
-        shutil.copy(os.path.join(a.cv_dir, fn), os.path.join(a.out, "cv", fn))
+    for fn in sorted(cv_objects):
+        shutil.copy(os.path.join(a.cv_dir, fn), os.path.join(output, "cv", fn))
     for bo in batch_b_objs:
         sub = {"Requirement": "requirements", "Domain": "domains"}.get(bo.get("type"), "requirements")
-        yaml.safe_dump(bo, open(os.path.join(a.out, sub, f"{bo['id']}.yaml"), "w",
+        yaml.safe_dump(bo, open(os.path.join(output, sub, f"{bo['id']}.yaml"), "w",
                        encoding="utf-8"), sort_keys=False, allow_unicode=True, width=1000)
     report["batches"] = {"A_requirements": len(ugrs),
                          "B_activated": len([b for b in batch_b_objs if b.get("type")=="Requirement"]),
                          "C_domains_interim": len(domains),
-                         "D_references_minted": len(refs), "cv_copied": len(os.listdir(a.cv_dir))}
+                         "D_references_minted": len(refs), "cv_copied": len(cv_objects)}
     report["dispositions"] = disp
     report["disposition_counts"] = {c: sum(1 for d in disp if d["class"] == c)
                                     for c in ("TO_VERIFY", "CONFLICT", "REJECTED")}
     report["silent_corrections"] = 0
-    os.makedirs(os.path.dirname(a.report), exist_ok=True)
-    json.dump(report, open(a.report, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-    print(f"MIGRATED: {len(ugrs)} UGRs, {len(domains)} domains, {len(refs)} REFs | "
-          f"dispositions: {report['disposition_counts']} | report: {a.report}")
+    return report
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mode", choices=("diagnostic", "authorized"), default="diagnostic",
+                    help="diagnostic is identification-only; authorized requires scoped rulings")
+    ap.add_argument("--legacy", default="legacy/UAGF-002_v1.0_source.md")
+    ap.add_argument("--manifest", default="manifest.yaml")
+    ap.add_argument("--ledger", default="governance/UFD_Decisions_Ledger.yaml")
+    ap.add_argument("--base", default="ckm-2.0.0-alpha")
+    ap.add_argument("--committed-overlay", default="ckm-staging")
+    ap.add_argument("--cv-dir", default="ckm/cv")
+    ap.add_argument("--out", required=True, help="new isolated overlay path (never overwrite)")
+    ap.add_argument("--report", required=True, help="new evidence path (never overwrite)")
+    ap.add_argument("--batch-b", default="batch-b", help="Batch B input objects")
+    a = ap.parse_args()
+    try:
+        out, report_path = safe_outputs([a.out, a.report], [
+            a.legacy, a.manifest, a.ledger, a.base, a.committed_overlay,
+            a.cv_dir, a.batch_b,
+        ])
+    except (ReconciliationError, OSError) as exc:
+        print(f"MIGRATION BLOCKED: {exc}", file=sys.stderr)
+        return 2
+
+    report = {"runner": "uagf-migration-runner/0.2",
+              "mode": a.mode, "authoritative": False,
+              "institutional_release": "BLOCKED",
+              "candidate_written": False, "authorized_candidate_written": False,
+              "disclaimer": DISCLAIMER}
+    try:
+        manifest = load_mapping(a.manifest)
+        ledger = load_mapping(a.ledger)
+        pending, checked, deferred = check_preconditions(manifest, ledger)
+        report.update(manifest_id=manifest["manifest"]["id"],
+                      unmet_preconditions=pending, checked_preconditions=checked,
+                      deferred_preconditions=deferred,
+                      manifest_hash_sha256=sha256(a.manifest),
+                      ledger_hash_sha256=sha256(a.ledger))
+        if a.mode == "authorized" and pending:
+            report.update(result="BLOCKED", reason="unmet_preconditions")
+            write_new(report_path, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+            print("AUTHORIZED MIGRATION BLOCKED: unmet preconditions; no candidate written",
+                  file=sys.stderr)
+            return 1
+
+        base = load_dataset(a.base)
+        committed = load_dataset(a.committed_overlay, allow_empty=True)
+        # Do not publish even a temporary candidate into the requested location
+        # until every required precondition and object-level ruling is checked.
+        with tempfile.TemporaryDirectory(prefix="uagf-migration-") as temporary:
+            candidate_path = Path(temporary) / "candidate"
+            generated = generate_candidate(a, manifest, candidate_path)
+            candidate = load_dataset(candidate_path)
+            comparison = compare(base, committed, candidate, manifest, ledger)
+            report = {**generated, **report, "reconciliation": comparison}
+            if a.mode == "authorized" and comparison["summary"]["unapproved_field_changes"]:
+                report.update(result="BLOCKED", reason="unapproved_object_differences")
+                write_new(report_path, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+                print("AUTHORIZED MIGRATION BLOCKED: unapproved object differences; no candidate written",
+                      file=sys.stderr)
+                return 1
+
+            # Reserve the destination exclusively. Never use dirs_exist_ok to
+            # copy into a directory not just created by this invocation.
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.mkdir()
+            try:
+                shutil.copytree(candidate_path, out, dirs_exist_ok=True)
+                report.update(result=("AUTHORIZED_CANDIDATE" if a.mode == "authorized"
+                                      else "DIAGNOSTIC_ONLY"),
+                              authorized_candidate_written=a.mode == "authorized",
+                              candidate_written=True)
+                write_new(report_path, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+            except (OSError, ValueError):
+                shutil.rmtree(out)
+                raise
+        print(f"{a.mode.upper()} MIGRATION: {report['result']}; "
+              f"reconciliation {comparison['result']}; institutional release BLOCKED")
+        return 0
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        report.update(result="BLOCKED", reason="invalid_input_or_output", error=str(exc),
+                      candidate_written=False, authorized_candidate_written=False)
+        if not report_path.exists():
+            try:
+                write_new(report_path, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+            except OSError:
+                pass
+        print(f"MIGRATION BLOCKED: {exc}", file=sys.stderr)
+        return 2
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
