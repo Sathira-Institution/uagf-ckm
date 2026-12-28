@@ -18,14 +18,14 @@ manifest:
   id: MIG-2026-001
   target_ckm_release: "2.0.0"
   preconditions:            # pipeline refuses to run a stage whose ruling is missing
-    OD-K1: {required_for: S1, status: ratified, ruling: UFD-007}
-    OD-K2: {required_for: S3, status: ratified, ruling: UFD-007}
-    OD-K3: {required_for: S3, status: ratified, ruling: UFD-007}
-    OD-13: {required_for: S8, status: ratified, ruling: UFD-007}
-    OD-06: {required_for: S9, status: ratified, ruling: UFD-007, canonical_name: "Universal AI Governance Knowledge Infrastructure"}
+    OD-K1: {required_for: S1, status: ratified, ruling: UFD-008, historical_ruling: UFD-007}
+    OD-K2: {required_for: S3, status: ratified, ruling: UFD-008}
+    OD-K3: {required_for: S3, status: ratified, ruling: UFD-008}
+    OD-13: {required_for: S8/S9, status: ratified, ruling: UFD-008}
+    OD-06: {required_for: S9, status: ratified, ruling: UFD-008, canonical_name: "Universal AI Governance Knowledge Infrastructure"}
   open_items:               # genuinely pending (alpha disclosures)
     D-06-verification-pass: {status: pending, note: "all derives_from locators carry pending-verification until executed"}
-    batch-b-remainder: {status: pending, note: "12 of 15 D-02-approved UGRs not yet activated"}
+    batch-b-remainder: {status: pending, lifecycle: inactive, ruling: "UFD:D-02", register_id: BATCH-B-12, historical_activations: {UFD-001: [UGR-030, UGR-031], UFD-007: [UGR-052]}, remaining: 12, required_source: SRC-WP-002-v0.1-D02, requires_all_15_ids: true, note: "UGR-030/031 activated under UFD-001 (D-03); UGR-052 under UFD-007; no additional activation"}
     batch-b-lifecycle-reconciliation: {status: pending, note: "final lifecycle of DOM-FAIRNESS and UGR-52 remains unresolved; XD-7 withdrawn under Founder option A on 2026-12-28; fresh replay remains a failing diagnostic"}
     ledger-countersign: {status: pending, note: "UFD ledger awaits Founder counter-signature in public repo"}
 
@@ -74,7 +74,7 @@ ugr_mapping:
     to: lifecycle_stages
     transform: ['split(,)', 'trim', 'casefold_token']
     cv: CV-Stage
-    legacy_map:                      # per OD-K3 (pending ratification)
+    legacy_map:                      # per OD-K3 (S3 transformation only)
       "all stages": all-stages
       "training": development
       "pre-deployment": [development, deployment]

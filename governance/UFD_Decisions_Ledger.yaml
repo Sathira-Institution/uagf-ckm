@@ -40,6 +40,11 @@ decisions:
     title: "Founder decision D-02 — 15 approved UGRs (batch B)"
     status: pending
     ratification: PENDING-FOUNDER-COUNTERSIGN
+    reconciliation_ref: UFD-008
+    historical_activations:
+      UFD-001: [UGR-030, UGR-031]
+      UFD-007: [UGR-052]
+    remaining: {id: BATCH-B-12, count: 12, status: pending, lifecycle: inactive, required_source: SRC-WP-002-v0.1-D02, requires_all_15_ids: true}
     decisions:
       - "Approve 15 UGRs for Batch B activation (pending ledger countersign)."
     note: "Batch B activation awaits Founder countersignature in public repo."
@@ -49,6 +54,7 @@ decisions:
     title: "OD-K2: Risk category legalization/mapping (placeholder)"
     status: pending
     ratification: PENDING-FOUNDER-COUNTERSIGN
+    superseded_by_draft: UFD-008
     note: "Legacy risk category mapping awaits Founder ruling."
 
   OD-K3:
@@ -56,6 +62,7 @@ decisions:
     title: "OD-K3: Lifecycle stage mapping (legacy -> CKM)"
     status: pending
     ratification: PENDING-FOUNDER-COUNTERSIGN
+    superseded_by_draft: UFD-008
     note: "Lifecycle mapping awaits Founder ruling."
 
   OD-13:
@@ -63,4 +70,39 @@ decisions:
     title: "OD-13: Ledger instantiation and governance protocol"
     status: pending
     ratification: PENDING-FOUNDER-COUNTERSIGN
+    superseded_by_draft: UFD-008
     note: "OD-13 required for S8/S9 (ledger instantiation)."
+
+  UFD-008:
+    id: UFD-008
+    title: "Block A — prospective scoped reconciliation"
+    status: ratified
+    ratification: RATIFIED
+    signed_by: "Apichai Chuensuang (Founder)"
+    signed_date: "2026-12-29"
+    decisions:
+      - "OD-K1 (S1): Prospective machine-readable scope for historically ratified Kernel WP-004 v0.2 kernel checks strictly for S1 under MIG-2026-001; exclude source-hash waiver, object-field mutation and institutional release."
+      - "OD-K2 (S3): Ratify CV live-value legalization and legacy risk-category mapping strictly for S3 transformation; exclude CV publication lifecycle promotion."
+      - "OD-K3 (S3): Ratify legacy-to-CKM stage token mapping strictly for S3 transformation; exclude publication lifecycle (published/proposed)."
+      - "OD-13 (S8/S9): Ratify UFD- namespace and append-only Decisions Ledger governance protocol; exclude S8/S9 execution and release authorization."
+      - "OD-06 (S9): Ratify canonical name Universal AI Governance Knowledge Infrastructure; exclude S9 execution and release authorization."
+      - "D-02 / UFD:D-02: UGR-030 and UGR-031 activated under UFD-001 (D-03); UGR-052 activated under UFD-007. Remaining 12 Batch B UGRs remain inactive/pending until SRC-WP-002-v0.1-D02 is frozen and all 15 UGR IDs are enumerated."
+      - "UFD-007 (2026-08-28) remains verbatim; historical OD-K1 ratification stays recorded there. UFD-008 supplies its machine-readable prospective S1 scope and governs OD-K2, OD-K3, OD-13 and OD-06 prospectively only after Founder countersignature."
+    precondition_scope:
+      - {manifest_id: MIG-2026-001, precondition: OD-K1, stage: S1}
+      - {manifest_id: MIG-2026-001, precondition: OD-K2, stage: S3}
+      - {manifest_id: MIG-2026-001, precondition: OD-K3, stage: S3}
+      - {manifest_id: MIG-2026-001, precondition: OD-13, stage: S8/S9}
+      - {manifest_id: MIG-2026-001, precondition: OD-06, stage: S9}
+    canonical_name: "Universal AI Governance Knowledge Infrastructure"
+    supersedes_pending_records: [OD-K2, OD-K3, OD-13]
+    d02_record_accuracy:
+      historical_activations:
+        UFD-001: [UGR-030, UGR-031]
+        UFD-007: [UGR-052]
+      remaining: {id: BATCH-B-12, count: 12, status: pending, lifecycle: inactive, required_source: SRC-WP-002-v0.1-D02, requires_all_15_ids: true}
+    migration_scope: []
+    exclusions:
+      - "No CV or other object publication lifecycle change; no Block B blanket ratification or XD-7 disposition."
+      - "No source-hash waiver, object-field mutation, S8/S9 execution, institutional release, source verification, source hash replacement, or activation of remaining Batch B UGRs."
+    note: "Founder countersignature applies only to the exact prospective scopes above. Legacy pending records remain historical; no object-field scope or release authorization."
