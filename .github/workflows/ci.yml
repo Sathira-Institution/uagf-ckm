@@ -24,23 +24,25 @@ jobs:
         else
           pip install pyyaml
         fi
-        pip install pytest pytest-cov
+        pip install pytest
+
+    - name: Test strict YAML loading
+      run: python -m pytest -q tests/test_strict_yaml.py
 
     - name: Test technical staging preparation in isolated fixtures
       run: python tests/run_release_preparation.py
 
-    - name: "Optional: Run migration if legacy artifact present"
-      if: ${{ always() }}
+    - name: Replay migration separately if the legacy source exists
       run: |
         if [ -f legacy/UAGF-002_v1.0_source.md ]; then
-          python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out /tmp/uagf-ci-migration --report reports/migration_report.json
+          python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out /tmp/uagf-ci-migration --report reports/ci_fresh_migration_report.json
         else
           echo "No legacy source present; skipping migration step."
         fi
 
-    - name: Run E2E runner (merged-view validation + render + baselines)
+    - name: Verify the committed merged view and baselines
       run: |
-        python tests/run_e2e.py --ckm ckm-staging --ledger governance/UFD_Decisions_Ledger.yaml --baseline-dir generated/baseline --out-summary reports/e2e_summary.json
+        python tests/run_e2e.py --ckm ckm-staging --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/migration_report.json --baseline-dir generated/baseline --out-summary reports/e2e_summary.json
 
     - name: Upload Test Results
       uses: actions/upload-artifact@v4

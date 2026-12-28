@@ -288,8 +288,10 @@ Start by examining the structured knowledge layer. Typical CKM objects include:
 
 Follow the complete [Python 3.12 setup and verification sequence](docs/GUIDE.md#alpha-verification-without-make)
 from the repository root. It installs requirements in a fresh virtual environment,
-validates release data, migrates into an isolated workspace, runs ledger-aware E2E
-against the migrated overlay, and renders all four supported profiles.
+validates release data, runs ledger-aware E2E against the committed overlay
+and its migration input report, and renders all four supported profiles.
+A [separate migration diagnostic](docs/GUIDE.md#replay-migration-separately-diagnostic)
+checks a freshly generated overlay without replacing those inputs.
 Other Python versions are unverified. Make is optional and was unavailable on the
 verification host; the guide provides explicit Python commands.
 
@@ -1355,7 +1357,7 @@ The Validation Kernel therefore acts as an **architectural integrity boundary**.
 The UAGF verification architecture separates three layers:
 
 -   **Validation Kernel (K-1..K-8):** Kernel-level checks executed by `validate_ckm.py`.
--   **Automated E2E checks:** CI invokes `tests/run_e2e.py` after a separate migration step; its five normal summary gates and three-profile checks are described in Quick Start.
+-   **Automated E2E checks:** CI runs `tests/run_e2e.py` on the committed overlay and its report; a separate migration step preserves fresh diagnostics. The runner’s five normal gates and three-profile checks are described in Quick Start.
 -   **Institutional Release Controls (IC-1..IC-3):** Cryptographic release-manifest integrity, institutional ratification, and license & security compliance — handled through the release-cutting workflow (`cut_release.py`), the Founder/institutional ratification process, and institutional responsibility respectively. These controls are not implemented as automated gate IDs in `tests/run_e2e.py`.
 
 Each gate evaluates a specific class of architectural conditions. Conditions designated as blocking must pass before the affected transformation or release may proceed.
