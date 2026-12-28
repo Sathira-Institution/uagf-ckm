@@ -26,7 +26,7 @@ manifest:
   open_items:               # genuinely pending (alpha disclosures)
     D-06-verification-pass: {status: pending, note: "all derives_from locators carry pending-verification until executed"}
     batch-b-remainder: {status: pending, note: "12 of 15 D-02-approved UGRs not yet activated"}
-    batch-b-lifecycle-reconciliation: {status: pending, note: "settle final lifecycle of DOM-FAIRNESS and UGR-52 in Batch B ratification; then remove XD-7"}
+    batch-b-lifecycle-reconciliation: {status: pending, note: "final lifecycle of DOM-FAIRNESS and UGR-52 remains unresolved; XD-7 withdrawn under Founder option A on 2026-12-28; fresh replay remains a failing diagnostic"}
     ledger-countersign: {status: pending, note: "UFD ledger awaits Founder counter-signature in public repo"}
 
 sources:                     # S1 — snapshot + hash before anything else
@@ -170,7 +170,9 @@ expected_differences:
   - {id: XD-4, kind: generated_front_matter, note: "CKM release + render stamp; Batch B activation (UGR-0030, UGR-0031, UGR-0052) changes the dataset-derived render token, including JSON metadata; excludes requirement lifecycle status"}
   - {id: XD-5, kind: render_config_frame, note: "website line per OV-006 fix; from render config, not model data; excludes Batch B reference additions and lifecycle status changes"}
 
-  - {id: XD-7, kind: batch_b_lifecycle_reconciliation, records: [DOM-FAIRNESS, UGR-52], expires: "2026-12-31", note: "one-time reconciliation release-published vs Batch-B-proposed for DOM-FAIRNESS and UGR-52 only; time-boxed until follow-up settles final lifecycle; then remove"}
+  # XD-7 withdrawn on 2026-12-28 under Founder option A; number not reused.
+  # Committed verification needs no lifecycle exception. Fresh replay differences
+  # remain unresolved and must fail; see docs/reviews/xd7-decision-packet-2026-12-28.md.
 
 rollback:
   staging_batches: atomic            # RB-2

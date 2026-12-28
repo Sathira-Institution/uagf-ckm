@@ -24,7 +24,18 @@ def F(rule,obj,msg,sev="error",field=None,value=None,allowed=None,hint=None,ref=
 
 def load(root):
     objs,errs = {},[]
-    for dp,_,fs in os.walk(root):
+    root = os.fspath(root)
+    if not os.path.isdir(root):
+        return objs, [F("K-1", root, "Dataset path is missing, inaccessible, or not a directory",
+                        field="dataset", value=root,
+                        hint="Supply an existing readable CKM directory; no data is not a PASS.")]
+
+    def walk_error(error):
+        errs.append(F("K-1", error.filename or root,
+                      f"Cannot read dataset directory: {error}", field="dataset",
+                      hint="Restore access to every dataset directory before validating."))
+
+    for dp,_,fs in os.walk(root, onerror=walk_error):
         for fn in sorted(fs):
             if not fn.endswith((".yaml",".yml")): continue
             p = os.path.join(dp,fn)
@@ -35,11 +46,21 @@ def load(root):
             if not isinstance(d,dict):
                 errs.append(F("K-1",fn,"File is not a mapping")); continue
             oid = d.get("id",f"<no-id:{fn}>")
+            if not isinstance(oid, str):
+                errs.append(F("K-2", fn, "Canonical identifier must be a string",
+                              field="id", value=repr(oid),
+                              hint="Supply a canonical string identifier, e.g. UGR-15.",
+                              ref="Kernel K-2 (ID-1)"))
+                continue
             if oid in objs:
                 errs.append(F("K-2/ID-2",oid,"Duplicate canonical identifier",field="id",value=oid,
                               hint="Identifiers are permanent and unique forever; assign a new integer.",
                               ref="Kernel K-2 (ID-2)"))
             objs[oid]=d
+    if not objs:
+        errs.append(F("K-1", root, "Dataset contains no loadable YAML objects",
+                      field="dataset", value=root,
+                      hint="Supply a non-empty CKM dataset; inspect any file errors above."))
     return objs,errs
 
 def validate(objs):
