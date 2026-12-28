@@ -372,3 +372,91 @@ def test_sandbox_fails_on_unexplained_graph_change(fault):
         replay["d"]["status"] = "deprecated"
     with pytest.raises(ValueError):
         graph_review(before, replay, replay, [{"id": "DOM-X"}])
+
+
+@pytest.fixture(scope="module")
+def lifecycle_report():
+    before = snapshot()
+    result = run("review_bc.py", "--lifecycle")
+    assert result.returncode == 0, result.stderr
+    assert snapshot() == before
+    return json.loads(result.stdout)
+
+
+def test_lifecycle_keeps_both_views_and_all_gates(lifecycle_report, sandbox_review):
+    report = lifecycle_report
+    assert {k: v for k, v in report.items() if k != "lifecycle_review"} == sandbox_review
+    plan = report["lifecycle_review"]
+    assert plan["checked_alpha_files"] == 57
+    assert plan["actions"] == {"preserve_history": 19, "review_sources": 11,
+                               "review_fairness": 1, "review_ugr52": 1}
+    assert not plan["authoritative"] and plan["institutional_release"] == "BLOCKED"
+    rows = plan["records"]
+    assert len({r["id"] for r in rows}) == len(rows) == 32
+    assert sum(len(r["protected"]) for r in rows) == 94
+    assert sum(r["pending_edges"] for r in rows) == 41
+    assert sum(r["missing_locators"] for r in rows) == 12
+    assert all(r["proposed_transition"] is None for r in rows)
+    assert all(r["history"]["status"] == "published" and
+               r["draft"]["status"] == "proposed" and
+               "ckm_release" not in r["draft"] for r in rows)
+    assert all(r["history"]["ckm_release"] == "2.0.0-alpha" for r in rows)
+    assert all(not r["other_replay_fields"] and not r["other_trial_fields"]
+               for r in rows if r["action"] != "review_sources")
+    mapping = {r["id"]: r for r in rows}
+    for oid, ref in [("DOM-FAIRNESS", "UFD-001"), ("UGR-52", "UFD-007")]:
+        row = mapping[oid]
+        assert row["history"]["ratified_by"] == row["draft"]["ratified_by"] == ref
+        assert row["individual_review"] and len(row["protected"]) == 2
+    assert len(mapping["UGR-25"]["other_replay_fields"]) == 2
+    assert mapping["UGR-25"]["other_trial_fields"] == ["/edges/derives_from/2/version"]
+    assert "UGR-30" not in mapping and "UGR-31" not in mapping
+
+
+@pytest.mark.parametrize("fault", ["duplicate", "missing", "wrong_ref", "overlay", "lost_flag",
+                                   "wrong_pair", "trial_drift", "missing_ruling", "rescope"])
+def test_lifecycle_rejects_broken_chain(sandbox_review, fault):
+    from copy import deepcopy
+    from reconcile_ckm import load_dataset
+    from review_lifecycle import reconcile_lifecycle
+    report = deepcopy(sandbox_review)
+    rows = report["sandbox"]["lifecycle"]
+    entry = next(r for r in rows if r["id"] == "DOM-FAIRNESS")
+    root = ROOT / "ckm-2.0.0-alpha"
+    base = load_dataset(root)
+    overlay = load_dataset(ROOT / "ckm-staging")
+    ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
+    if fault == "duplicate":
+        rows[-1] = rows[0]
+    elif fault == "missing":
+        rows.pop()
+    elif fault == "wrong_ref":
+        entry["recorded_decision_refs"]["after"] = "UFD-007"
+    elif fault == "overlay":
+        overlay[entry["path"]] = base[entry["path"]]
+    elif fault == "lost_flag":
+        entry["individual_review"] = False
+    elif fault == "wrong_pair":
+        entry["fields"]["/status"]["replay"]["value"] = "published"
+    elif fault == "trial_drift":
+        report["sandbox"]["committed_to_trial"]["changes"].pop()
+    elif fault == "missing_ruling":
+        del ledger["decisions"]["UFD-001"]["signed_by"]
+    else:
+        ledger["decisions"]["UFD-008"]["migration_scope"] = [{"extra": True}]
+    with pytest.raises(ValueError):
+        reconcile_lifecycle(report, root, base, overlay, ledger)
+
+
+@pytest.mark.parametrize("relative", ["release_manifest.json", "domains/DOM-GOV.yaml"])
+def test_lifecycle_rejects_altered_archive(tmp_path, relative):
+    import shutil
+    from reconcile_ckm import load_dataset
+    from review_lifecycle import verify_archive
+    root = tmp_path / "archive"
+    shutil.copytree(ROOT / "ckm-2.0.0-alpha", root)
+    base = load_dataset(root)
+    path = root / relative
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ValueError):
+        verify_archive(root, base)

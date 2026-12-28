@@ -106,7 +106,8 @@ def topic(change, field):
     return "other_review"
 
 
-def build(foundations=None, *, triage=False, sandbox=False):
+def build(foundations=None, *, triage=False, sandbox=False, lifecycle=False):
+    sandbox = sandbox or lifecycle
     manifest = load_mapping(ROOT / "manifest.yaml")
     ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
     if manifest["manifest"]["id"] != "MIG-2026-001":
@@ -164,6 +165,11 @@ def build(foundations=None, *, triage=False, sandbox=False):
         from review_sandbox import experiment
 
         review["sandbox"] = experiment(review, base, overlay, fresh, manifest, ledger, source_edges)
+    if lifecycle:
+        from review_lifecycle import reconcile_lifecycle
+
+        review["lifecycle_review"] = reconcile_lifecycle(
+            review, ROOT / "ckm-2.0.0-alpha", base, overlay, ledger)
     return review
 
 
@@ -174,9 +180,12 @@ if __name__ == "__main__":
                         help="Annotate only the reviewed historical field sets")
     parser.add_argument("--sandbox", action="store_true",
                         help="Run a pinned in-memory trial with lifecycle changes held separately")
+    parser.add_argument("--lifecycle", action="store_true",
+                        help="Verify the Alpha inventory and reconcile all 32 held records")
     args = parser.parse_args()
     try:
-        result = build(args.foundations, triage=args.triage, sandbox=args.sandbox)
+        result = build(args.foundations, triage=args.triage, sandbox=args.sandbox,
+                       lifecycle=args.lifecycle)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Review unavailable: {exc}")
