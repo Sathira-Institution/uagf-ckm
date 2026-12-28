@@ -91,3 +91,27 @@ def test_release_dataset_still_passes_with_ledger(tmp_path):
     assert report["result"] == "PASS"
     assert report["objects_loaded"] == 57
     assert report["error_count"] == 0
+
+
+@pytest.mark.parametrize("id_yaml", ["[UGR-1]", "{id: UGR-1}", "42", "null", "true"])
+def test_cli_reports_malformed_id_without_crashing(tmp_path, id_yaml):
+    dataset = tmp_path / "input"
+    dataset.mkdir()
+    (dataset / "invalid-id.yaml").write_text(
+        f"id: {id_yaml}\ntype: Requirement\n"
+    )
+    source = ROOT / "ckm-2.0.0-alpha/domains/DOM-HUMAN.yaml"
+    (dataset / "valid.yaml").write_bytes(source.read_bytes())
+    report_path = tmp_path / "report.json"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "validate_ckm.py"), str(dataset),
+         "-q", "-o", str(report_path)], capture_output=True, text=True,
+    )
+    assert result.returncode == 1
+    assert "Traceback" not in result.stderr
+    report = json.loads(result.stdout)
+    assert report == json.loads(report_path.read_text())
+    assert report["result"] == "FAIL"
+    assert report["objects_loaded"] == 1
+    assert any(f["severity"] == "error" and f["field"] == "id"
+               and f["object"] == "invalid-id.yaml" for f in report["findings"])

@@ -46,6 +46,12 @@ def load(root):
             if not isinstance(d,dict):
                 errs.append(F("K-1",fn,"File is not a mapping")); continue
             oid = d.get("id",f"<no-id:{fn}>")
+            if not isinstance(oid, str):
+                errs.append(F("K-2", fn, "Canonical identifier must be a string",
+                              field="id", value=repr(oid),
+                              hint="Supply a canonical string identifier, e.g. UGR-15.",
+                              ref="Kernel K-2 (ID-1)"))
+                continue
             if oid in objs:
                 errs.append(F("K-2/ID-2",oid,"Duplicate canonical identifier",field="id",value=oid,
                               hint="Identifiers are permanent and unique forever; assign a new integer.",
