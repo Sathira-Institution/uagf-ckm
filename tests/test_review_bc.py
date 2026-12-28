@@ -232,3 +232,143 @@ def test_triage_refuses_drift_even_with_same_counts(triage_review, fault):
     with pytest.raises(ValueError):
         annotate(review)
     assert all("triage" not in row for row in rows)
+
+
+@pytest.fixture(scope="module")
+def sandbox_review():
+    before = snapshot()
+    result = run("review_bc.py", "--sandbox")
+    assert result.returncode == 0, result.stderr
+    assert before == snapshot()
+    return json.loads(result.stdout)
+
+
+def test_sandbox_preserves_the_entire_review_and_lifecycle(sandbox_review, triage_review):
+    trial = sandbox_review["sandbox"]
+    assert {k: v for k, v in sandbox_review.items() if k != "sandbox"} == triage_review
+    assert trial["institutional_release"] == "BLOCKED" and not trial["authoritative"]
+    groups = trial["lifecycle"]
+    assert len(groups) == 32
+    assert {g["id"] for g in groups if g["individual_review"]} == {"UGR-52", "DOM-FAIRNESS"}
+    assert sum(len(g["fields"]) for g in groups) == 94
+    assert all(g["action"] == "hold" and g["fields"]["/status"]["committed"]["value"] == "published"
+               and g["fields"]["/status"]["replay"]["value"] == "proposed" for g in groups)
+    residual = trial["committed_to_trial"]
+    assert residual["result"] == "FAIL"
+    assert residual["summary"]["unapproved_field_changes"] == 147
+    assert residual["summary"]["protected_field_changes"] == 94
+
+
+def test_sandbox_only_changes_exact_correction_set(sandbox_review):
+    trial = sandbox_review["sandbox"]
+    expected = {(r["path"], r["field"]) for r in sandbox_review["fields"]
+                if r["triage"]["action"] == "correct"}
+    delta = trial["replay_to_trial"]
+    assert delta["summary"]["field_changes"] == len(expected) == 33
+    assert delta["summary"]["objects_changed"] == 12
+    assert delta["summary"]["protected_field_changes"] == 0
+    assert {(o["path"], f["field"]) for o in delta["changes"] for f in o["fields"]} == expected
+    for obj in delta["changes"]:
+        for field in obj["fields"]:
+            assert field["scoped_decision_ref"] is None
+            value = field["after"]["value"]
+            if field["field"].endswith("version"):
+                assert value == "2021-11-23"
+            elif field["field"].endswith("/0"):
+                assert value.startswith("[TO_VERIFY]")
+            elif field["field"].endswith("source_document"):
+                assert "pending" in value and "§" not in value
+            else:
+                assert value == "pending"
+    assert trial["pending_edges"] == 90
+
+
+def test_sandbox_observed_section_is_provisional(tmp_path):
+    src = tmp_path / "export.html"
+    src.write_text(foundations_html(5))
+    result = run("review_bc.py", "--sandbox", "--foundations", src)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    delta = data["sandbox"]["replay_to_trial"]
+    locators = [f["after"]["value"] for c in delta["changes"] for f in c["fields"]
+                if f["field"] == "/provenance/source_document"]
+    assert len(locators) == 10 and all("§5" in v and "pending" in v for v in locators)
+    assert data["comparison"] == "FAIL"
+    from migrate_ckm import DOMAIN_CANON
+    src.write_text(foundations_html(5).replace(DOMAIN_CANON["DOM-SAFETY"], "Changed"))
+    refused = run("review_bc.py", "--sandbox", "--foundations", src)
+    assert refused.returncode != 0 and not refused.stdout
+
+
+@pytest.mark.parametrize("fault", ["added", "omitted", "new_authority", "changed_status",
+                                   "wrong_original", "jurisdiction"])
+def test_sandbox_rejects_scope_drift(sandbox_review, fault):
+    from copy import deepcopy
+    from review_sandbox import check_scope
+
+    trial = deepcopy(sandbox_review["sandbox"])
+    delta = trial["replay_to_trial"]
+    residual = trial["committed_to_trial"]
+    fields = delta["changes"][0]["fields"]
+    if fault == "added":
+        fields.append(dict(fields[0], field="/label"))
+    elif fault == "omitted":
+        fields.pop()
+    elif fault == "new_authority":
+        fields[0]["scoped_decision_ref"] = "UFD-008"
+    elif fault == "changed_status":
+        next(f for c in residual["changes"] for f in c["fields"]
+             if f["field"] == "/status")["after"]["value"] = "published"
+    elif fault == "wrong_original":
+        fields[0]["before"] = {"present": False, "value": None}
+    else:
+        fields[0]["field"] = "/jurisdiction"
+    with pytest.raises(ValueError):
+        check_scope(sandbox_review["fields"], delta, residual)
+
+
+@pytest.mark.parametrize("bad", [{"ref": "REF-OTHER"}, {"version": "unversioned"},
+                                 {"verification": "verified"}, {"locator": "Paragraph 38"}])
+def test_sandbox_refuses_unexpected_unesco_edge_without_mutation(bad):
+    from copy import deepcopy
+    from reconcile_ckm import load_dataset
+    from review_sandbox import REQUIREMENT, trial_copy
+
+    # Only the ten domain records and the two UNESCO-related records are needed here.
+    from migrate_ckm import DOMAIN_CANON
+    data = load_dataset(ROOT / "ckm-2.0.0-alpha")
+    for obj in data.values():
+        if obj["id"] in DOMAIN_CANON:
+            obj["provenance"]["batch"] = "C"
+    data["references/REF-UNESCO-RECOMMENDATION-ON.yaml"]["instrument_version"] = "2021-11-24"
+    edge = data[REQUIREMENT]["edges"]["derives_from"][2]
+    edge["version"] = "2021-11-24"
+    edge.update(bad)
+    original = deepcopy(data)
+    with pytest.raises(ValueError, match="Unexpected UNESCO"):
+        trial_copy(data, data)
+    assert data == original
+
+
+def test_sandbox_graph_explains_status_differences_without_masking_them(sandbox_review):
+    trial = sandbox_review["sandbox"]
+    graph = trial["jsonld_review"]
+    assert graph["node_count"] == 57
+    assert graph["changed_status_ids"] == sorted(g["id"] for g in trial["lifecycle"])
+    assert graph["replay_equals_trial"] is True
+    assert trial["committed_to_trial"]["summary"]["field_changes"] == 147
+
+
+@pytest.mark.parametrize("fault", ["extra", "missing", "wrong_status"])
+def test_sandbox_fails_on_unexplained_graph_change(fault):
+    from review_sandbox import graph_review
+    before = {"d": {"type": "Domain", "id": "DOM-X", "status": "published"}}
+    replay = {"d": dict(before["d"], status="proposed")}
+    if fault == "extra":
+        replay["d"]["label"] = "Altered"
+    elif fault == "missing":
+        replay.clear()
+    else:
+        replay["d"]["status"] = "deprecated"
+    with pytest.raises(ValueError):
+        graph_review(before, replay, replay, [{"id": "DOM-X"}])

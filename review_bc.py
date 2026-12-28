@@ -106,7 +106,7 @@ def topic(change, field):
     return "other_review"
 
 
-def build(foundations=None, *, triage=False):
+def build(foundations=None, *, triage=False, sandbox=False):
     manifest = load_mapping(ROOT / "manifest.yaml")
     ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
     if manifest["manifest"]["id"] != "MIG-2026-001":
@@ -156,10 +156,14 @@ def build(foundations=None, *, triage=False):
         artifact = next(s["artifact"] for s in source_rows if s["id"] == "SRC-UAGF-001-v1.0")
         review["foundations_review"] = compare_source(foundations.read_bytes(), artifact, view,
                                                        merged_view(base, fresh))
-    if triage:
+    if triage or sandbox:
         from review_triage import annotate
 
         annotate(review)
+    if sandbox:
+        from review_sandbox import experiment
+
+        review["sandbox"] = experiment(review, base, overlay, fresh, manifest, ledger, source_edges)
     return review
 
 
@@ -168,8 +172,11 @@ if __name__ == "__main__":
     parser.add_argument("--foundations", type=Path, help="Local UAGF-001 v1.0 HTML export")
     parser.add_argument("--triage", action="store_true",
                         help="Annotate only the reviewed historical field sets")
+    parser.add_argument("--sandbox", action="store_true",
+                        help="Run a pinned in-memory trial with lifecycle changes held separately")
     args = parser.parse_args()
     try:
-        print(json.dumps(build(args.foundations, triage=args.triage), indent=2, ensure_ascii=False))
+        result = build(args.foundations, triage=args.triage, sandbox=args.sandbox)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Review unavailable: {exc}")
