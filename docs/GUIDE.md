@@ -31,8 +31,9 @@ this isolated sequence.
 The runner writes some reports relative to its working directory even when
 `--out-summary` is supplied. Copy only its required inputs and scripts to a fresh
 temporary workspace first. The source checkout and its committed baselines stay
-untouched. Keep the printed workspace path if you need to preserve the evidence;
-temporary directories may be removed by the host.
+untouched. This first check uses the checked-in overlay and migration report.
+It is not a replay of migration from the legacy source. Keep the printed workspace
+path if you need to preserve the evidence.
 
 ```bash
 set -e
@@ -48,8 +49,9 @@ import shutil
 from pathlib import Path
 work = Path(os.environ["UAGF_VERIFY"]) / "work"
 work.mkdir()
-for name in ("migrate_ckm.py", "validate_ckm.py", "render_ckm.py", "manifest.yaml",
-             "tests", "legacy", "batch-b", "ckm", "ckm-2.0.0-alpha", "governance"):
+for name in ("migrate_ckm.py", "validate_ckm.py", "render_ckm.py", "strict_yaml.py",
+             "manifest.yaml", "tests", "legacy", "batch-b", "ckm",
+             "ckm-2.0.0-alpha", "ckm-staging", "governance"):
     source = Path(name)
     if source.is_dir():
         shutil.copytree(source, work / name)
@@ -57,11 +59,11 @@ for name in ("migrate_ckm.py", "validate_ckm.py", "render_ckm.py", "manifest.yam
         shutil.copy2(source, work / name)
 shutil.copytree("generated/baseline", work / "generated/baseline")
 (work / "reports").mkdir()
+shutil.copy2("reports/migration_report.json", work / "reports/migration_report.json")
 print(work)
 PYSETUP
 cd "$UAGF_VERIFY/work"
-python validate_ckm.py ckm-2.0.0-alpha -o reports/release_validation.json
-python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out ckm-staging --report reports/migration_report.json
+python validate_ckm.py ckm-2.0.0-alpha --require-ledger governance/UFD_Decisions_Ledger.yaml -o reports/release_validation.json
 python tests/run_e2e.py --ckm ckm-staging --release-base ckm-2.0.0-alpha --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/migration_report.json --baseline-dir generated/baseline --out-summary reports/e2e_summary.json
 python render_ckm.py --ckm ckm-2.0.0-alpha --ckm-release 2.0.0-alpha --profile registry-doc --out generated/UAGF-002_registry-doc.md
 python render_ckm.py --ckm ckm-2.0.0-alpha --ckm-release 2.0.0-alpha --profile registry-json --out generated/UAGF-002_registry.json
@@ -72,21 +74,48 @@ python render_ckm.py --ckm ckm-2.0.0-alpha --ckm-release 2.0.0-alpha --profile r
 All paths after `cd` are under `$UAGF_VERIFY/work`, outside the source checkout:
 
 - `ckm-2.0.0-alpha/`: copied release data, validated first and used for the four
-  standalone renders. These renders describe the release, not the migrated overlay.
-- `ckm-staging/`: newly migrated incremental overlay. E2E validates and renders a
-  temporary merged view of release plus overlay; staging wins on conflicts.
+  standalone renders. These renders describe the release, not the merged view.
+- `ckm-staging/`: copied, committed overlay. E2E validates and renders a temporary
+  merged view of release plus overlay; staging wins on conflicts.
 - `generated/`: new supported-profile renders and adjacent `*.loss-manifest.json`
   files, plus copied committed baselines in `generated/baseline/`.
-- `reports/`: release validation, migration, merged validation, E2E summary, and
+- `reports/`: release validation, the copied migration input report, merged validation, E2E summary, and
   `e2e_tmp/` render pairs. The E2E merged dataset is temporary and removed by the runner.
 
 There is no `--profile all`; each supported profile needs its own invocation.
-Migration must precede E2E, which reads the migration report but does not run migration.
-CI additionally installs pytest and pytest-cov, but does not execute pytest or coverage;
-they are not needed for the sequence above.
+E2E reads the explicitly supplied migration evidence; it does not invoke migration.
+CI runs strict YAML regression tests with `python -m pytest -q tests/test_strict_yaml.py`
+and writes the fresh migration report separately from the checked-in report used
+by the committed-view E2E check. Pytest is not needed for the sequence above.
 
-**Verification ≠ Compliance Certification.** A PASS is bounded by the
-[implemented runner checks](../README.md#4-what-the-runner-checks); it does not
+### Replay migration separately (diagnostic)
+
+In the same temporary verification workspace, replay into a **new** overlay and
+give E2E the report from that invocation. Do not substitute either diagnostic
+output for the committed overlay or baselines.
+
+```bash
+python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out ckm-staging-fresh --report reports/fresh_migration_report.json
+python tests/run_e2e.py --ckm ckm-staging-fresh --release-base ckm-2.0.0-alpha --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/fresh_migration_report.json --baseline-dir generated/baseline --out-summary reports/fresh_migration_e2e.json
+```
+
+At base `368ac15`, the committed overlay contains 25 objects; a fresh migration
+generates 57. The fresh overlay takes precedence on matching paths, so it can
+replace fields from the release base that the committed overlay leaves intact.
+The fresh-view E2E comparison fails against the committed JSON-LD baseline.
+The rendered comparison is not a full source-object comparison: domain concern
+statements, authority fields and external-reference metadata can differ even
+where a rendered profile does not report those fields. The committed-view PASS
+does not establish equivalence to fresh migration. Preserve the failure without
+overwriting baselines, promoting records or broadening a governance exception.
+See the [overlay semantics](validation-merge-semantics.md).
+
+
+UAGF provides verification infrastructure. Verification is not compliance certification.
+Organizational applicability and legal compliance remain the responsibility of the user
+and their qualified advisors.
+
+A PASS is bounded by the [implemented runner checks](../README.md#4-what-the-runner-checks); it does not
 establish full G1–G11 coverage, release hash verification, red/green fixture
 execution, or rejection of arbitrary generated-file edits. Authority remains with
 the [authority contract](authority-contract.md) and Founder decisions. F-414 remains
