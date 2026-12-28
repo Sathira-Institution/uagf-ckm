@@ -35,7 +35,7 @@ jobs:
     - name: Replay migration separately if the legacy source exists
       run: |
         if [ -f legacy/UAGF-002_v1.0_source.md ]; then
-          python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out /tmp/uagf-ci-migration --report reports/ci_fresh_migration_report.json
+          python migrate_ckm.py --mode diagnostic --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out /tmp/uagf-ci-migration --report reports/ci_fresh_migration_report.json
         else
           echo "No legacy source present; skipping migration step."
         fi

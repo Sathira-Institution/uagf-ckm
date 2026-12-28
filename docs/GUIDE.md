@@ -50,7 +50,7 @@ from pathlib import Path
 work = Path(os.environ["UAGF_VERIFY"]) / "work"
 work.mkdir()
 for name in ("migrate_ckm.py", "validate_ckm.py", "render_ckm.py", "strict_yaml.py",
-             "manifest.yaml", "tests", "legacy", "batch-b", "ckm",
+             "manifest.yaml", "reconcile_ckm.py", "tests", "legacy", "batch-b", "ckm",
              "ckm-2.0.0-alpha", "ckm-staging", "governance"):
     source = Path(name)
     if source.is_dir():
@@ -95,7 +95,7 @@ give E2E the report from that invocation. Do not substitute either diagnostic
 output for the committed overlay or baselines.
 
 ```bash
-python migrate_ckm.py --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out ckm-staging-fresh --report reports/fresh_migration_report.json
+python migrate_ckm.py --mode diagnostic --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out ckm-staging-fresh --report reports/fresh_migration_report.json
 python tests/run_e2e.py --ckm ckm-staging-fresh --release-base ckm-2.0.0-alpha --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/fresh_migration_report.json --baseline-dir generated/baseline --out-summary reports/fresh_migration_e2e.json
 ```
 
@@ -109,6 +109,22 @@ where a rendered profile does not report those fields. The committed-view PASS
 does not establish equivalence to fresh migration. Preserve the failure without
 overwriting baselines, promoting records or broadening a governance exception.
 See the [overlay semantics](validation-merge-semantics.md).
+
+Phase 2 adds a separate [object reconciliation and authority gate](reconciliation-and-authority-gate.md).
+The diagnostic migration writes only a new candidate and a new evidence report;
+it explicitly reports unmet preconditions, remains non-authoritative, and does not
+treat an exit-zero transformation as release approval. Compare field-level
+source differences independently of the rendered E2E result:
+
+```bash
+python reconcile_ckm.py --candidate ckm-staging-fresh --json-out reports/reconciliation.json --markdown-out reports/reconciliation.md
+# Exit 1 indicates source drift; inspect both reports. Do not override it.
+```
+
+The authorized candidate path is separate and fails closed on unmet stage
+rulings or unapproved object differences. It does not authorize institutional
+release. See the linked guide before using it. Output paths must be new.
+
 
 
 UAGF provides verification infrastructure. Verification is not compliance certification.
