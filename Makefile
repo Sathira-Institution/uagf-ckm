@@ -10,8 +10,10 @@ test:            ## full E2E regression (G1-G11): validator -> migrate -> render
 validate:        ## Kernel K-1..K-8 validation of $(CKM_DIR)
 	$(PY) validate_ckm.py $(CKM_DIR)
 
-migrate:         ## legacy -> ckm-staging (incl. ratified Batch B)
-	$(PY) migrate_ckm.py --batch-b batch-b
+migrate:         ## non-authoritative replay into new isolated paths
+	@set -e; work=$$(mktemp -d /tmp/uagf-migration.XXXXXX); \
+	$(PY) migrate_ckm.py --mode diagnostic --batch-b batch-b --out "$$work/candidate" --report "$$work/migration.json"; \
+	printf 'Evidence: %s\n' "$$work"
 
 render:          ## regenerate all artifacts from $(CKM_DIR)
 	$(PY) render_ckm.py --ckm $(CKM_DIR) --ckm-release $(RELEASE) --profile registry-doc    --out generated/UAGF-002_registry-doc.md
