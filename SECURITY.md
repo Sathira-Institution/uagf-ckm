@@ -10,10 +10,9 @@ You should receive a response within 7 days during the alpha phase. If for some 
 
 ### Scope
 
-This policy covers the following repositories and systems:
+This policy covers only the following SATHIRA Institution-owned UAGF repositories and systems:
 - uagf-ckm (Canonical Knowledge Model)
-- Synapsa governance runtime
-- CI/CD pipelines and release infrastructure
+- CI/CD pipelines and release infrastructure maintained by SATHIRA Institution for UAGF
 
 Specific vulnerability types of concern:
 - Validation-bypass exploits
