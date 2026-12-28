@@ -1,10 +1,10 @@
 # Machine-readable register of institutional decisions (audit recommendation)
 resolved:
-  - {id: OD-K1, ruling: UFD-007, outcome: "Kernel WP-004 v0.2 ratified"}
   - {id: D-01,  ruling: UFD-001, outcome: "DOM-FAIRNESS as 11th domain"}
   - {id: D-02, status: historical_partial, rulings: [UFD-001, UFD-007], historical_activations: {UFD-001: [UGR-030, UGR-031], UFD-007: [UGR-052]}, outcome: "Historical activations only: UGR-030/031 under UFD-001 (D-03); UGR-052 under UFD-007; remaining 12 inactive/pending under UFD:D-02 / BATCH-B-12", reconciliation_ref: UFD-008}
   - {id: D-03,  ruling: UFD-001, outcome: "UGR-030/031 heal dangling refs"}
 pending:
+  - {id: OD-K1, stage: S1, ruling: UFD-008, status: pending_founder_countersign, historical_ruling: UFD-007, historical_outcome: "Kernel WP-004 v0.2 ratified", proposed_outcome: "Prospective machine-readable scope for Kernel WP-004 v0.2 kernel checks; S1 only under MIG-2026-001; no source-hash waiver, object-field mutation or institutional release"}
   - {id: OD-K2, stage: S3, ruling: UFD-008, status: pending_founder_countersign, proposed_outcome: "CV live-value legalization and legacy risk-category mapping; S3 only; no publication lifecycle promotion"}
   - {id: OD-K3, stage: S3, ruling: UFD-008, status: pending_founder_countersign, proposed_outcome: "legacy-to-CKM stage token mapping; S3 only; no publication lifecycle change"}
   - {id: OD-13, stage: S8/S9, ruling: UFD-008, status: pending_founder_countersign, proposed_outcome: "UFD- namespace and append-only Decisions Ledger governance protocol; no S8/S9 execution or release authorization"}

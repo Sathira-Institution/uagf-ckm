@@ -121,11 +121,16 @@ merely because a change scope exists. The authorized mode blocks *all*
 unapproved field changes, including protected `status`, `ckm_release` and
 `ratified_by`. It never promotes/demotes, fills authority, or substitutes a
 baseline to manufacture a PASS; a valid field scope only checks the incoming
-candidate and does not modify data to fit it. The UFD-008 draft has prospective S3 precondition scopes but no signature
+candidate and does not modify data to fit it. The UFD-008 draft has prospective exact S1 (OD-K1) and S3
+(OD-K2/OD-K3) precondition scopes for MIG-2026-001 but no signature
 and an empty `migration_scope`; it cannot authorize any object-field
-change. Even after manual countersignature, S1 still requires its own exact
-OD-K1 scope and individual review cases remain unresolved. Synthetic test
-scopes are test fixtures only.
+change. UFD-007's historical OD-K1 ratification is preserved verbatim;
+the draft supplies prospective machine-readable scope only. After a genuine
+manual countersignature and corresponding manifest status updates, UFD-008
+can satisfy these stage preconditions without any separate S1 ruling. It
+cannot waive the source-hash hold, resolve individual review cases, authorize
+any object-field differences or confer institutional release. Synthetic
+signature values are test fixtures only.
 
 ## Verification boundary
 

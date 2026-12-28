@@ -8,7 +8,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYS = {"OD-K2", "OD-K3"}
+KEYS = {"OD-K1", "OD-K2", "OD-K3"}
 BLOCK_A = KEYS | {"OD-13", "OD-06"}
 
 
@@ -45,7 +45,7 @@ def test_block_a_scope_alignment(draft):
         assert ufd["ratification"] == "PENDING-FOUNDER-COUNTERSIGN"
         assert ufd["signed_by"] == "<FOUNDER_SIGNATURE_REQUIRED>"
         assert ufd["signed_date"] == "<YYYY-MM-DD>"
-    expected = {"OD-K2": "S3", "OD-K3": "S3", "OD-13": "S8/S9", "OD-06": "S9"}
+    expected = {"OD-K1": "S1", "OD-K2": "S3", "OD-K3": "S3", "OD-13": "S8/S9", "OD-06": "S9"}
     conditions = m["manifest"]["preconditions"]
     for key, stage in expected.items():
         assert conditions[key]["required_for"] == stage
@@ -69,7 +69,15 @@ def test_block_a_scope_alignment(draft):
     pending_b = next(item for item in register["pending"] if item["id"] == "BATCH-B-12")
     assert pending_b["count"] == 12 and pending_b["lifecycle"] == "inactive"
     assert pending_b["status"] == "pending" and pending_b["requires_all_15_ids"]
-    assert conditions["OD-K1"] == {"required_for": "S1", "status": "ratified", "ruling": "UFD-007"}
+    assert conditions["OD-K1"]["historical_ruling"] == "UFD-007"
+    assert current["OD-K1"]["historical_ruling"] == "UFD-007"
+    assert current["OD-K1"]["historical_outcome"] == "Kernel WP-004 v0.2 ratified"
+    assert ufd["precondition_scope"] == [
+        {"manifest_id": "MIG-2026-001", "precondition": key, "stage": stage}
+        for key, stage in expected.items()
+    ]
+    assert l["decisions"]["UFD-007"]["status"] == "ratified"
+    assert "precondition_scope" not in l["decisions"]["UFD-007"]
     assert all(v["status"] == "pending" for v in m["manifest"]["open_items"].values())
     assert all(s["content_hash"] == "<sha256-at-snapshot>" for s in m["sources"])
     assert ufd["migration_scope"] == []
@@ -96,18 +104,21 @@ def test_actual_unsigned_ufd008_blocks_authorized_cli(tmp_path, draft):
     assert data["reason"] == "unmet_preconditions"
     assert data["institutional_release"] == "BLOCKED"
     assert not data["authorized_candidate_written"]
-    assert KEYS <= {item["precondition"] for item in data["unmet_preconditions"]}
+    assert KEYS == {item["precondition"] for item in data["unmet_preconditions"]}
     assert all("ruling_missing_or_not_ratified_in_ledger" in item["reasons"]
                for item in data["unmet_preconditions"] if item["precondition"] in KEYS)
     assert snapshot() == before
 
 
-def test_simulated_signed_ufd008_satisfies_s3_not_s1_or_release(draft):
+def test_simulated_signed_ufd008_satisfies_s1_s3_not_release(draft):
     m, l = simulate_countersign(draft)
     pending, checked, deferred = check_preconditions(m, l)
-    assert KEYS <= {item["precondition"] for item in checked}
-    assert not KEYS & {item["precondition"] for item in pending}
-    assert {item["precondition"] for item in pending} == {"OD-K1"}
+    assert not pending
+    assert {item["precondition"] for item in checked} == KEYS
+    assert all(item["ruling"] == "UFD-008" for item in checked)
+    assert {item["precondition"]: item["stage"] for item in checked} == {
+        "OD-K1": "S1", "OD-K2": "S3", "OD-K3": "S3"
+    }
     assert {item["precondition"] for item in deferred} == {"OD-13", "OD-06"}
     assert l["decisions"]["OD-K2"]["status"] == "pending"
     assert l["decisions"]["OD-K3"]["status"] == "pending"
@@ -147,13 +158,10 @@ def test_supersession_requires_explicit_signed_exact_scope(draft, problem):
 def test_synthetic_countersign_cli_still_blocks_publication_drift(tmp_path, draft):
     before = snapshot()
     m, l = simulate_countersign(draft)
-    # Isolate S3 by satisfying S1 with a synthetic exact-scoped fixture only.
-    m["manifest"]["preconditions"]["OD-K1"]["ruling"] = "UFD-TEST-S1"
-    l["decisions"]["UFD-TEST-S1"] = {
-        "id": "UFD-TEST-S1", "status": "ratified", "ratification": "RATIFIED",
-        "signed_by": "SYNTHETIC TEST SIGNER — NOT FOUNDER", "signed_date": "2000-01-01",
-        "precondition_scope": [{"manifest_id": "MIG-2026-001", "precondition": "OD-K1", "stage": "S1"}],
-        "migration_scope": []}
+    # The fixture changes only UFD-008's draft signature fields and the five
+    # corresponding manifest status fields. No fictitious S1 ruling is added.
+    assert set(l["decisions"]) == set(draft[1]["decisions"])
+    assert l["decisions"]["UFD-007"] == draft[1]["decisions"]["UFD-007"]
     result, output, report = migration(tmp_path / "synthetic", "authorized",
                                       dump(tmp_path / "manifest-fixture.yaml", m),
                                       dump(tmp_path / "ledger-fixture.yaml", l))
@@ -161,9 +169,31 @@ def test_synthetic_countersign_cli_still_blocks_publication_drift(tmp_path, draf
     assert result.returncode == 1 and not output.exists()
     assert data["reason"] == "unapproved_object_differences"
     assert not data["unmet_preconditions"]
-    assert KEYS <= {item["precondition"] for item in data["checked_preconditions"]}
+    assert KEYS == {item["precondition"] for item in data["checked_preconditions"]}
+    assert all(item["ruling"] == "UFD-008" for item in data["checked_preconditions"])
     assert data["reconciliation"]["summary"]["objects_changed"] == 33
     assert data["reconciliation"]["summary"]["protected_field_changes"] == 94
-    assert data["reconciliation"]["summary"]["unapproved_field_changes"] > 0
+    assert data["reconciliation"]["summary"]["unapproved_field_changes"] == 148
     assert data["institutional_release"] == "BLOCKED" and not data["authorized_candidate_written"]
     assert snapshot() == before
+
+
+@pytest.mark.parametrize("problem", ["missing_scope", "wrong_manifest", "wrong_stage",
+                                    "historical_ruling_instead"])
+def test_s1_requires_exact_prospective_scope_even_after_simulated_signature(draft, problem):
+    m, l = simulate_countersign(draft)
+    scopes = l["decisions"]["UFD-008"]["precondition_scope"]
+    s1 = next(s for s in scopes if s["precondition"] == "OD-K1")
+    if problem == "missing_scope":
+        scopes.remove(s1)
+    elif problem == "wrong_manifest":
+        s1["manifest_id"] = "MIG-OTHER"
+    elif problem == "wrong_stage":
+        s1["stage"] = "S3"
+    elif problem == "historical_ruling_instead":
+        # A real historical ratification is not a machine-readable exact S1 scope.
+        m["manifest"]["preconditions"]["OD-K1"]["ruling"] = "UFD-007"
+    pending, checked, _ = check_preconditions(m, l)
+    assert {x["precondition"] for x in pending} == {"OD-K1"}
+    assert "ruling_has_no_exact_precondition_scope" in pending[0]["reasons"]
+    assert {x["precondition"] for x in checked} == {"OD-K2", "OD-K3"}

@@ -18,7 +18,7 @@ manifest:
   id: MIG-2026-001
   target_ckm_release: "2.0.0"
   preconditions:            # pipeline refuses to run a stage whose ruling is missing
-    OD-K1: {required_for: S1, status: ratified, ruling: UFD-007}
+    OD-K1: {required_for: S1, status: pending_founder_countersign, ruling: UFD-008, historical_ruling: UFD-007}
     OD-K2: {required_for: S3, status: pending_founder_countersign, ruling: UFD-008}
     OD-K3: {required_for: S3, status: pending_founder_countersign, ruling: UFD-008}
     OD-13: {required_for: S8/S9, status: pending_founder_countersign, ruling: UFD-008}
