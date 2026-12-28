@@ -338,8 +338,16 @@ def test_actual_manifest_and_ledger_disagreement_blocks_authorized(tmp_path):
     before = snapshot()
     result, out, report = migration(tmp_path, "authorized")
     assert result.returncode != 0 and not out.exists()
-    unmet = read(report)["unmet_preconditions"]
-    assert {"OD-K2", "OD-K3"} <= {x["precondition"] for x in unmet}
+    data = read(report)
+    unmet = {x["precondition"] for x in data["unmet_preconditions"]}
+    ledger = yaml.safe_load((ROOT / "governance/UFD_Decisions_Ledger.yaml").read_text())
+    if ledger["decisions"].get("UFD-008", {}).get("status") == "ratified":
+        # A future genuine scoped countersign resolves S3 only. S1 remains
+        # independently blocked; the signed-state scope regression checks S3.
+        assert "OD-K1" in unmet
+        assert {"OD-K2", "OD-K3"} <= {x["precondition"] for x in data["checked_preconditions"]}
+    else:
+        assert {"OD-K2", "OD-K3"} <= unmet
     assert snapshot() == before
 
 

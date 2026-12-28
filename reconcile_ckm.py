@@ -168,7 +168,9 @@ def _ref_entry(ledger, reference):
         return None
     if entry.get("status") != "ratified" or entry.get("ratification") != "RATIFIED":
         return None
-    if not isinstance(entry.get("signed_by"), str) or not entry["signed_by"].strip():
+    signer = entry.get("signed_by")
+    if (not isinstance(signer, str) or not signer.strip()
+            or (signer.strip().startswith("<") and signer.strip().endswith(">"))):
         return None
     date = entry.get("signed_date")
     try:
@@ -210,24 +212,38 @@ def check_preconditions(manifest, ledger):
         reasons = []
         if expected_stage and stage != expected_stage:
             reasons.append("required_stage_missing_or_changed")
-        if isinstance(stage, str) and stage in {"S8", "S9"} and not expected_stage:
+        if (not expected_stage and isinstance(stage, str)
+                and (stage in {"S8", "S9"} or (key == "OD-13" and stage == "S8/S9"))):
             deferred.append({**item, "reason": "stage_not_executed"})
             continue
         if not isinstance(stage, str) or stage not in EXECUTED_STAGES:
             reasons.append("missing_or_unknown_stage")
         if not isinstance(entry, dict) or entry.get("status") != "ratified":
             reasons.append("manifest_ruling_missing_or_not_ratified")
-        # A direct pending record is conflicting evidence, not overridden by a
-        # separate, even signed, manifest reference.
-        if key in ledger_entries and _ref_entry(ledger, key) is None:
-            reasons.append("direct_ledger_record_not_ratified")
+        # A direct pending record remains conflicting unless a ratified,
+        # exact-scoped successor explicitly supersedes that exact record AND
+        # the historical pending record links to that successor. The draft
+        # backlink alone conveys no approval. Never delete historical evidence.
         ruling = _ref_entry(ledger, item["ruling"])
+        scope = {"manifest_id": info["id"], "precondition": key, "stage": stage}
+        scopes = ruling.get("precondition_scope") if ruling else None
+        scoped = isinstance(scopes, list) and any(_equal(s, scope) for s in scopes)
+        if key in ledger_entries and _ref_entry(ledger, key) is None:
+            direct = ledger_entries[key]
+            supersedes = ruling.get("supersedes_pending_records") if ruling else None
+            superseded = (
+                scoped and isinstance(direct, dict) and direct.get("id") == key
+                and direct.get("status") == "pending"
+                and direct.get("ratification") == "PENDING-FOUNDER-COUNTERSIGN"
+                and direct.get("superseded_by_draft") == item["ruling"]
+                and isinstance(supersedes, list) and key in supersedes
+            )
+            if not superseded:
+                reasons.append("direct_ledger_record_not_ratified")
         if ruling is None:
             reasons.append("ruling_missing_or_not_ratified_in_ledger")
         else:
-            scope = {"manifest_id": info["id"], "precondition": key, "stage": stage}
-            scopes = ruling.get("precondition_scope")
-            if not isinstance(scopes, list) or not any(_equal(s, scope) for s in scopes):
+            if not scoped:
                 reasons.append("ruling_has_no_exact_precondition_scope")
         if reasons:
             pending.append({**item, "reasons": reasons})

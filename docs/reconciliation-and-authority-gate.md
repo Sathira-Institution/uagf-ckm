@@ -82,9 +82,14 @@ OD-K3/S3 plus any other precondition declared in executed stages. Omitting or
 changing a known stage cannot make the gate green. The matching manifest
 precondition must be ratified and refer to an actual ratified ledger record.
 A direct contradictory/pending decision also blocks, even when the manifest
-references a separate ratified record. The ledger entry must contain matching
-ID, `status: ratified`, `ratification: RATIFIED`, nonempty `signed_by`
-and valid ISO `signed_date`. General decision text/old ratification references
+references a separate ratified record, **unless** the exact direct record is
+pending (not rejected), contains a `superseded_by_draft` backlink to the
+referenced ruling, and that ruling is ratified, has exact precondition scope,
+and explicitly names that record in `supersedes_pending_records`. The
+backlink preserves history and is not itself approval. The ledger entry must
+contain matching ID, `status: ratified`, `ratification: RATIFIED`, nonempty
+non-placeholder `signed_by` and valid ISO `signed_date`. OD-13 with
+`required_for: S8/S9` is deferred, not executed or released. General decision text/old ratification references
 cannot substitute for exact scope. These are checks against the supplied
 trusted ledger, not cryptographic signature validation or evidence of the
 signer's real-world authority. The operator must obtain the authentic
@@ -116,9 +121,11 @@ merely because a change scope exists. The authorized mode blocks *all*
 unapproved field changes, including protected `status`, `ckm_release` and
 `ratified_by`. It never promotes/demotes, fills authority, or substitutes a
 baseline to manufacture a PASS; a valid field scope only checks the incoming
-candidate and does not modify data to fit it. The current ledger has no such
-scoped authority records; the known pending and individual review cases remain
-unresolved. Synthetic test scopes are test fixtures only.
+candidate and does not modify data to fit it. The UFD-008 draft has prospective S3 precondition scopes but no signature
+and an empty `migration_scope`; it cannot authorize any object-field
+change. Even after manual countersignature, S1 still requires its own exact
+OD-K1 scope and individual review cases remain unresolved. Synthetic test
+scopes are test fixtures only.
 
 ## Verification boundary
 
