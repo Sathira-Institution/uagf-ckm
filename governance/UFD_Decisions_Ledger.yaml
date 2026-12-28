@@ -75,11 +75,11 @@ decisions:
 
   UFD-008:
     id: UFD-008
-    title: "Block A — prospective scoped reconciliation (DRAFT)"
-    status: draft_pending_founder_signature
-    ratification: PENDING-FOUNDER-COUNTERSIGN
-    signed_by: "<FOUNDER_SIGNATURE_REQUIRED>"
-    signed_date: "<YYYY-MM-DD>"
+    title: "Block A — prospective scoped reconciliation"
+    status: ratified
+    ratification: RATIFIED
+    signed_by: "Apichai Chuensuang (Founder)"
+    signed_date: "2026-12-29"
     decisions:
       - "OD-K1 (S1): Prospective machine-readable scope for historically ratified Kernel WP-004 v0.2 kernel checks strictly for S1 under MIG-2026-001; exclude source-hash waiver, object-field mutation and institutional release."
       - "OD-K2 (S3): Ratify CV live-value legalization and legacy risk-category mapping strictly for S3 transformation; exclude CV publication lifecycle promotion."
@@ -105,4 +105,4 @@ decisions:
     exclusions:
       - "No CV or other object publication lifecycle change; no Block B blanket ratification or XD-7 disposition."
       - "No source-hash waiver, object-field mutation, S8/S9 execution, institutional release, source verification, source hash replacement, or activation of remaining Batch B UGRs."
-    note: "Unsigned draft for manual Founder review and countersignature. Legacy pending records are retained; supersession applies prospectively only after explicit signed exact scope."
+    note:     note: "Founder countersignature applies only to the exact prospective scopes above. Legacy pending records remain historical; no object-field scope or release authorization."
