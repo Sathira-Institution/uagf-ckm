@@ -96,3 +96,70 @@ def test_declared_digest_cannot_authenticate_missing_artifacts():
     manifest["sources"].pop()
     with pytest.raises(ValueError):
         sources(manifest, b"changed")
+
+
+def foundations_html(section=5):
+    from html import escape
+    from migrate_ckm import DOMAIN_CANON
+
+    rows = "".join(f"<tr><td><strong>{k}</strong></td><td>A &amp; B</td>"
+                   f"<td>{escape(v)}</td></tr>" for k, v in DOMAIN_CANON.items())
+    return ('<table><tr><td>Document Code</td><td>UAGF-001</td></tr>'
+            '<tr><td>Version</td><td>1.0</td></tr></table>'
+            f'<h2>{section}. The 10 AI Governance Domains <span>Normative</span></h2>'
+            '<table><tr><th>Code</th><th>Domain</th><th>Description</th></tr>'
+            + rows + '</table>')
+
+
+def test_local_foundations_evidence_separates_locator_from_description(tmp_path):
+    source = tmp_path / "external.txt"
+    raw = foundations_html().encode()
+    source.write_bytes(raw)
+    result = run("review_bc.py", "--foundations", str(source))
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    evidence = report["foundations_review"]
+    assert evidence["observed_section"] == 5 and evidence["manifest_section"] == 8
+    assert not evidence["section_matches_manifest"]
+    assert len(evidence["domains"]) == 10
+    assert all(row["matches_replay"] and row["matches_generator"]
+               and not row["matches_committed"] and not row["label_matches_committed"]
+               and row["source_label"] == "A & B" for row in evidence["domains"])
+    assert source.read_bytes() == raw and report["comparison"] == "FAIL"
+    assert report["institutional_release"] == "BLOCKED" and not report["authoritative"]
+    assert report["summary"]["unapproved_field_changes"] == 148
+    assert all(s["comparison"] == "placeholder" for s in report["snapshot_review"])
+
+
+@pytest.mark.parametrize("old,new", [
+    ("UAGF-001", "UAGF-002"), ("1.0", "1.1"), ("Normative", "Informative"),
+    ("DOM-GOV", "DOM-RISK"), ("DOM-DATA", "DOM-UNKNOWN"), ("Description", "Notes"),
+    ("A &amp; B", " "), ("</table>", ""), ("<h2>", "<h2>5. Other</h2><h2>"),
+])
+def test_foundations_rejects_ambiguous_or_invalid_input(old, new):
+    from review_foundations import parse_source
+
+    with pytest.raises(ValueError):
+        parse_source(foundations_html().replace(old, new).encode())
+
+
+def test_foundations_requires_one_complete_source():
+    from review_foundations import parse_source
+
+    raw = foundations_html().encode()
+    for invalid in (b"", raw + raw, raw[:raw.rindex(b"<tr>")] + b"</table>"):
+        with pytest.raises(ValueError):
+            parse_source(invalid)
+
+
+def test_foundations_does_not_normalize_changed_wording():
+    from migrate_ckm import DOMAIN_CANON
+    from review_foundations import compare_source
+
+    raw = foundations_html(8).replace(DOMAIN_CANON["DOM-GOV"], "Changed.").encode()
+    view = {f"domains/{k}.yaml": {"id": k, "label": "A & B", "concern_statement": v}
+            for k, v in DOMAIN_CANON.items()}
+    result = compare_source(raw, "UAGF-001 Foundations v1.0 §8", view, view)
+    assert result["section_matches_manifest"]
+    assert [r["id"] for r in result["domains"] if not r["matches_replay"]] == ["DOM-GOV"]
+    assert sum(r["matches_generator"] for r in result["domains"]) == 9

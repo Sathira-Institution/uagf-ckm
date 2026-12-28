@@ -1,4 +1,5 @@
 """Read-only review of Block B replay differences and Block C source evidence."""
+import argparse
 import hashlib
 import json
 import subprocess
@@ -105,7 +106,7 @@ def topic(change, field):
     return "other_review"
 
 
-def build():
+def build(foundations=None):
     manifest = load_mapping(ROOT / "manifest.yaml")
     ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
     if manifest["manifest"]["id"] != "MIG-2026-001":
@@ -136,7 +137,7 @@ def build():
                                    "alpha" if change["path"] in base else "absent",
                 "recorded_decision_refs": change["recorded_decision_refs"], **field,
             })
-    return {
+    review = {
         "manifest_id": replay["manifest_id"], "authoritative": False,
         "institutional_release": "BLOCKED", "mode": "review_only",
         "comparison": diff["result"], "summary": diff["summary"],
@@ -149,10 +150,20 @@ def build():
         "version_mismatches": sum(not e["version_matches"] for e in edges),
         "committed_edges": edges,
     }
+    if foundations is not None:
+        from review_foundations import compare_source
+
+        artifact = next(s["artifact"] for s in source_rows if s["id"] == "SRC-UAGF-001-v1.0")
+        review["foundations_review"] = compare_source(foundations.read_bytes(), artifact, view,
+                                                       merged_view(base, fresh))
+    return review
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--foundations", type=Path, help="Local UAGF-001 v1.0 HTML export")
+    args = parser.parse_args()
     try:
-        print(json.dumps(build(), indent=2, ensure_ascii=False))
+        print(json.dumps(build(args.foundations), indent=2, ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Review unavailable: {exc}")
