@@ -16,6 +16,12 @@ TODAY = "2026-07-28"
 
 # Instrument alias registry for parse_sources (S4 REF minting; identification only —
 # verification is D-06/S5 and is NOT performed here)
+UNESCO_ID = "REF-UNESCO-RECOMMENDATION-ON"
+UNESCO_LEGACY_ID = "REF-UNESCO-AI"
+UNESCO_TITLE = "UNESCO Recommendation on the Ethics of AI"
+# Preserve the existing FULL-TITLE diagnostic metadata. These values are
+# identification-only, not a verified adoption date, jurisdiction, or ruling.
+UNESCO_META = (UNESCO_ID, UNESCO_TITLE, "2021-11-24", "International")
 INSTRUMENTS = {
     "EU AI Act": ("REF-EUAIA", "EU Artificial Intelligence Act", "2024", "EU"),
     "ISO/IEC 42001": ("REF-ISO42001", "ISO/IEC 42001 — AI Management System", "2023", "International"),
@@ -25,9 +31,11 @@ INSTRUMENTS = {
     "NIST AI RMF": ("REF-NIST-AIRMF", "NIST AI Risk Management Framework", "1.0", "US"),
     "C2PA Standard": ("REF-C2PA", "Coalition for Content Provenance and Authenticity Standard", "unversioned", "International"),
     "GDPR": ("REF-GDPR", "EU General Data Protection Regulation", "2016", "EU"),
-    "UNESCO Recommendation on AI Ethics": ("REF-UNESCO-AI", "UNESCO Recommendation on the Ethics of AI", "2021", "International"),
-    "UNESCO AI Ethics": ("REF-UNESCO-AI", "UNESCO Recommendation on the Ethics of AI", "2021", "International"),
-    "UNESCO Recommendation on the Ethics of AI": ("REF-UNESCO-RECOMMENDATION-ON", "UNESCO Recommendation on the Ethics of AI", "2021-11-24", "International"),
+    UNESCO_TITLE: UNESCO_META,
+    "UNESCO Recommendation on AI Ethics": UNESCO_META,
+    "UNESCO AI Ethics": UNESCO_META,
+    UNESCO_ID: UNESCO_META,
+    UNESCO_LEGACY_ID: UNESCO_META,  # non-minting compatibility alias only
     "EU Charter of Fundamental Rights": ("REF-EU-CFR", "EU Charter of Fundamental Rights", "2000", "EU"),
 }
 # Canonical domain concern statements - sourced verbatim from UAGF-001 v1.0 Section 8 [Normative]
@@ -108,29 +116,93 @@ def map_tokens(raw, mapping, cv_name, oid, disp):
             seen.add(t); ded.append(t)
     return ded
 
+# Identification grammar, not legal locator verification. Exact title or a
+# title followed by whitespace, comma, or colon and one recognized locator
+# prefix. A comma/colon must not turn arbitrary text into a trusted locator.
+LOCATOR = re.compile(
+    r"(?:Articles?|Sections?|Clauses?|Paragraphs?|Annex(?:es)?)\s+\S.*"
+    r"|Govern\s+Function(?:\s+\S.*)?",
+    re.IGNORECASE,
+)
+
+
+def source_disposition(disp, oid, part, kind, hint):
+    disp.append({"class": kind, "object": oid, "field": "sources",
+                 "value": part, "hint": hint})
+
+
+def register_source(refs, rid, meta, disp, oid, part):
+    """Keep first evidence intact; reject contradictory identity metadata."""
+    if rid in refs:
+        old = refs[rid]
+        fields = ["instrument_name", "instrument_version", "jurisdiction"]
+        if rid == UNESCO_ID:
+            fields.append("label")
+        conflicts = ([k for k in fields if old.get(k) != meta[k]]
+                     if isinstance(old, dict) else fields)
+        if conflicts:
+            source_disposition(disp, oid, part, "CONFLICT",
+                f"Conflicting metadata for {rid}: {', '.join(conflicts)}; no edge minted. D-06 review required.")
+            return False
+    else:
+        refs[rid] = meta
+    return True
+
+
 def parse_sources(raw, oid, refs, disp):
+    """Resolve aliases and syntactic locator boundaries; never verify them."""
     edges = []
+    # Longest known title wins deterministically if registry aliases overlap.
+    aliases = sorted(INSTRUMENTS, key=lambda title: (-len(title), title.casefold()))
+    reserved_ids = {meta[0] for meta in INSTRUMENTS.values()} | {UNESCO_LEGACY_ID}
     for part in raw.split(";"):
         part = part.strip()
         if not part:
             continue
-        hit = None
-        for alias, meta in INSTRUMENTS.items():
-            if part.lower().startswith(alias.lower()):
-                hit = (alias, meta); break
-        if hit is None:
+
+        # An alias prefix alone is ONLY used to identify and flag malformed
+        # known-title tails; acceptance requires an explicit boundary below.
+        alias = next((title for title in aliases
+                      if re.match(re.escape(title), part, re.IGNORECASE)), None)
+        if alias is None:
             slug = re.sub(r"[^A-Z0-9]+", "-", part.upper()).strip("-")[:24]
             rid = f"REF-{slug}"
-            refs.setdefault(rid, {"instrument_name": part, "instrument_version": "unversioned",
-                                  "jurisdiction": "unknown", "label": part})
-            disp.append({"class": "TO_VERIFY", "object": oid, "field": "sources", "value": part,
-                         "hint": f"Instrument not in alias registry; identify and verify via D-06 before release ({rid})."})
-            edges.append({"ref": rid, "version": "unversioned", "verification": "pending"})
+            if rid in reserved_ids:
+                source_disposition(disp, oid, part, "TO_VERIFY",
+                    f"Unrecognized title collides with reserved instrument identity {rid}; no reference or edge minted.")
+                continue
+            unknown = {"instrument_name": part, "instrument_version": "unversioned",
+                       "jurisdiction": "unknown", "label": part}
+            if register_source(refs, rid, unknown, disp, oid, part):
+                source_disposition(disp, oid, part, "TO_VERIFY",
+                    f"Instrument not in alias registry; identify and verify via D-06 before release ({rid}).")
+                edges.append({"ref": rid, "version": "unversioned", "verification": "pending"})
             continue
-        alias, (rid, name, ver, jur) = hit
-        refs.setdefault(rid, {"instrument_name": name, "instrument_version": ver,
-                              "jurisdiction": jur, "label": alias})
-        locator = part[len(alias):].lstrip(" ,").strip()
+
+        boundary = re.match(re.escape(alias) + r"(?=$|[\s,:])", part, re.IGNORECASE)
+        locator = ""
+        if boundary:
+            tail = part[boundary.end():]
+            if tail:
+                locator = tail.strip()
+                if locator[:1] in (",", ":"):
+                    locator = locator[1:].strip()
+                if not LOCATOR.fullmatch(locator):
+                    boundary = None
+        if not boundary:
+            source_disposition(disp, oid, part, "TO_VERIFY",
+                "Malformed or unsupported source title/locator boundary; no reference or edge minted. D-06 review required.")
+            continue
+
+        rid, name, ver, jur = INSTRUMENTS[alias]
+        if rid == UNESCO_ID and UNESCO_LEGACY_ID in refs:
+            source_disposition(disp, oid, part, "CONFLICT",
+                f"Preexisting legacy identity {UNESCO_LEGACY_ID} conflicts with {UNESCO_ID}; no automatic merge or edge minted.")
+            continue
+        meta = {"instrument_name": name, "instrument_version": ver,
+                "jurisdiction": jur, "label": UNESCO_TITLE if rid == UNESCO_ID else alias}
+        if not register_source(refs, rid, meta, disp, oid, part):
+            continue
         e = {"ref": rid, "version": ver, "verification": "pending"}
         if locator:
             e["locator"] = locator

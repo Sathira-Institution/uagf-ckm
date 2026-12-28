@@ -29,6 +29,9 @@ jobs:
     - name: Test strict YAML loading
       run: python -m pytest -q tests/test_strict_yaml.py
 
+    - name: Test TECH-ALIAS source identity and strict boundaries
+      run: python -m pytest -q tests/test_tech_alias_unesco.py
+
     - name: Test technical staging preparation in isolated fixtures
       run: python tests/run_release_preparation.py
 
