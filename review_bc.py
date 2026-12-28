@@ -7,7 +7,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from reconcile_ckm import load_dataset, load_mapping, merged_view
+from reconcile_ckm import compare, load_dataset, load_mapping, merged_view
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_IDS = {"SRC-UAGF-002-v1.0", "SRC-WP-002-v0.1-D02", "SRC-UAGF-001-v1.0"}
@@ -35,6 +35,12 @@ def sources(manifest, legacy_bytes):
     return rows
 
 
+def _version(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Empty or invalid instrument version")
+    return value
+
+
 def source_edges(view):
     """Keep occurrence order and missing locators, including repeated references."""
     refs = {o["id"]: o for o in view.values() if o["type"] == "ExternalReference"}
@@ -46,17 +52,23 @@ def source_edges(view):
         if not isinstance(edges, list) or not edges:
             raise ValueError(f"Missing derivations in {path}")
         for index, edge in enumerate(edges):
+            if not isinstance(edge, dict):
+                raise ValueError(f"Invalid derivation in {path} at {index}")
             ref = refs.get(edge["ref"])
             if not ref:
                 raise ValueError(f"Unknown reference in {path}: {edge['ref']}")
             locator = edge.get("locator")
             if locator is not None and not isinstance(locator, str):
                 raise ValueError(f"Invalid locator in {path}")
+            versions = (_version(edge["version"]), _version(ref["instrument_version"]))
+            unresolved = any(v.strip().casefold() in {"unknown", "unversioned"}
+                             for v in versions)
             rows.append({
                 "id": obj["id"], "path": path, "pointer": f"/edges/derives_from/{index}",
                 "ref": edge["ref"], "version": edge["version"],
                 "ref_version": ref["instrument_version"],
-                "version_matches": edge["version"] == ref["instrument_version"],
+                "version_matches": versions[0] == versions[1],
+                "version_unresolved": unresolved,
                 "locator": locator, "has_locator": bool(locator and locator.strip()),
                 "edge_verification": edge.get("verification"),
                 "ref_verification": ref.get("verification"),
@@ -64,6 +76,21 @@ def source_edges(view):
     if not rows:
         raise ValueError("No requirement source edges")
     return rows
+
+
+def layer_review(base, overlay, fresh, manifest, ledger):
+    """Compare each effective view with Alpha independently, even for reversions."""
+    result = {}
+    for label, layer in (("alpha_to_committed", overlay), ("alpha_to_replay", fresh)):
+        diff = compare(base, {}, layer, manifest, ledger)
+        result[label] = {
+            "comparison": diff["result"], "summary": diff["summary"],
+            "changes": [
+                {key: change[key] for key in ("path", "id", "change_kind", "fields")}
+                for change in diff["changes"]
+            ],
+        }
+    return result
 
 
 def topic(change, field):
@@ -80,6 +107,7 @@ def topic(change, field):
 
 def build():
     manifest = load_mapping(ROOT / "manifest.yaml")
+    ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
     if manifest["manifest"]["id"] != "MIG-2026-001":
         raise ValueError("Unexpected migration manifest")
     source_rows = sources(manifest, (ROOT / "legacy/UAGF-002_v1.0_source.md").read_bytes())
@@ -93,9 +121,12 @@ def build():
                         "--out", str(Path(work) / "candidate"), "--report", str(report)],
                        cwd=ROOT, check=True, stdout=sys.stderr)
         replay = json.loads(report.read_text(encoding="utf-8"))
+        fresh = load_dataset(Path(work) / "candidate")
     if replay["source_hash_sha256"] != next(r["observed"] for r in source_rows if r["observed"]):
         raise ValueError("Legacy input changed during review")
-    diff = replay["reconciliation"]
+    diff = compare(base, overlay, fresh, manifest, ledger)
+    if diff != replay["reconciliation"]:
+        raise ValueError("Inconsistent replay inputs or comparison")
     fields = []
     for change in diff["changes"]:
         for field in change["fields"]:
@@ -112,7 +143,10 @@ def build():
         "input_semantic_sha256": diff["input_semantic_sha256"],
         "fields_by_topic": dict(Counter(f["topic"] for f in fields)),
         "fields": fields, "snapshot_review": source_rows,
+        "layer_review": layer_review(base, overlay, fresh, manifest, ledger),
         "edge_count": len(edges), "missing_locators": sum(not e["has_locator"] for e in edges),
+        "unresolved_versions": sum(e["version_unresolved"] for e in edges),
+        "version_mismatches": sum(not e["version_matches"] for e in edges),
         "committed_edges": edges,
     }
 
