@@ -163,3 +163,72 @@ def test_foundations_does_not_normalize_changed_wording():
     assert result["section_matches_manifest"]
     assert [r["id"] for r in result["domains"] if not r["matches_replay"]] == ["DOM-GOV"]
     assert sum(r["matches_generator"] for r in result["domains"]) == 9
+
+
+@pytest.fixture(scope="module")
+def triage_review():
+    before = snapshot()
+    result = run("review_bc.py", "--triage")
+    assert result.returncode == 0, result.stderr
+    assert before == snapshot()
+    return json.loads(result.stdout)
+
+
+def test_triage_accounts_for_every_change_without_approving_it(triage_review):
+    from collections import Counter
+    report = triage_review
+    assert report["comparison"] == "FAIL" and report["institutional_release"] == "BLOCKED"
+    assert report["summary"]["unapproved_field_changes"] == 148
+    assert not report["authoritative"]
+    rows = report["fields"]
+    assert len({(r["path"], r["field"]) for r in rows}) == len(rows) == 148
+    assert all(r["scoped_decision_ref"] is None for r in rows)
+    assert Counter(r["triage"]["action"] for r in rows) == {
+        "separate_lifecycle": 94, "retain_intent": 20, "correct": 33, "defer": 1}
+    assert Counter(r["triage"]["origin"] for r in rows) == {
+        "preexisting_layer_gap": 94, "generator_15520e3": 54}
+    assert {r["id"] for r in rows if r["triage"]["individual_review"]} == {
+        "DOM-FAIRNESS", "UGR-52"}
+    assert all(r["protected"] == (r["triage"]["action"] == "separate_lifecycle") for r in rows)
+    assert not any(r["triage"]["action"] == "retain_intent" and r["field"] not in {
+        "/concern_statement", "/provenance/batch"} for r in rows)
+
+
+def test_triage_preserves_pending_evidence(triage_review):
+    rows = triage_review["fields"]
+    assert sum(r["field"] == "/provenance/dispositions/0" and
+               r["triage"]["action"] == "correct" for r in rows) == 11
+    assert {r["field"] for r in rows if r["triage"]["action"] == "defer"} == {"/jurisdiction"}
+    assert {r["id"] for r in rows if r["triage"]["reason"] == "instrument_date"} == {
+        "UGR-25", "REF-UNESCO-RECOMMENDATION-ON"}
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "wrong_value", "wrong_group",
+                                  "new_scope", "new_input", "wrong_pointer", "empty"])
+def test_triage_refuses_drift_even_with_same_counts(triage_review, fault):
+    from copy import deepcopy
+    from review_triage import annotate
+
+    review = deepcopy(triage_review)
+    rows = review["fields"]
+    for row in rows:
+        del row["triage"]
+    if fault == "missing":
+        rows.pop()
+    elif fault == "duplicate":
+        rows[0] = rows[1]
+    elif fault == "wrong_value":
+        rows[0]["after"] = {"present": True, "value": None}
+    elif fault == "wrong_group":
+        rows[0]["protected"] = not rows[0]["protected"]
+    elif fault == "new_scope":
+        rows[0]["scoped_decision_ref"] = "UFD-008"
+    elif fault == "new_input":
+        review["input_semantic_sha256"]["ledger"] = "changed"
+    elif fault == "wrong_pointer":
+        rows[0]["field"] = "/other"
+    else:
+        rows.clear()
+    with pytest.raises(ValueError):
+        annotate(review)
+    assert all("triage" not in row for row in rows)
