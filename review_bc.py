@@ -106,7 +106,8 @@ def topic(change, field):
     return "other_review"
 
 
-def build(foundations=None, *, triage=False, sandbox=False, lifecycle=False):
+def build(foundations=None, *, triage=False, sandbox=False, lifecycle=False, policy=False):
+    lifecycle = lifecycle or policy
     sandbox = sandbox or lifecycle
     manifest = load_mapping(ROOT / "manifest.yaml")
     ledger = load_mapping(ROOT / "governance/UFD_Decisions_Ledger.yaml")
@@ -170,6 +171,10 @@ def build(foundations=None, *, triage=False, sandbox=False, lifecycle=False):
 
         review["lifecycle_review"] = reconcile_lifecycle(
             review, ROOT / "ckm-2.0.0-alpha", base, overlay, ledger)
+    if policy:
+        from review_policy import rehearse
+
+        review["policy_trial"] = rehearse(review, base, overlay, fresh, manifest, ledger, source_edges)
     return review
 
 
@@ -182,10 +187,12 @@ if __name__ == "__main__":
                         help="Run a pinned in-memory trial with lifecycle changes held separately")
     parser.add_argument("--lifecycle", action="store_true",
                         help="Verify the Alpha inventory and reconcile all 32 held records")
+    parser.add_argument("--policy-trial", action="store_true",
+                        help="Rehearse the A-G recommendations in memory without changing the original review")
     args = parser.parse_args()
     try:
         result = build(args.foundations, triage=args.triage, sandbox=args.sandbox,
-                       lifecycle=args.lifecycle)
+                       lifecycle=args.lifecycle, policy=args.policy_trial)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Review unavailable: {exc}")

@@ -460,3 +460,68 @@ def test_lifecycle_rejects_altered_archive(tmp_path, relative):
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(ValueError):
         verify_archive(root, base)
+
+
+def test_policy_trial_preserves_prior_evidence_and_held_fields(lifecycle_report):
+    before = snapshot()
+    result = run("review_bc.py", "--policy-trial")
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    policy = report.pop("policy_trial")
+    assert report == lifecycle_report and before == snapshot()
+    assert policy["institutional_release"] == "BLOCKED" and not policy["authoritative"]
+    assert policy["committed_to_policy"]["result"] == "FAIL"
+    assert policy["committed_to_policy"]["summary"]["unapproved_field_changes"] == 146
+    assert policy["committed_to_policy"]["summary"]["protected_field_changes"] == 94
+    assert policy["sandbox_to_policy"]["summary"]["field_changes"] == 1
+    assert policy["checks"]["A"] == 19 and policy["checks"]["B"] == 10
+    assert policy["checks"]["C"] == "2021-11-23" and policy["checks"]["D"] == "unknown"
+    assert policy["checks"]["E"] == "UFD-001" and policy["checks"]["F"] == "UFD-007"
+    assert policy["checks"]["G"] == "recommended"
+    assert policy["pending_edges"] == 90 and policy["missing_locators"] == 22
+
+
+@pytest.fixture(scope="module")
+def policy_inputs():
+    from tempfile import TemporaryDirectory
+    from reconcile_ckm import load_dataset, merged_view
+    from review_sandbox import trial_copy
+    with TemporaryDirectory() as work:
+        result = run("migrate_ckm.py", "--mode", "diagnostic", "--out", work + "/raw",
+                     "--report", work + "/report.json")
+        assert result.returncode == 0
+        raw = load_dataset(work + "/raw")
+    committed = merged_view(load_dataset(ROOT / "ckm-2.0.0-alpha"), load_dataset(ROOT / "ckm-staging"))
+    return trial_copy(raw, committed), committed
+
+
+@pytest.mark.parametrize("fault", ["history", "domain", "date", "jurisdiction", "fairness",
+                                    "activation", "escalation", "extra", "verification"])
+def test_policy_rejects_unintended_change(lifecycle_report, policy_inputs, fault):
+    from copy import deepcopy
+    from review_policy import check_policy, policy_copy
+    from review_sandbox import REF
+    original, committed = policy_inputs
+    copy = deepcopy(original)
+    policy = policy_copy(original, committed)
+    assert original == copy
+    if fault == "history":
+        policy["cv/CV-Auto.yaml"]["status"] = "published"
+    elif fault == "domain":
+        policy["domains/DOM-GOV.yaml"]["provenance"]["verification"] = "verified"
+    elif fault == "date":
+        policy["requirements/UGR-25.yaml"]["edges"]["derives_from"][2]["version"] = "2021-11-24"
+    elif fault == "jurisdiction":
+        policy[f"references/{REF}.yaml"]["jurisdiction"] = "International"
+    elif fault == "fairness":
+        del policy["domains/DOM-FAIRNESS.yaml"]["ratified_by"]
+    elif fault == "activation":
+        del policy["requirements/UGR-52.yaml"]["ratified_by"]
+    elif fault == "escalation":
+        policy["requirements/UGR-52.yaml"]["conformance_level"] = "mandatory"
+    elif fault == "extra":
+        policy["requirements/UGR-27.yaml"]["label"] = "Changed"
+    else:
+        policy["requirements/UGR-52.yaml"]["edges"]["derives_from"][0]["verification"] = "verified"
+    with pytest.raises(ValueError):
+        check_policy(lifecycle_report, committed, original, policy, source_edges)
