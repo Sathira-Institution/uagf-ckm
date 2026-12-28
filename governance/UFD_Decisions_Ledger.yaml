@@ -105,4 +105,4 @@ decisions:
     exclusions:
       - "No CV or other object publication lifecycle change; no Block B blanket ratification or XD-7 disposition."
       - "No source-hash waiver, object-field mutation, S8/S9 execution, institutional release, source verification, source hash replacement, or activation of remaining Batch B UGRs."
-        note: "Founder countersignature applies only to the exact prospective scopes above. Legacy pending records remain historical; no object-field scope or release authorization."
+    note: "Founder countersignature applies only to the exact prospective scopes above. Legacy pending records remain historical; no object-field scope or release authorization."
