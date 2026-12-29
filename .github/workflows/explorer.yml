@@ -1,0 +1,54 @@
+name: Explorer verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify-explorer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify pinned Alpha, Explorer projection and regressions
+        run: |
+          python validate_ckm.py ckm-2.0.0-alpha --require-ledger governance/UFD_Decisions_Ledger.yaml
+          python tools/build_explorer.py --check
+          python -m unittest discover -s tests -p test_explorer.py
+          node --check explorer/app.js
+          node --check explorer/snapshot.js
+      - name: Build deterministic deployment bundle
+        run: |
+          python tools/package_explorer.py --out explorer-review.zip
+          python tools/package_explorer.py --out explorer-review-repeat.zip
+          cmp explorer-review.zip explorer-review-repeat.zip
+      - name: Install pinned browser regression tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Browser smoke on packaged artifact (fresh desktop and narrow contexts)
+        run: |
+          mkdir "$RUNNER_TEMP/uagf-explorer"
+          unzip explorer-review.zip -d "$RUNNER_TEMP/uagf-explorer"
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/uagf-explorer" &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/explorer_browser_smoke.cjs http://127.0.0.1:8765/ "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explorer-review
+          path: explorer-review.zip
