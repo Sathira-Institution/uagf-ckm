@@ -29,6 +29,13 @@ def package(revision, assets):
     html = static["index.html"]
     if META in html or html.count(b"</head>") != 1:
         raise ValueError("Expected an unpackaged index.html")
+    # Content is served at stable filenames, but a fresh HTML response must not
+    # load JavaScript or CSS from an older cached deployment.
+    for asset in ("style.css", "snapshot.js", "app.js"):
+        token = asset.encode("ascii") + b'"'
+        if html.count(token) != 1:
+            raise ValueError("Expected exactly one static asset reference: " + asset)
+        html = html.replace(token, asset.encode("ascii") + b"?v=" + revision.encode("ascii") + b'"')
     static["index.html"] = html.replace(
         b"</head>", META + revision.encode("ascii") + b'">\n</head>'
     )
@@ -73,7 +80,7 @@ def verify_url(bundle, base):
                 raise ValueError("Invalid bundle hash for " + name)
         mismatches = []
         for name in (*ASSETS, "build-manifest.json"):
-            url = urllib.parse.urljoin(base.rstrip("/") + "/", name)
+            url = urllib.parse.urljoin(base.rstrip("/") + "/", name) + "?v=" + metadata["application_build_revision"]
             request = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
             with urllib.request.urlopen(request, timeout=30) as response:
                 actual = response.read()

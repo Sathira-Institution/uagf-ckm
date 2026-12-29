@@ -53,3 +53,5 @@ python tools/package_explorer.py --ref FULL_APPROVED_COMMIT --verify-url https:/
 ```
 
 The current Sites host is known to inject a script into served HTML. Record the source-before-hosting hash and separately compare the served assets; strict verification must report the HTML mismatch instead of asserting that all served bytes are identical. Investigate and document the exact transformation before considering a deployment verified. No DNS or hosting change is performed by these commands.
+
+The packaged HTML adds the full application revision as a query parameter on its CSS and JavaScript URLs, and share links retain that cache key. The verifier compares the corresponding versioned asset URLs. This avoids mixing cached assets across releases; it does not promise that the host retains historical builds. Verify the actual displayed revision, not the query string alone.

@@ -76,6 +76,8 @@ class ExplorerTests(unittest.TestCase):
                 self.assertEqual(digest, hashlib.sha256(archive.read(name)).hexdigest())
             self.assertIn(b'<meta name="uagf-build-revision" content="' + ref.encode(), archive.read("index.html"))
             self.assertEqual(assets["snapshot.js"], archive.read("snapshot.js"))
+            for name in ("style.css", "snapshot.js", "app.js"):
+                self.assertIn((name + "?v=" + ref + '"').encode(), archive.read("index.html"))
         self.assertNotEqual(data, package("2" * 40, assets))
         with self.assertRaises(ValueError):
             package("not-a-sha", assets)

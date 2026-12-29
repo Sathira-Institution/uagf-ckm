@@ -244,7 +244,7 @@ function modal(title,body){
   $('dialog').showModal();
 }
 function shareURL(){
-  const url=new URL(location.href);url.search='';if(th)url.searchParams.set('lang','th');url.hash=pad(current.id);return url.href;
+  const url=new URL(location.href);url.search='';if(appRevision&&location.protocol!=='file:')url.searchParams.set('v',appRevision);if(th)url.searchParams.set('lang','th');url.hash=pad(current.id);return url.href;
 }
 async function action(key){
   if(key==='language'){
