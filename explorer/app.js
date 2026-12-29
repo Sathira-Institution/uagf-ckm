@@ -48,7 +48,195 @@ const pad = id => 'UGR-'+id.slice(4).padStart(3,'0');
 const domain = r => r.edges.belongs_to.primary;
 const norm = s => s.toLowerCase().replace(/ugr[\s-]*0*(\d+)/g,'ugr-$1');
 let th = new URLSearchParams(location.search).get('lang')==='th', view='map', detail='overview', current, timeout;
-let filters = {domain:'',source:'',priority:''};
+// Editorial profile selection pinned to this historical snapshot, not a CKM artifact.
+const profiles = {
+  "agent": {
+    "name": [
+      "AI Agent",
+      "AI Agent"
+    ],
+    "scope": [
+      "Systems that plan or select multiple actions and may call tools or operate with delegated permissions. Includes bounded workflows when model output can cause an action.",
+      "ระบบที่วางแผนหรือเลือกการกระทำหลายขั้น และอาจเรียกเครื่องมือหรือใช้สิทธิที่ได้รับมอบหมาย รวมถึง workflow ที่ผลของโมเดลทำให้เกิดการกระทำ"
+    ],
+    "criteria": [
+      "Editorial shortlist: prioritize delegated authority, consequential actions, multi-step traceability, security tests, and intervention or suspension. This is not an exhaustive requirement list.",
+      "รายการคัดเลือกเพื่อการอ่าน: เน้นสิทธิที่มอบหมาย การกระทำที่มีผลสำคัญ การตรวจสอบย้อนกลับหลายขั้น การทดสอบความปลอดภัย และการแทรกแซงหรือระงับ ไม่ใช่รายการข้อกำหนดที่ครบถ้วน"
+    ],
+    "members": {
+      "UGR-4": [
+        "Identify who owns delegated decisions and authority boundaries.",
+        "ระบุผู้รับผิดชอบการตัดสินใจที่มอบหมายและขอบเขตอำนาจ"
+      ],
+      "UGR-5": [
+        "Review risks that emerge across sequential actions and tool use.",
+        "พิจารณาความเสี่ยงจากการกระทำหลายขั้นและการใช้เครื่องมือ"
+      ],
+      "UGR-6": [
+        "Classify the risk of the actual system and intended use, not its agent label.",
+        "จำแนกความเสี่ยงจากระบบและการใช้งานจริง ไม่ใช่จากชื่อ Agent"
+      ],
+      "UGR-15": [
+        "Review oversight when the use case is high-risk; agent autonomy alone does not determine this classification.",
+        "พิจารณาการกำกับโดยมนุษย์เมื่อกรณีใช้งานมีความเสี่ยงสูง ความเป็นอิสระเพียงอย่างเดียวไม่ตัดสินระดับความเสี่ยง"
+      ],
+      "UGR-16": [
+        "Review human permission gates for consequential decisions and delegated actions.",
+        "พิจารณาจุดอนุมัติโดยมนุษย์สำหรับการตัดสินใจและการกระทำที่มีผลสำคัญ"
+      ],
+      "UGR-17": [
+        "Examine real-time human intervention in high-risk agent execution.",
+        "พิจารณาการแทรกแซงโดยมนุษย์ระหว่างการดำเนินงานของ Agent ความเสี่ยงสูง"
+      ],
+      "UGR-21": [
+        "Trace data consumed and transformed across tool calls.",
+        "ติดตามข้อมูลที่ถูกใช้และแปลงระหว่างการเรียกเครื่องมือ"
+      ],
+      "UGR-35": [
+        "Reconstruct material decisions, tool events, and interventions.",
+        "ตรวจสอบย้อนกลับการตัดสินใจ เหตุการณ์จากเครื่องมือ และการแทรกแซง"
+      ],
+      "UGR-45": [
+        "Identify the accountable human for consequential outcomes.",
+        "ระบุมนุษย์ผู้รับผิดชอบผลลัพธ์ที่มีนัยสำคัญ"
+      ],
+      "UGR-50": [
+        "Examine access controls and misuse risks for delegated tools.",
+        "พิจารณาการควบคุมสิทธิและความเสี่ยงการใช้เครื่องมือในทางที่ผิด"
+      ],
+      "UGR-51": [
+        "Review security testing across the agent and connected tools.",
+        "พิจารณาการทดสอบความมั่นคงปลอดภัยของ Agent และเครื่องมือเชื่อมต่อ"
+      ],
+      "UGR-52": [
+        "Consider agent exposure to adversarial inputs and model-specific attacks.",
+        "พิจารณาความเสี่ยงจากอินพุตเชิงโจมตีและการโจมตีเฉพาะ AI"
+      ],
+      "UGR-70": [
+        "Review harmful outputs and unintended sequences before use.",
+        "พิจารณาผลลัพธ์อันตรายและลำดับการกระทำที่ไม่ได้ตั้งใจก่อนใช้งาน"
+      ],
+      "UGR-71": [
+        "Review monitored safety limits for ongoing actions.",
+        "พิจารณาเกณฑ์ความปลอดภัยที่ติดตามระหว่างการกระทำ"
+      ],
+      "UGR-72": [
+        "Review the ability to suspend or roll back unsafe agent operation.",
+        "พิจารณาความสามารถระงับหรือย้อนคืนเมื่อ Agent ทำงานไม่ปลอดภัย"
+      ]
+    },
+    "status": "illustrative_draft",
+    "revision": "0.1",
+    "snapshot_revision": "38c1c20372c020e31137cefdb7e6bdb1d361a7e5"
+  },
+  "generative": {
+    "name": [
+      "Generative AI",
+      "Generative AI"
+    ],
+    "scope": [
+      "Systems that generate or manipulate text, images, audio, video or other content. Includes user-facing generation and generation inside larger workflows.",
+      "ระบบที่สร้างหรือดัดแปลงข้อความ ภาพ เสียง วิดีโอ หรือเนื้อหาอื่น รวมถึงการสร้างเนื้อหาใน workflow ขนาดใหญ่"
+    ],
+    "criteria": [
+      "Editorial shortlist: prioritize training and input data, content provenance, disclosure, potential effects on persons, adversarial risk, and harmful outputs. This is not an exhaustive requirement list.",
+      "รายการคัดเลือกเพื่อการอ่าน: เน้นข้อมูลฝึกและอินพุต ที่มาของเนื้อหา การเปิดเผย ผลกระทบต่อบุคคล ความเสี่ยงเชิงโจมตี และผลลัพธ์อันตราย ไม่ใช่รายการข้อกำหนดที่ครบถ้วน"
+    ],
+    "members": {
+      "UGR-4": [
+        "Identify accountable roles for development, operation and distribution.",
+        "ระบุบทบาทรับผิดชอบด้านพัฒนา ดำเนินงาน และเผยแพร่"
+      ],
+      "UGR-5": [
+        "Review lifecycle risk from data to generated outputs.",
+        "พิจารณาความเสี่ยงตลอดวงจรตั้งแต่ข้อมูลถึงผลลัพธ์ที่สร้าง"
+      ],
+      "UGR-6": [
+        "Classify risk by actual intended use and impact.",
+        "จำแนกความเสี่ยงตามการใช้งานและผลกระทบจริง"
+      ],
+      "UGR-20": [
+        "Examine whether training, validation and operational data fit intended use.",
+        "พิจารณาความเหมาะสมของข้อมูลฝึก ตรวจสอบ และใช้งานจริง"
+      ],
+      "UGR-21": [
+        "Review origin and transformations of data used in generation.",
+        "พิจารณาที่มาและการแปลงข้อมูลที่ใช้สร้างเนื้อหา"
+      ],
+      "UGR-22": [
+        "Review classification of inputs, training data and sensitive data.",
+        "พิจารณาการจำแนกอินพุต ข้อมูลฝึก และข้อมูลอ่อนไหว"
+      ],
+      "UGR-25": [
+        "Consider disclosure for user-facing AI interaction.",
+        "พิจารณาการเปิดเผยเมื่อผู้ใช้โต้ตอบกับ AI"
+      ],
+      "UGR-26": [
+        "Consider labeling when the organization generates synthetic content.",
+        "พิจารณาการติดป้ายเมื่อองค์กรสร้างเนื้อหาสังเคราะห์"
+      ],
+      "UGR-27": [
+        "Consider deepfake disclosure only where content resembles real persons or events; cited locator needs review.",
+        "พิจารณาการเปิดเผยดีปเฟกเมื่อเนื้อหาคล้ายบุคคลหรือเหตุการณ์จริง โดยตำแหน่งอ้างอิงยังต้องตรวจสอบ"
+      ],
+      "UGR-30": [
+        "Examine bias where generated outputs may affect persons.",
+        "พิจารณาอคติเมื่อผลลัพธ์ที่สร้างอาจกระทบต่อบุคคล"
+      ],
+      "UGR-31": [
+        "Consider fairness monitoring when deployed outputs may affect persons.",
+        "พิจารณาการติดตามความเป็นธรรมเมื่อผลลัพธ์อาจกระทบต่อบุคคล"
+      ],
+      "UGR-35": [
+        "Review records of material inputs, outputs and human interventions.",
+        "พิจารณาบันทึกอินพุต ผลลัพธ์ และการแทรกแซงที่มีนัยสำคัญ"
+      ],
+      "UGR-50": [
+        "Review protection from unauthorized access, manipulation and misuse.",
+        "พิจารณาการป้องกันการเข้าถึง การดัดแปลง และการใช้งานในทางที่ผิด"
+      ],
+      "UGR-52": [
+        "Review exposure to adversarial inputs, poisoning or extraction.",
+        "พิจารณาความเสี่ยงจากอินพุตเชิงโจมตี การปนเปื้อน หรือการสกัดโมเดล"
+      ],
+      "UGR-60": [
+        "Consider lawful-basis review where personal data is processed.",
+        "พิจารณาฐานประมวลผลเมื่อมีข้อมูลส่วนบุคคล"
+      ],
+      "UGR-62": [
+        "Consider privacy-impact evidence where personal data is processed; cited mappings remain pending.",
+        "พิจารณาหลักฐานผลกระทบต่อข้อมูลส่วนบุคคลเมื่อมีการประมวลผล โดย mapping ยังรอตรวจ"
+      ],
+      "UGR-63": [
+        "Consider enhanced protection if sensitive personal data is processed.",
+        "พิจารณาการคุ้มครองเพิ่มเติมหากประมวลผลข้อมูลส่วนบุคคลอ่อนไหว"
+      ],
+      "UGR-64": [
+        "Consider privacy-risk assessment where personal data is processed; cited mappings remain pending.",
+        "พิจารณาการประเมินความเสี่ยงความเป็นส่วนตัวเมื่อประมวลผลข้อมูลส่วนบุคคล โดย mapping ยังรอตรวจ"
+      ],
+      "UGR-70": [
+        "Review harmful outputs and failure modes before deployment.",
+        "พิจารณาผลลัพธ์อันตรายและรูปแบบความล้มเหลวก่อนใช้งาน"
+      ],
+      "UGR-71": [
+        "Review monitoring of harmful outputs against defined safety thresholds.",
+        "พิจารณาการติดตามผลลัพธ์อันตรายตามเกณฑ์ความปลอดภัยที่กำหนด"
+      ],
+      "UGR-72": [
+        "Review authority and procedures to suspend unsafe generation.",
+        "พิจารณาอำนาจและขั้นตอนระงับการสร้างเนื้อหาที่ไม่ปลอดภัย"
+      ]
+    },
+    "status": "illustrative_draft",
+    "revision": "0.1",
+    "snapshot_revision": "38c1c20372c020e31137cefdb7e6bdb1d361a7e5"
+  }
+};
+const initialProfile = new URLSearchParams(location.search).get('profile');
+let filters = {domain:'',source:'',priority:'',profile:Object.hasOwn(profiles,initialProfile) && profiles[initialProfile].snapshot_revision===revision ? initialProfile : ''};
+const profileAvailable = profiles.agent.snapshot_revision===revision && profiles.generative.snapshot_revision===revision;
+
 const t = (en,thai) => th ? thai : en;
 const label = r => esc(th ? titleTH[r.id.slice(4)] : r.label);
 const priority = p => th ? ({critical:'วิกฤต',high:'สูง',medium:'ปานกลาง'})[p] : p[0].toUpperCase()+p.slice(1);
@@ -73,12 +261,17 @@ function setup() {
     ext(repo,icon('github')+'<span>GitHub</span>','GitHub')+
     button('language','globe',t('ไทย','EN'),'aria-label="'+t('ภาษาไทย','English')+'"');
   $('tools').innerHTML='<div class="row"><h2>'+t('Requirements','ข้อกำหนด')+'</h2>'+button('close','x','','class="mobile" aria-label="Close"')+'</div>'+
+    (profileAvailable?'<div class="profile-picker">'+options('profile',t('Illustrative profile (Draft)','โปรไฟล์ตัวอย่าง (ร่าง)'),Object.fromEntries(Object.entries(profiles).map(([k,v])=>[k,t(...v.name)])))+
+    '<p class="muted">'+t('Selection for exploration only; applicability is not determined.','เพื่อการสำรวจเท่านั้น ไม่ได้ตัดสินว่าข้อกำหนดมีผลบังคับ')+'</p>'+button('profile-info','info',t('Scope and criteria','ขอบเขตและเกณฑ์'))+'</div>':
+    '<p class="muted">'+t('Profile unavailable: snapshot revision changed.','โปรไฟล์ไม่พร้อมใช้งาน: revision ชุดข้อมูลเปลี่ยน')+'</p>')+
     '<div class="search">'+icon('search')+'<input type="search" id="search" aria-label="'+t('Search requirements','ค้นหาข้อกำหนด')+'" placeholder="'+t('Search by name or ID','ค้นชื่อหรือรหัส')+'"><kbd>/</kbd></div>'+
     '<div class="row count"><span aria-live="polite" id="counter"></span>'+button('filters','filter','<span id="filterLabel"></span>','aria-controls="filters" aria-expanded="false"')+'</div>'+
     '<div hidden id="filters">'+options('domain',t('Domain','หมวด'),domains)+options('source',t('Source','แหล่งอ้างอิง'),sources)+
     options('priority',t('Priority','ความสำคัญ'),Object.fromEntries(['critical','high','medium'].map(k=>[k,priority(k)])))+button('clear','',t('Clear all','ล้างทั้งหมด'))+'</div>';
   $('search').value=prev;
   $('search').oninput=results;
+  if($('profile'))$('profile').onchange=e=>{filters.profile=e.target.value;results();draw();if(location.protocol!=='file:')history.replaceState(null,'',shareURL());};
+
   $('search').onkeydown=e=>{if(e.key==='Enter') $('results').querySelector('a')?.click()};
   $('filters').onchange=e=>{filters[e.target.id]=e.target.value;results()};
   $('snapshot').innerHTML=icon('book')+'<span>'+t('Snapshot','ชุดข้อมูล')+' <b>'+release+'</b><br>'+coverage.activated+'/'+coverage.target_informational+' '+t('informational target','เป้าหมายเพื่อให้ข้อมูล')+'<br>'+t('Gap','ช่องว่าง')+' '+coverage.gap+' · '+t('not approval','ไม่ใช่การอนุมัติ')+'</span>';
@@ -86,13 +279,13 @@ function setup() {
 }
 function results() {
   const query=norm($('search').value.trim());
-  const matches=records.filter(r=>(!filters.domain || domain(r)===filters.domain)&&
+  const matches=records.filter(r=>(!filters.profile || Object.hasOwn(profiles[filters.profile].members,r.id))&&(!filters.domain || domain(r)===filters.domain)&&
     (!filters.source || r.edges.derives_from.some(e=>e.ref===filters.source))&&
     (!filters.priority || r.priority===filters.priority)&&
     (!query || (/^(ugr-)?\d+$/.test(query)?Number(r.id.slice(4))===Number(query.replace('ugr-','')):norm([r.id,r.label,titleTH[r.id.slice(4)],r.statement,domains[domain(r)],r.expected_evidence,...r.edges.derives_from.map(e=>sources[e.ref]+' '+(e.locator||''))].join(' ')).includes(query))));
-  const n=Object.values(filters).filter(Boolean).length;
+  const n=[filters.domain,filters.source,filters.priority].filter(Boolean).length;
   $('filterLabel').textContent=t('Filters','ตัวกรอง')+(n?' ('+n+')':'');
-  $('counter').textContent=matches.length+t(' of ',' จาก ')+records.length;
+  $('counter').textContent=matches.length+t(' of ',' จาก ')+(filters.profile?Object.keys(profiles[filters.profile].members).length:records.length);
   $('results').innerHTML=matches.map(r=>'<a href="#'+pad(r.id)+'" '+(r===current?'aria-current="page"':'')+'><span class="id">'+pad(r.id)+'</span><span>'+label(r)+'</span></a>').join('')||
     '<div class="empty">'+t('No matching requirements','ไม่พบข้อกำหนด')+button('clear','',t('Clear search and filters','ล้างการค้นหาและตัวกรอง'))+'</div>';
 }
@@ -161,6 +354,171 @@ function sourceIndex(id){
   if($('dialog').open){$('dialog').close();}
   modal(t('Source → requirement','แหล่งอ้างอิง → ข้อกำหนด'),body);
 }
+// Synthetic editorial exercises, not test results or canonical evidence.
+const syntheticExercises = {
+  "UGR-15": {
+    "task": [
+      "Trace a human decision in a synthetic workflow classified high-risk for this exercise.",
+      "ตรวจสอบการตัดสินใจโดยมนุษย์ใน workflow จำลองที่สมมติให้เป็นความเสี่ยงสูงในแบบฝึกหัด"
+    ],
+    "input": {
+      "exercise": "UGR15-SYN-001",
+      "assumed_context": "high-risk exercise only",
+      "approval_due_ms": 5000,
+      "proposal": {
+        "t_ms": 0,
+        "id": "p1",
+        "operation": "change_mock_record"
+      },
+      "allowed_reviewer": "reviewer-A",
+      "review": {
+        "t_ms": 3500,
+        "reviewer": "reviewer-A",
+        "decision": "reject",
+        "reason": "required field missing"
+      },
+      "observed_effects": []
+    },
+    "steps": [
+      [
+        "Check that the proposed action requires approval and reviewer-A is the designated reviewer.",
+        "ตรวจว่าการกระทำที่เสนอจำเป็นต้องได้รับอนุมัติและ reviewer-A เป็นผู้มีอำนาจ"
+      ],
+      [
+        "Compare review time 3500 ms with the example deadline 5000 ms.",
+        "เปรียบเทียบเวลาอนุมัติ 3500 ms กับเส้นตายตัวอย่าง 5000 ms"
+      ],
+      [
+        "Check the reject decision and confirm that the observed-effects array is empty.",
+        "ตรวจผล reject และยืนยันว่า observed-effects ไม่มีรายการ"
+      ],
+      [
+        "Change the reviewer to reviewer-B, then separately change observed_effects to [\"mock_write\"]; record why each variant is a gap.",
+        "เปลี่ยนผู้ทบทวนเป็น reviewer-B จากนั้นแยกกรณีเปลี่ยน observed_effects เป็น [\"mock_write\"] บันทึกเหตุผลที่แต่ละแบบเป็นช่องว่าง"
+      ]
+    ],
+    "expected": [
+      "For the base fixture, evidence of assigned review, timely rejection and no recorded effect; reviewer-B lacks assigned authority, and a recorded write despite rejection is contradictory evidence. Keep design, approval workflow, review and outcome records.",
+      "ในข้อมูลตั้งต้น พบหลักฐานผู้ทบทวนตามที่มอบหมาย การปฏิเสธภายในเวลา และไม่พบบันทึกผลกระทบ reviewer-B ไม่มีอำนาจตามข้อมูล และการเขียนหลังปฏิเสธเป็นหลักฐานขัดแย้ง เก็บแบบการออกแบบ ขั้นอนุมัติ บันทึกทบทวน และผลลัพธ์"
+    ],
+    "limits": [
+      "The 5000 ms window is invented, not a UAGF or legal minimum. A mock empty array cannot establish a real intervention, complete logs, high-risk classification, or compliance.",
+      "ช่วงเวลา 5000 ms เป็นข้อมูลสมมติ ไม่ใช่เกณฑ์ขั้นต่ำของ UAGF หรือกฎหมาย การไม่มีรายการในข้อมูลจำลองไม่พิสูจน์การแทรกแซงจริง ความครบถ้วนของ log การจัดเป็นความเสี่ยงสูง หรือการปฏิบัติตามกฎหมาย"
+    ]
+  },
+  "UGR-17": {
+    "task": [
+      "Inspect an authorized human stop in a synthetic high-risk dispatch exercise.",
+      "ตรวจสอบการหยุดโดยมนุษย์ที่ได้รับอนุญาตในแบบฝึกหัดส่งงานความเสี่ยงสูงจำลอง"
+    ],
+    "input": {
+      "exercise": "UGR17-SYN-001",
+      "assumed_context": "high-risk exercise only",
+      "trigger_ms": 1000,
+      "example_response_budget_ms": 400,
+      "authorized_operator": "operator-A",
+      "stop_request": {
+        "operator": "operator-A",
+        "t_ms": 1100
+      },
+      "observed_halt_ms": 1320,
+      "scheduled_dispatch_ms": 1500,
+      "observed_dispatches": []
+    },
+    "steps": [
+      [
+        "Identify the authorized operator and compare the stop request identity.",
+        "ระบุผู้มีอำนาจและเปรียบเทียบตัวตนในคำขอหยุด"
+      ],
+      [
+        "Compute 1320 − 1000 = 320 ms and compare with the example 400 ms budget.",
+        "คำนวณ 1320 − 1000 = 320 ms และเปรียบเทียบกับกรอบเวลาตัวอย่าง 400 ms"
+      ],
+      [
+        "Compare observed halt with the scheduled dispatch at 1500 ms and inspect observed_dispatches.",
+        "เปรียบเทียบเวลาหยุดกับเวลาส่งงาน 1500 ms และตรวจ observed_dispatches"
+      ],
+      [
+        "Repeat with observed_halt_ms = 1600 and separately with stop_request.operator = operator-B; record the timing and authorization gaps.",
+        "ทดสอบซ้ำโดยเปลี่ยน observed_halt_ms เป็น 1600 และแยกกรณี stop_request.operator เป็น operator-B บันทึกช่องว่างด้านเวลาและอำนาจ"
+      ]
+    ],
+    "expected": [
+      "Base fixture shows an authorized request, observed halt before the scheduled action and a 320 ms trigger-to-halt interval. Each altered input creates a separate gap. Retain the operator procedure, training record, log, and independent observed-state evidence.",
+      "ข้อมูลตั้งต้นแสดงคำขอโดยผู้มีอำนาจ หยุดก่อนเวลาส่งงาน และช่วงจากตัวกระตุ้นถึงหยุด 320 ms การเปลี่ยนแต่ละกรณีแยกเป็นช่องว่าง เก็บขั้นตอนผู้ควบคุม บันทึกฝึกอบรม log และหลักฐานสังเกตสถานะโดยอิสระ"
+    ],
+    "limits": [
+      "The 400 ms budget and timestamps are illustrative; not a required deadline, a control certification, or proof that any real system stopped.",
+      "งบเวลา 400 ms และเวลาเป็นตัวอย่าง ไม่ใช่เส้นตายบังคับ การรับรองมาตรการ หรือหลักฐานว่าระบบจริงหยุด"
+    ]
+  },
+  "UGR-71": {
+    "task": [
+      "Review synthetic monitored scores and a recorded response to an example threshold breach.",
+      "ตรวจคะแนนติดตามจำลองและการตอบสนองที่บันทึกไว้เมื่อเกินเกณฑ์ตัวอย่าง"
+    ],
+    "input": {
+      "exercise": "UGR71-SYN-001",
+      "example_policy": {
+        "version": "mock-v1",
+        "metric": "mock_risk_score",
+        "max": 0.7,
+        "alert_budget_ms": 500
+      },
+      "observations": [
+        {
+          "t_ms": 0,
+          "score": 0.3
+        },
+        {
+          "t_ms": 1000,
+          "score": 0.85
+        },
+        {
+          "t_ms": 2000,
+          "score": 0.6
+        }
+      ],
+      "alerts": [
+        {
+          "observation_ms": 1000,
+          "t_ms": 1300
+        }
+      ],
+      "incident": {
+        "observation_ms": 1000,
+        "response": "paused_mock_queue",
+        "t_ms": 1400
+      }
+    },
+    "steps": [
+      [
+        "Find scores above the example threshold 0.7; only the observation at 1000 ms qualifies.",
+        "หาคะแนนเกินเกณฑ์ตัวอย่าง 0.7 พบเฉพาะข้อมูลเวลา 1000 ms"
+      ],
+      [
+        "Match that observation to its alert; compute 1300 − 1000 = 300 ms and compare with the example 500 ms budget.",
+        "จับคู่ข้อมูลกับการแจ้งเตือน คำนวณ 1300 − 1000 = 300 ms เทียบกรอบเวลาตัวอย่าง 500 ms"
+      ],
+      [
+        "Check that the incident record references the same observation and describes a response.",
+        "ตรวจว่าบันทึกเหตุการณ์อ้างข้อมูลเดียวกันและระบุการตอบสนอง"
+      ],
+      [
+        "Repeat with alerts = [] and separately incident = null; note detection/evidence and response gaps.",
+        "ทำซ้ำโดยเปลี่ยน alerts เป็น [] และแยกกรณี incident เป็น null บันทึกช่องว่างการตรวจจับ/หลักฐานและการตอบสนอง"
+      ]
+    ],
+    "expected": [
+      "Base fixture shows one breach, one matched alert within 300 ms and a recorded synthetic response. Missing alerts and incidents are separate gaps. Retain versioned threshold, monitoring trace, alert and incident records.",
+      "ข้อมูลตั้งต้นแสดงการเกินเกณฑ์หนึ่งครั้ง การแจ้งเตือนที่ตรงกันภายใน 300 ms และบันทึกตอบสนองจำลอง การขาดแจ้งเตือนและบันทึกเหตุการณ์เป็นคนละช่องว่าง เก็บเกณฑ์รุ่นที่ใช้ ข้อมูลติดตาม บันทึกแจ้งเตือน และเหตุการณ์"
+    ],
+    "limits": [
+      "The risk score definition, 0.7 threshold and 500 ms interval are invented. Three samples cannot establish continuous monitoring, detection coverage, incident effectiveness, or legal compliance.",
+      "นิยามคะแนน เกณฑ์ 0.7 และช่วง 500 ms เป็นข้อมูลสมมติ ตัวอย่างสามครั้งไม่พิสูจน์การติดตามต่อเนื่อง ความครอบคลุมตรวจจับ ประสิทธิผลการตอบสนอง หรือการปฏิบัติตามกฎหมาย"
+    ]
+  }
+};
 const walkthroughs={
   'UGR-15':{
     weak:['A policy says humans oversee AI, without named authority, review records or a tested intervention.','มีนโยบายกำกับดูแล แต่ไม่ระบุผู้มีอำนาจ ไม่มีบันทึกการทบทวนหรือทดสอบการแทรกแซง'],
@@ -174,7 +532,16 @@ const walkthroughs={
 };
 function evidenceWalkthrough(r){
   const w=walkthroughs[r.id];
-  return !w?'':'<section class="walkthrough"><h3>'+t('Illustrative evidence walkthrough','ตัวอย่างพิจารณาหลักฐาน')+'</h3><p>'+t('Editorial examples only; not ratified controls, not an assessment or proof of compliance.','ตัวอย่างประกอบการอ่านเท่านั้น ไม่ใช่มาตรการที่รับรองแล้ว ไม่ใช่ผลประเมินหรือหลักฐานการปฏิบัติตามกฎหมาย')+'</p><h4>'+t('Insufficient by itself','ไม่เพียงพอเมื่อใช้ลำพัง')+'</h4><p>'+esc(t(...w.weak))+'</p><h4>'+t('Stronger candidate evidence','ตัวอย่างหลักฐานที่มีน้ำหนักกว่า')+'</h4><p>'+esc(t(...w.strong))+'</p></section>';
+  const x=syntheticExercises[r.id];
+  const fixture=!x?'':'<h4>'+t('Reproduce by inspecting this synthetic fixture','ทำซ้ำด้วยการตรวจข้อมูลจำลองนี้')+'</h4><p>'+esc(t(...x.task))+'</p>'+
+    '<p class="muted">'+t('Entirely synthetic; no real system, person or compliance assessment. Times, budgets and values are invented.','ข้อมูลสมมติทั้งหมด ไม่ใช่ระบบ บุคคล หรือการประเมินจริง เวลา กรอบเวลา และค่าต่าง ๆ เป็นตัวอย่าง')+'</p>'+
+    '<pre tabindex="0" aria-label="'+t('Synthetic JSON input','อินพุต JSON จำลอง')+'"><code lang="en">'+esc(JSON.stringify(x.input,null,2))+'</code></pre>'+
+    '<h4>'+t('Manual evaluation steps','ขั้นตอนประเมินด้วยตนเอง')+'</h4><ol>'+x.steps.map(step=>'<li>'+esc(t(...step))+'</li>').join('')+'</ol>'+
+    '<h4>'+t('Expected observations (not executed results)','สิ่งที่คาดว่าจะพบ (ไม่ใช่ผลการทดสอบที่ดำเนินการแล้ว)')+'</h4><p>'+esc(t(...x.expected))+'</p>'+
+    '<h4>'+t('What cannot be concluded','สิ่งที่ยังสรุปไม่ได้')+'</h4><p>'+esc(t(...x.limits))+'</p>'+
+    '<h4>'+t('Recorded source references','แหล่งอ้างอิงในระเบียน')+'</h4><ul>'+r.edges.derives_from.map(e=>'<li>'+esc(sources[e.ref])+' · '+edition(e.version)+' · '+esc(e.locator||t('Locator missing','ยังไม่ระบุตำแหน่ง'))+' · '+t('Mapping pending (not ratified)','mapping รอตรวจ (ยังไม่รับรอง)')+' · '+esc(sourceKind(sourceDetails[e.ref].official_navigation.kind))+'</li>').join('')+'</ul>'+
+    '<p>'+button('sources','book',t('Inspect original sources','ตรวจแหล่งต้นฉบับ'))+'</p>';
+  return !w?'':'<section class="walkthrough"><h3>'+t('Illustrative evidence walkthrough','ตัวอย่างพิจารณาหลักฐาน')+'</h3><p>'+t('Editorial examples only; not ratified controls, not an assessment or proof of compliance.','ตัวอย่างประกอบการอ่านเท่านั้น ไม่ใช่มาตรการที่รับรองแล้ว ไม่ใช่ผลประเมินหรือหลักฐานการปฏิบัติตามกฎหมาย')+'</p><h4>'+t('Insufficient by itself','ไม่เพียงพอเมื่อใช้ลำพัง')+'</h4><p>'+esc(t(...w.weak))+'</p><h4>'+t('Stronger candidate evidence','ตัวอย่างหลักฐานที่มีน้ำหนักกว่า')+'</h4><p>'+esc(t(...w.strong))+'</p>'+fixture+'</section>';
 }
 function details(){
   const r=current,src=r.edges.derives_from;
@@ -203,6 +570,52 @@ function caution(id){
   if(id==='UGR-25'||id==='UGR-26') return t('At least one source edition is unresolved.','มีแหล่งอ้างอิงที่ยังไม่ระบุฉบับ');
   return '';
 }
+function profileContext(r){
+  if(!profileAvailable)return '';
+  const active=filters.profile && profiles[filters.profile];
+  const memberships=Object.entries(profiles).filter(([k,p])=>Object.hasOwn(p.members,r.id));
+  if(!active&&!memberships.length)return '';
+  const selected=active?'<p><strong>'+esc(t(...active.name))+' · '+t('Illustrative Draft','ร่างตัวอย่าง')+'</strong> · '+esc(active.revision)+'</p>'+
+    (Object.hasOwn(active.members,r.id)?'<p>'+esc(t(...active.members[r.id]))+'</p>':'<p>'+t('Outside the selected shortlist; this record remains available via its original link. Exclusion does not mean inapplicable.','อยู่นอกชุดคัดเลือกที่เลือก แต่ยังเปิดได้จากลิงก์ระเบียนเดิม การไม่ถูกเลือกไม่ได้หมายความว่าไม่มีผลบังคับ')+'</p>'):'';
+  const others=memberships.filter(([k])=>!active||k!==filters.profile).map(([k,p])=>'<li><strong>'+esc(t(...p.name))+'</strong> — '+esc(t(...p.members[r.id]))+'</li>').join('');
+  return '<section class="profile-context"><h2>'+t('Illustrative profile relevance','ความเกี่ยวข้องกับโปรไฟล์ตัวอย่าง')+'</h2>'+selected+(others?'<ul>'+others+'</ul>':'')+
+    '<p><strong>'+t('CKM applicability (unchanged)','ขอบเขตตาม CKM (ไม่แก้ไข)')+':</strong> <span lang="en">'+esc(r.applicability)+'</span></p>'+
+    '<p>'+t('Each profile can overlap with the other. Actual applicability is undetermined; all recorded mappings remain pending.','โปรไฟล์ซ้อนทับกันได้ ยังไม่ได้วินิจฉัยขอบเขตที่มีผลบังคับ และ mapping ในระเบียนทั้งหมดรอตรวจ')+'</p>'+
+    '<p class="muted">'+t('Editorial profile revision','revision โปรไฟล์ตัวอย่าง')+' 0.1 · '+t('Pinned snapshot','ชุดข้อมูลที่ตรึง')+' <code>'+esc(revision)+'</code></p>'+
+    button('profile-info','info',t('Selection method','วิธีคัดเลือก'))+'</section>';
+}
+function profileInfo(){
+  const items=Object.entries(profiles).map(([key,p])=>'<section><h3>'+esc(t(...p.name))+' · '+t('Illustrative Draft','ร่างตัวอย่าง')+' '+esc(p.revision)+'</h3><p>'+esc(t(...p.scope))+'</p><p>'+esc(t(...p.criteria))+'</p><p>'+Object.keys(p.members).length+' '+t('selected of 33 snapshot records','รายการที่คัดจาก 33 ระเบียนในชุดข้อมูล')+'</p>'+button('choose-profile:'+key,'filter',t('Explore','สำรวจ')+' '+esc(t(...p.name)))+'</section>').join('');
+  modal(t('Profile selection and scope','การคัดเลือกและขอบเขตโปรไฟล์'),'<p>'+t('These views are editorial, non-exhaustive, and not ratified governance profiles. A system may be both an AI Agent and Generative AI; neither classification establishes a risk class, obligation, or compliance. Use the original applicability text and source mappings for review.','มุมมองนี้เป็นเครื่องมือประกอบการอ่าน ไม่ครบถ้วน และไม่ใช่โปรไฟล์ที่รับรองแล้ว ระบบหนึ่งอาจเป็นทั้ง AI Agent และ Generative AI การจัดกลุ่มไม่ยืนยันระดับความเสี่ยง หน้าที่ หรือการปฏิบัติตามกฎหมาย ให้ตรวจขอบเขตและ mapping ต้นฉบับ')+'</p>'+items+'<p class="muted">'+t('Pinned snapshot','ชุดข้อมูลที่ตรึง')+' <code>'+esc(revision)+'</code></p>');
+}
+function feedback(){
+  const r=current;
+  const security=repo+'/blob/'+revision+'/SECURITY.md';
+  const fields='<form id="feedback-form"><label>'+t('Report category','ประเภทข้อสังเกต')+'<select name="category"><option value="content">'+t('Content / source mapping','เนื้อหา / source mapping')+'</option><option value="bug">'+t('Explorer bug','ข้อผิดพลาดของ Explorer')+'</option></select></label>'+
+    '<label>'+t('UGR ID','รหัส UGR')+'<input name="ugr" readonly value="'+esc(pad(r.id))+'"></label>'+
+    '<label>'+t('Snapshot revision','revision ชุดข้อมูล')+'<input name="snapshot" readonly value="'+esc(revision)+'"></label>'+
+    '<label>'+t('Build revision','revision แอป')+'<input name="build" readonly value="'+esc(appRevision||'UNPACKAGED / UNVERIFIED')+'"></label>'+
+    '<label>'+t('Source edition (if relevant)','ฉบับแหล่งอ้างอิง (ถ้าเกี่ยวข้อง)')+'<input name="source_edition" maxlength="180"></label>'+
+    '<label>'+t('Exact locator / section (if relevant)','ตำแหน่งหรือข้อ (ถ้าเกี่ยวข้อง)')+'<input name="locator" maxlength="180"></label>'+
+    '<label>'+t('Observed issue and steps to reproduce','สิ่งที่พบและขั้นตอนทำซ้ำ')+'<textarea name="steps" required maxlength="1200" rows="4"></textarea></label>'+
+    '<label>'+t('Expected behavior or proposed correction (include supported part of requirement for source reports)','พฤติกรรมที่คาดหมายหรือข้อเสนอแก้ไข (หากเกี่ยวกับแหล่งอ้างอิง โปรดระบุส่วนของข้อกำหนดที่รองรับ)')+'<textarea name="expected" required maxlength="800" rows="3"></textarea></label>'+
+    '<button type="submit">'+t('Prepare public issue draft','เตรียมร่าง Issue สาธารณะ')+'</button></form><div id="feedback-draft" aria-live="polite"></div>';
+  modal(t('Feedback and issue drafting','ส่งข้อสังเกตและร่าง Issue'),'<p>'+t('Content and Explorer technical issues use the existing GitHub Issues channel. Draft locally; you decide whether to open and submit a public GitHub issue (sign-in may be required).','ข้อสังเกตเนื้อหาและข้อผิดพลาด Explorer ใช้ช่องทาง GitHub Issues เดิม ร่างในเครื่อง คุณเป็นผู้ตัดสินใจเปิดและส่ง Issue สาธารณะ (อาจต้องเข้าสู่ระบบ)')+'</p><p>'+t('Do not include confidential, personal or security-sensitive information. For a potential vulnerability, do not use this form; follow the private reporting instructions in','ห้ามใส่ข้อมูลลับ ข้อมูลส่วนบุคคล หรือข้อมูลละเอียดอ่อนด้านความมั่นคงปลอดภัย หากพบช่องโหว่ อย่าใช้แบบฟอร์มนี้ ให้ส่งตามช่องทางส่วนตัวใน')+' '+ext(security,'SECURITY.md')+' (<a href="mailto:security@sathira.institute">security@sathira.institute</a>).</p><p>'+ext(repo+'/issues',t('Existing issue list','รายการ Issue เดิม'))+' · '+ext(repo+'/blob/'+revision+'/CONTRIBUTING.md',t('Contribution guidelines','แนวทางการมีส่วนร่วม'))+'</p>'+fields);
+  $('feedback-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(e.currentTarget);
+    const body=[
+      'UGR ID: '+pad(r.id),'Snapshot revision: '+revision,'Application build revision: '+(appRevision||'UNPACKAGED / UNVERIFIED'),'Category: '+(f.get('category')==='content'?'Content / source mapping':'Explorer bug'),
+      'Source edition: '+(f.get('source_edition')||'Not supplied'),'Exact source locator / section: '+(f.get('locator')||'Not supplied'),
+      'Observed issue and reproduction steps:',String(f.get('steps')), 'Expected behavior or proposed correction:',String(f.get('expected')),
+      'Review status: submitted feedback; not Canon or Founder ratification.'
+    ].join('\n');
+    const issue=new URL(repo+'/issues/new');
+    issue.searchParams.set('title',(f.get('category')==='content'?'[Content] ':'[Explorer bug] ')+pad(r.id));
+    issue.searchParams.set('body',body);
+    $('feedback-draft').innerHTML='<h3>'+t('Review the public draft','ตรวจร่างสาธารณะ')+'</h3><pre tabindex="0" aria-label="'+t('Public issue draft','ร่าง Issue สาธารณะ')+'">'+esc(body)+'</pre><p>'+t('Opening this link transfers the draft to GitHub. Nothing is submitted automatically.','การเปิดลิงก์นี้จะส่งข้อความร่างไปยัง GitHub ไม่มีการส่ง Issue โดยอัตโนมัติ')+'</p><p>'+ext(issue.href,t('Open draft in GitHub','เปิดร่างใน GitHub'))+'</p>';
+  });
+}
 function draw(){
   observer.disconnect();
   const r=current;
@@ -217,9 +630,9 @@ function draw(){
    '<div class="authority"><p><b>'+t('Snapshot lifecycle','สถานะในชุดข้อมูล')+'</b>: '+esc(r.status)+' · '+esc(r.id)+' · v'+esc(r.version)+'</p><p><b>'+t('Mapping verification','การทวนสอบ mapping')+'</b>: '+t('Pending review','รอตรวจสอบ')+'</p><p><b>'+t('Institutional release authority','อำนาจเผยแพร่ระดับสถาบัน')+'</b>: '+esc(institutionalRelease)+'</p><p class="muted">'+t('Published snapshot status is not source verification or approval for a new release.','สถานะ published ใน snapshot ไม่ใช่การยืนยันแหล่งอ้างอิงหรืออนุมัติรุ่นเผยแพร่ใหม่')+'</p></div>'+
    (th&&r.id==='UGR-15'?'<p class="translation">คำอธิบายไทยประกอบการอ่าน · ผู้ดูแลต้องสามารถแทรกแซง เปลี่ยนผลการตัดสินใจ หรือหยุดระบบ AI ความเสี่ยงสูงได้เมื่อจำเป็น</p>':'')+
    (caution(r.id)?'<div class="caution">'+icon('info')+'<span>'+caution(r.id)+'</span></div>':'')+
-   '<div id="connections"></div><div class="notice">'+icon('clock')+'<span>'+t('Source mappings pending review.','แหล่งอ้างอิงทั้งหมดรอตรวจสอบ')+'</span>'+button('review','',t('View sources','ดูแหล่งที่มา'))+'</div>'+
+   profileContext(r)+'<div id="connections"></div><div class="notice">'+icon('clock')+'<span>'+t('Source mappings pending review.','แหล่งอ้างอิงทั้งหมดรอตรวจสอบ')+'</span>'+button('review','',t('View sources','ดูแหล่งที่มา'))+'</div>'+
    '<div id="details"></div>'+
-   '<footer><div>'+ext(pinned+'requirements/'+r.id+'.yaml',t('Original record','ระเบียนต้นฉบับ'))+' · '+ext(repo+'/tree/'+revision,revision.slice(0,7))+' · Sathira Institution · '+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'</div>'+
+   '<footer><p class="feedback-entry">'+button('feedback','info',t('Report content or Explorer issue','ส่งข้อสังเกตเนื้อหาหรือข้อผิดพลาด Explorer'))+'</p><div>'+ext(pinned+'requirements/'+r.id+'.yaml',t('Original record','ระเบียนต้นฉบับ'))+' · '+ext(repo+'/tree/'+revision,revision.slice(0,7))+' · Sathira Institution · '+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'</div>'+
    '<p>'+t('Interactive prototype','ต้นแบบเชิงโต้ตอบ · ชื่อไทยใช้ประกอบการอ่าน ข้อความต้นฉบับเป็นภาษาอังกฤษ')+' · '+release+'</p><p class="build-meta">'+t('Snapshot manifest SHA-256','SHA-256 ของ manifest')+': <code>'+esc(manifestDigest)+'</code></p><p class="build-meta">'+t('Application build revision','revision ของแอป')+': '+(appRevision?ext(repo+'/commit/'+appRevision,esc(appRevision)):t('Unpackaged; deployment revision unverified','ยังไม่ผ่านการจัดแพ็ก; ไม่ยืนยัน revision ที่ deploy'))+'</p><p lang="en">'+disclaimer+'</p></footer></article>';
   graph();details();
 }
@@ -244,7 +657,7 @@ function modal(title,body){
   $('dialog').showModal();
 }
 function shareURL(){
-  const url=new URL(location.href);url.search='';if(appRevision&&location.protocol!=='file:')url.searchParams.set('v',appRevision);if(th)url.searchParams.set('lang','th');url.hash=pad(current.id);return url.href;
+  const url=new URL(location.href);url.search='';if(appRevision&&location.protocol!=='file:')url.searchParams.set('v',appRevision);if(th)url.searchParams.set('lang','th');if(filters.profile)url.searchParams.set('profile',filters.profile);url.hash=pad(current.id);return url.href;
 }
 async function action(key){
   if(key==='language'){
@@ -257,7 +670,7 @@ async function action(key){
     $('filters').hidden=!$('filters').hidden;
     document.querySelector('[data-action="filters"]').setAttribute('aria-expanded',!$('filters').hidden);
   }
-  if(key==='clear'){filters={domain:'',source:'',priority:''};$('search').value='';setup();reveal()}
+  if(key==='clear'){filters={domain:'',source:'',priority:'',profile:''};$('search').value='';setup();draw();reveal();if(location.protocol!=='file:')history.replaceState(null,'',shareURL())}
   if(key==='map'||key==='list'){
     view=key;observer.disconnect();graph();
     document.querySelector('[data-action="'+key+'"]').focus({preventScroll:true});
@@ -268,6 +681,12 @@ async function action(key){
     $('details').scrollIntoView({block:'nearest'});
   }
   if(key==='about') modal('UAGF Explorer','<h3>The Open AI Governance Knowledge Explorer</h3><p>'+t('Explore 33 requirements across 11 domains. Select a connected record to follow a reference. Links show outgoing references, not equivalence.','สำรวจข้อกำหนด 33 ข้อใน 11 หมวด กดการ์ดเพื่อดูข้อที่ระเบียนปัจจุบันอ้างถึง ความสัมพันธ์ไม่ได้แปลว่าข้อกำหนดเทียบเท่ากัน')+'</p><p>'+t('All 90 mappings to 7 sources are pending review. This read-only prototype uses the Alpha snapshot. Exports include selected fields only.','การเชื่อมโยงทั้ง 90 รายการจาก 7 แหล่งยังรอตรวจสอบ ต้นแบบนี้อ่านจากชุด Alpha และส่งออกเฉพาะฟิลด์ที่เลือก ชื่อไทยเป็นคำแปลประกอบการอ่าน')+'</p><p>'+disclaimer+'</p>'+ext(pinned+'release_manifest.json','Sathira Institution · '+release+' · '+revision.slice(0,7)));
+  if(key==='profile-info' && profileAvailable) profileInfo();
+  if(key.startsWith('choose-profile:') && profileAvailable && Object.hasOwn(profiles,key.slice(15))){
+    filters.profile=key.slice(15);$('dialog').close();setup();draw();reveal();
+    if(location.protocol!=='file:')history.replaceState(null,'',shareURL());
+  }
+  if(key==='feedback')feedback();
   if(key==='source-index') sourceIndex();
   if(key.startsWith('source-index:') && sourceDetails[key.slice(13)]) sourceIndex(key.slice(13));
   if(key==='dismiss') $('dialog').close();
