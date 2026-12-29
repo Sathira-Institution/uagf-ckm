@@ -9,6 +9,7 @@ import sys
 from collections import Counter
 from review_source_observations import ADDITIONAL_NOTES, SCOPES
 
+# Pinned review INPUT commit; this is not the commit running the generator.
 REVIEW_HEAD = "6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b"
 SNAPSHOT_HEAD = "0a2f16acf8697dd66284f1004afb61acf498100c"
 REPO = "https://github.com/Sathira-Institution/uagf-ckm/blob/"
@@ -38,6 +39,17 @@ INSTRUMENTS = {
                                      "unknown (committed value)", "committed edition unresolved; official adoption and paragraph 38 observed, not ratified"),
     "REF-C2PA": ("https://spec.c2pa.org/", "C2PA specifications index", "technical specification",
                  "International", "multiple editions; no exact version selected"),
+}
+
+# Issuers/publishing authorities of the referenced instruments, not edition verification.
+ISSUERS = {
+    "REF-EUAIA": "European Parliament and Council of the European Union",
+    "REF-TH-PDPA": "Kingdom of Thailand (2019 Royal Gazette; DIT is the hosting authority)",
+    "REF-NIST-AIRMF": "National Institute of Standards and Technology (NIST)",
+    "REF-ISO42001": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+    "REF-OECD-AIP": "Organisation for Economic Co-operation and Development (OECD) Council",
+    "REF-UNESCO-RECOMMENDATION-ON": "UNESCO General Conference",
+    "REF-C2PA": "Coalition for Content Provenance and Authenticity (C2PA)"
 }
 
 # Each note refers to one exact occurrence, not an instrument-wide verdict.
@@ -110,6 +122,7 @@ def register(report):
          "Verification state changed; refresh the register")
     seen = set()
     rows = []
+    must(set(ISSUERS) == set(INSTRUMENTS), "Each source instrument requires an issuer")
     must(set(SCOPES) == set(NOTES), "Source observations require explicit scope")
     for edge in edges:
         idx = int(edge["pointer"].rsplit("/", 1)[1])
@@ -135,7 +148,7 @@ def register(report):
         scope = SCOPES.get(key, "No substantive scope or exceptions assessed; source-text evidence unavailable.")
         owner = ("ISO standards reviewer" if state == "licensed_text_required" else
                  "Technical specification reviewer" if state == "edition_required" else "Source and applicability reviewer")
-        rows.append({**edge, "source_record_url": url, "instrument_edition_note": edition,
+        rows.append({**edge, "source_record_url": url, "issuer": ISSUERS[edge["ref"]], "instrument_edition_note": edition,
                      "source_kind": kind, "jurisdiction_note": jurisdiction, "access_note": access,
                      "source_review_state": state, "candidate_locator_or_edition": candidate,
                      "observation_url": evidence_url,
@@ -184,11 +197,12 @@ def register(report):
                           "review_owner_role": owner, "owner_assignment": "proposed_role_unassigned",
                           "review_status": status, "missing_evidence_or_decision": needed,
                           "evidence": {"comparison": "review_bc.py committed-to-diagnostic",
-                                       "review_head": REVIEW_HEAD,
+                                       "review_head": REVIEW_HEAD, "review_input_commit": REVIEW_HEAD,
                                        "field_fingerprint_sha256": FIELD_FINGERPRINT,
                                        "record_path": field["path"], "historical_alpha_record_url": record_url,
                                        "json_pointer": field["field"]}})
     return {"mode": "review_only", "review_head": REVIEW_HEAD,
+            "review_input_commit": REVIEW_HEAD,
             "authoritative": False, "institutional_release": "BLOCKED",
             "edge_fingerprint_sha256": EDGE_FINGERPRINT,
             "field_fingerprint_sha256": FIELD_FINGERPRINT,

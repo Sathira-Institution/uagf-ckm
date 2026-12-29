@@ -9,13 +9,14 @@ From a disposable checkout with the repository dependencies installed:
 
 ```sh
 set -o pipefail
+git rev-parse HEAD # record the generator commit separately in the run evidence
 python review_bc.py | python review_source_register.py > /tmp/uagf-source-register.json
 python -m pytest -q tests/test_review_source_register.py
 ```
 
 The existing review performs its mechanical replay into a temporary directory. The added reader consumes that report on stdin and emits JSON to stdout; it cannot write a candidate, alter the repository, accept source mappings, or clear the reconciliation failure. Keep the output outside the checkout. A successful generation means inventory and data-shape checks passed, not that any mapping or decision passed.
 
-The reader pins the complete ordered 90-occurrence source inventory and sorted 148 typed field differences using separate SHA-256 fingerprints. It rejects stale input, changed verification or decision state, and an unblocked/reclassified release. Fingerprints identify the data used for this review, not the authenticity of an instrument. Each source row has a unique record path and zero-based JSON pointer, observed locator/version, official instrument URL, applicability caution and review state. Each field decision row preserves typed before/after and recorded decision references. No unapproved field is suppressed.
+The reader pins the complete ordered 90-occurrence source inventory and sorted 148 typed field differences using separate SHA-256 fingerprints. It rejects stale input, changed verification or decision state, and an unblocked/reclassified release. The output `review_input_commit` (and legacy alias `review_head`) identifies the pinned review input `6e6493c`, not the commit running the generator; record the latter separately with `git rev-parse HEAD` as shown. Fingerprints identify the data used for this review, not the authenticity of an instrument. Issuer labels identify the issuing authority independently of the hosting domain and do not verify the referenced edition. Each source row has a unique record path and zero-based JSON pointer, observed locator/version, official instrument URL, issuer/publishing authority, applicability caution and review state. Each field decision row preserves typed before/after and recorded decision references. No unapproved field is suppressed.
 
 ## Source review status
 

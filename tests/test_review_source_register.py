@@ -34,6 +34,19 @@ def test_source_register_accounts_for_every_occurrence_and_field(input_report):
                and x["owner_assignment"] == "proposed_role_unassigned" for x in rows)
     assert all(x["review_owner_role"] and x["review_status"] and x["evidence"]["json_pointer"] == x["field"]
                and x["owner_assignment"] == "proposed_role_unassigned" for x in queue)
+    expected_issuers = {
+        "REF-EUAIA": "European Parliament and Council of the European Union",
+        "REF-TH-PDPA": "Kingdom of Thailand (2019 Royal Gazette; DIT is the hosting authority)",
+        "REF-NIST-AIRMF": "National Institute of Standards and Technology (NIST)",
+        "REF-ISO42001": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+        "REF-OECD-AIP": "Organisation for Economic Co-operation and Development (OECD) Council",
+        "REF-UNESCO-RECOMMENDATION-ON": "UNESCO General Conference",
+        "REF-C2PA": "Coalition for Content Provenance and Authenticity (C2PA)"
+    }
+    assert {x["ref"]: x["issuer"] for x in rows} == expected_issuers
+    assert all(x["issuer"] == expected_issuers[x["ref"]] for x in rows)
+    assert report["review_input_commit"] == report["review_head"] == "6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b"
+    assert all(x["evidence"]["review_input_commit"] == report["review_input_commit"] for x in queue)
     assert report["decision_count"] == 148
     assert len({(x["path"], x["field"]) for x in queue}) == 148
     assert sum(x["protected"] for x in queue) == 94
