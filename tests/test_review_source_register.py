@@ -25,10 +25,15 @@ def test_source_register_accounts_for_every_occurrence_and_field(input_report):
     assert report["missing_locators"] == 22 and report["unresolved_versions"] == 2
     assert len({(x["path"], x["pointer"]) for x in rows}) == 90
     assert report["review_states"] == {
-        "partial_support": 6, "locator_mismatch": 3, "candidate_missing_locator": 2,
-        "candidate_edition": 1, "licensed_text_required": 27, "edition_required": 1,
-        "historical_edition_required": 5, "not_reviewed": 45,
+        "partial_support": 35, "locator_mismatch": 6, "candidate_missing_locator": 20,
+        "candidate_edition_and_locator": 1, "licensed_text_required": 27, "edition_required": 1,
     }
+    assert report["source_read_counts"] == {"original_text_observed": 62, "exact_text_unavailable": 28}
+    assert all(x["review_owner_role"] and x["scope_and_exceptions"]
+               and x["ratification_status"] == "pending"
+               and x["owner_assignment"] == "proposed_role_unassigned" for x in rows)
+    assert all(x["review_owner_role"] and x["review_status"] and x["evidence"]["json_pointer"] == x["field"]
+               and x["owner_assignment"] == "proposed_role_unassigned" for x in queue)
     assert report["decision_count"] == 148
     assert len({(x["path"], x["field"]) for x in queue}) == 148
     assert sum(x["protected"] for x in queue) == 94
@@ -50,6 +55,14 @@ def test_occurrences_not_instrument_wide_verdicts(input_report):
     assert wrong["source_review_state"] == "locator_mismatch"
     assert rows[("UGR-71", "/edges/derives_from/2")]["locator"] is None
     assert rows[("UGR-25", "/edges/derives_from/2")]["version_unresolved"] is True
+    assert "paragraph 38" in rows[("UGR-25", "/edges/derives_from/2")]["candidate_locator_or_edition"]
+    historical = [r for r in rows.values() if r["ref"] == "REF-OECD-AIP"]
+    assert len(historical) == 5
+    assert all("C/MIN%282019%293/FINAL" in r["observation_url"] for r in historical)
+    blocked = [r for r in rows.values() if r["source_read_status"] == "exact_text_unavailable"]
+    assert len(blocked) == 28 and {r["ref"] for r in blocked} == {"REF-C2PA", "REF-ISO42001"}
+    assert all(r["observation_url"] is None and r["mapping_judgment"] == "not_assessed"
+               and r["source_review_status"] == "blocked_missing_source_evidence" for r in blocked)
     for oid, decision in (("DOM-FAIRNESS", "UFD-001"), ("UGR-52", "UFD-007")):
         field = next(f for f in report["field_decision_queue"]
                      if f["id"] == oid and f["field"] == "/ckm_release")

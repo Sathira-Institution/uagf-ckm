@@ -1,7 +1,7 @@
 # UAGF Block B/C — source and individual decision register (review only)
 
 **Status:** non-authoritative, all source mappings pending, institutional release blocked.  
-**Reviewed baseline:** `40ee311c80a2bfa01d53dbee85e6f7a7ececa67a` (existing PR #17). The 29 December source observations below supplement [the Block B/C review](block-bc-2026-12-29.md). They are not new ledger entries, verified mappings, legal advice, or approved canonical field changes.
+**Reviewed baseline:** `40ee311c80a2bfa01d53dbee85e6f7a7ececa67a` (existing PR #17). The 29–30 December source observations below supplement [the Block B/C review](block-bc-2026-12-29.md). They are not new ledger entries, verified mappings, legal advice, or approved canonical field changes.
 
 ## Generate the queue
 
@@ -21,17 +21,15 @@ The reader pins the complete ordered 90-occurrence source inventory and sorted 1
 
 | State | Occurrences | Meaning |
 | --- | ---: | --- |
-| Partial support | 6 | Source text observed; proposed mapping scope still needs independent review. |
-| Locator mismatch | 3 | Existing pointer conflicts with or does not establish the asserted concept. |
-| Candidate missing locator | 2 | Proposed locator for a currently missing one; not accepted. |
-| Candidate edition | 1 | Edition hypothesis, still no specific locator. |
-| Licensed text required | 27 | ISO/IEC 42001:2023 public catalogue only; exact normative clauses not read. |
-| Historical edition required | 5 | OECD/LEGAL/0449 was adopted in 2019 and amended in 2024. Isolate the 2019 text rather than silently substituting the current instrument. |
-| Edition required | 1 | C2PA specification edition unresolved. |
-| Not reviewed | 45 | Inventory only; no source-text finding. |
-| **Total** | **90** | **All 90 edge verification fields and referenced-source verification fields remain pending.** |
+| Partial support | 35 | Original source text observed; the proposed mapping is limited in scope. |
+| Locator mismatch | 6 | The recorded locator is a different concept or does not establish the assertion. |
+| Candidate missing locator | 20 | Candidate locator from observed original text for a missing occurrence; not accepted. |
+| Candidate edition and locator | 1 | UNESCO adoption date and paragraph 38 are candidates; current edition remains unresolved. |
+| Licensed text required | 27 | ISO/IEC 42001:2023 official catalogue only; exact normative clauses not inspected. |
+| Edition required | 1 | C2PA technical specification edition unresolved; official index is not edition evidence. |
+| **Total** | **90** | **62 original-text observations; 28 exact texts unavailable; all 90 mappings remain pending.** |
 
-There remain 22 missing locators and two unresolved version occurrences (UNESCO and C2PA). The official instrument identity links are not proof of historical edition or mapping. Reading a source is distinct from establishing the relation, its jurisdiction, the responsible actor, applicability and exceptions. Never treat a voluntary framework or recommendation as law, nor a standard's catalogue as evidence of the normative clause.
+There remain 22 missing locators and two unresolved version occurrences (UNESCO and C2PA). The official instrument identity links are not proof of historical edition or mapping. The 62 observations cover EU AI Act 2024 (29), Thai PDPA 2019 (11), NIST AI RMF 1.0 (16), OECD 2019 (5), UNESCO 2021 (1). The [2019 OECD adopted text C/MIN(2019)3/FINAL](https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4) was located and inspected directly; do not substitute the 2024 amended recommendation. The 28 unavailable observations are ISO/IEC 42001 (27) and the unversioned C2PA occurrence (1). Reading a source is distinct from establishing the relation, its jurisdiction, the responsible actor, applicability and exceptions. Never treat a voluntary framework or recommendation as law, nor a standard's catalogue as evidence of the normative clause.
 
 ### Priority scope proposals
 
@@ -58,4 +56,22 @@ For each of DOM-FAIRNESS (historical UFD-001) and UGR-52 (historical UFD-007), t
 
 The next decision record must name exact object ID, JSON pointer, typed before/after, artifact/edition/locator, evidence hash or reproducible reference, rationale, explicit scope, owner, and a valid decision identifier through the existing process. Leave unresolved fields pending; never broaden the allowlist, restore XD-7 or modify the baseline to obtain a green comparison.
 
+Each queue row now carries a proposed, unassigned owner role, review status, missing evidence/decision, exact typed before/after and citation to its historical Alpha record with the comparison fingerprint and JSON pointer. This is work allocation for review, not assignment of institutional authority. The source queue separately records original-text access, draft mapping judgment, scope/exceptions, proposed owner role, legal applicability not assessed, and ratification pending.
+
 The earlier raw comparison remains 148 changed fields in 33 objects, 94 protected, 44 source metadata, 10 substantive. The fresh JSON-LD E2E remains 64 diff lines (32 status replacements), not 148 lines. These are different measurements. Source register findings do not change either result or permit institutional release.
+
+## Independent baseline reproduction (30 December 2026)
+
+A fresh isolated checkout at `6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b` was tested using Python 3.12.16 and PyYAML 6.0.3 (main `38c1c20`; merge base `0a2f16a`). The table describes observed commands and results, rather than new authority. Output paths below are placeholders for distinct temporary files; keep them outside the checkout. See [the operator guide](../GUIDE.md) for full commands and input isolation.
+
+| Operation | Input / key options | Exit | Result |
+| --- | --- | ---: | --- |
+| Alpha validation | `validate_ckm.py ckm-2.0.0-alpha --require-ledger governance/UFD_Decisions_Ledger.yaml -o <alpha.json>` | 0 | 57 objects PASS |
+| Committed E2E | `run_e2e.py --ckm ckm-staging --release-base ckm-2.0.0-alpha --ledger governance/UFD_Decisions_Ledger.yaml --migration-report reports/migration_report.json --baseline-dir generated/baseline --out-summary <committed.json>` | 0 | 5/5 gates PASS, coverage 33/45 (12 gap) |
+| Diagnostic migration | `migrate_ckm.py --mode diagnostic --legacy legacy/UAGF-002_v1.0_source.md --manifest manifest.yaml --batch-b batch-b --out <fresh> --report <fresh-report.json>` | 0 | Mechanical replay created in isolated directory; not approved |
+| Fresh E2E | same E2E runner/ledger/base/baselines with `--ckm <fresh> --migration-report <fresh-report.json> --out-summary <fresh-e2e.json>` | 1 | 4/5 gates PASS; undeclared render differences FAIL (64 JSON-LD lines from 32 status changes) |
+| Object reconciliation | `reconcile_ckm.py --candidate <fresh> --json-out <reconciliation.json> --markdown-out <reconciliation.md>` | 1 | 148 changed fields/33 modified objects, all unapproved |
+| Authorized migration | same migration inputs with `--mode authorized --out <separate-authorized-destination> --report <authorized.json>` | 1 | Blocked due to unapproved object differences; output candidate absent |
+| Review | `review_bc.py` | 0 | 90 pending edge occurrences and 148 pending fields |
+
+The complete source queue is generated from the fresh review output, with no changes to the Alpha, CKM, historical manifest, source records, baseline, or ledger. The new review code is deliberately scoped to the same reviewed comparison and refuses reuse after a change in evidence. Technical reproduction is not institutional release approval.

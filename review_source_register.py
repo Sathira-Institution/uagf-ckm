@@ -7,11 +7,15 @@ import hashlib
 import json
 import sys
 from collections import Counter
+from review_source_observations import ADDITIONAL_NOTES, SCOPES
 
-REVIEW_HEAD = "40ee311c80a2bfa01d53dbee85e6f7a7ececa67a"
+REVIEW_HEAD = "6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b"
+SNAPSHOT_HEAD = "0a2f16acf8697dd66284f1004afb61acf498100c"
+REPO = "https://github.com/Sathira-Institution/uagf-ckm/blob/"
 EDGE_FINGERPRINT = "46d9455f87640a6d6b0d2c92215badb6fa3042f5dbb0bc3aaf0ed83c31ea55fe"
 FIELD_FINGERPRINT = "61837b9791d929423c2f5e743cba8efec9bf442d6abbd778b0e4321738f50c8a"
 SOURCE_DATE = "2026-12-29"
+ADDITIONAL_SOURCE_DATE = "2026-12-30"
 EU = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
 TH = "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11"
 NIST = "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
@@ -29,9 +33,9 @@ INSTRUMENTS = {
                      "international standard", "International", "normative clause text not inspected; licensed copy required"),
     "REF-OECD-AIP": ("https://legalinstruments.oecd.org/en/instruments/oecd-legal-0449",
                      "OECD/LEGAL/0449: adopted 2019, amended 2024", "recommendation",
-                     "International", "2019 historical text not isolated; do not use current text as historical proof"),
+                     "International", "2019 adopted text C/MIN(2019)3/FINAL inspected through official archive; current amended text kept separate"),
     "REF-UNESCO-RECOMMENDATION-ON": (UNESCO, "Recommendation adopted 2021-11-23", "recommendation",
-                                     "unknown (committed value)", "committed edition unresolved; adoption date is a candidate, not a ruling"),
+                                     "unknown (committed value)", "committed edition unresolved; official adoption and paragraph 38 observed, not ratified"),
     "REF-C2PA": ("https://spec.c2pa.org/", "C2PA specifications index", "technical specification",
                  "International", "multiple editions; no exact version selected"),
 }
@@ -79,6 +83,8 @@ NOTES = {
         "Decide whether version means adoption date; update REF and its UGR-25 occurrence together only after approval. Locate the actual applicable paragraph independently."),
 }
 
+NOTES.update(ADDITIONAL_NOTES)
+
 FIELD_KEYS = ("path", "id", "field", "before", "after", "protected")
 
 def fingerprint(value):
@@ -104,6 +110,7 @@ def register(report):
          "Verification state changed; refresh the register")
     seen = set()
     rows = []
+    must(set(SCOPES) == set(NOTES), "Source observations require explicit scope")
     for edge in edges:
         idx = int(edge["pointer"].rsplit("/", 1)[1])
         key = (edge["id"], idx)
@@ -122,14 +129,28 @@ def register(report):
             elif edge["ref"] == "REF-OECD-AIP":
                 state = "historical_edition_required"
             candidate, evidence_url, summary = None, None, None
-            next_action = "Identify exact edition and locator; read source and review applicability before proposing a mapping."
+            next_action = ("Acquire an authorized ISO/IEC 42001:2023 normative copy; inspect the recorded clause "
+                           "and independently assess a specific relation." if edge["ref"] == "REF-ISO42001" else
+                           "Select and authenticate the intended C2PA edition and exact section before interpreting it.")
+        scope = SCOPES.get(key, "No substantive scope or exceptions assessed; source-text evidence unavailable.")
+        owner = ("ISO standards reviewer" if state == "licensed_text_required" else
+                 "Technical specification reviewer" if state == "edition_required" else "Source and applicability reviewer")
         rows.append({**edge, "source_record_url": url, "instrument_edition_note": edition,
                      "source_kind": kind, "jurisdiction_note": jurisdiction, "access_note": access,
                      "source_review_state": state, "candidate_locator_or_edition": candidate,
-                     "observation_url": evidence_url, "observed_on": SOURCE_DATE if observation else None,
+                     "observation_url": evidence_url,
+                     "observed_on": (ADDITIONAL_SOURCE_DATE if key in ADDITIONAL_NOTES else SOURCE_DATE) if observation else None,
+                     "source_read_status": "original_text_observed" if observation else "exact_text_unavailable",
+                     "mapping_judgment": state if observation else "not_assessed",
+                     "scope_and_exceptions": scope,
+                     "review_owner_role": owner, "owner_assignment": "proposed_role_unassigned",
+                     "source_review_status": "awaiting_independent_review_and_ratification" if observation else "blocked_missing_source_evidence",
+                     "ratification_status": "pending",
                      "observation": summary, "proposed_next_action": next_action,
                      "mapping_ruling": "not_ratified", "legal_applicability": "not_assessed"})
     must(set(NOTES) <= seen, "Curated source observation does not resolve")
+    must(sum(r["source_read_status"] == "original_text_observed" for r in rows) == 62,
+         "Expected 62 occurrence-level source observations")
     decisions = []
     recorded_refs = {(f["path"], f["field"]): f["recorded_decision_refs"] for f in fields}
     for field in pinned_fields:
@@ -147,13 +168,32 @@ def register(report):
         if treatment == "individual_lifecycle_decision":
             expected = {"DOM-FAIRNESS": "UFD-001", "UGR-52": "UFD-007"}[field["id"]]
             must(refs == {"before": expected, "after": expected}, "Historical decision context changed")
+        if treatment == "individual_lifecycle_decision":
+            owner, status, needed = "Founder and CKM authority reviewer", "blocked_individual_ruling", "Object-specific prospective lifecycle rationale and valid scoped decision"
+        elif field["protected"]:
+            owner, status, needed = "CKM authority reviewer", "awaiting_prospective_review", "Historical versus prospective lifecycle rationale and exact scoped decision"
+        elif field["id"].startswith("DOM-"):
+            owner, status, needed = "Foundations source custodian", "blocked_accepted_foundations", "Accepted UAGF-001 source edition, section, exact text and digest"
+        elif field["field"] == "/jurisdiction":
+            owner, status, needed = "Source metadata reviewer", "blocked_scope_decision", "Explicit evidence and choice of jurisdiction encoding"
+        else:
+            owner, status, needed = "External source reviewer", "awaiting_source_review", "Accepted UNESCO edition and paired source/edge decision; locator/evidence remains pending"
+        record_url = REPO + SNAPSHOT_HEAD + "/ckm-2.0.0-alpha/" + field["path"]
         decisions.append({**field, "recorded_decision_refs": refs, "recommended_treatment": treatment,
-                          "decision": "pending_individual_scope", "approved": False})
+                          "decision": "pending_individual_scope", "approved": False,
+                          "review_owner_role": owner, "owner_assignment": "proposed_role_unassigned",
+                          "review_status": status, "missing_evidence_or_decision": needed,
+                          "evidence": {"comparison": "review_bc.py committed-to-diagnostic",
+                                       "review_head": REVIEW_HEAD,
+                                       "field_fingerprint_sha256": FIELD_FINGERPRINT,
+                                       "record_path": field["path"], "historical_alpha_record_url": record_url,
+                                       "json_pointer": field["field"]}})
     return {"mode": "review_only", "review_head": REVIEW_HEAD,
             "authoritative": False, "institutional_release": "BLOCKED",
             "edge_fingerprint_sha256": EDGE_FINGERPRINT,
             "field_fingerprint_sha256": FIELD_FINGERPRINT,
-            "edge_count": len(rows), "pending_mappings": sum(r["edge_verification"] == "pending" for r in rows),
+            "edge_count": len(rows), "source_read_counts": dict(Counter(r["source_read_status"] for r in rows)),
+            "pending_mappings": sum(r["edge_verification"] == "pending" for r in rows),
             "missing_locators": sum(not r["has_locator"] for r in rows),
             "unresolved_versions": sum(r["version_unresolved"] for r in rows),
             "review_states": dict(Counter(r["source_review_state"] for r in rows)),
