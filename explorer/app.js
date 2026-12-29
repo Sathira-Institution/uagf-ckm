@@ -52,7 +52,7 @@ let filters = {domain:'',source:'',priority:''};
 const t = (en,thai) => th ? thai : en;
 const label = r => esc(th ? titleTH[r.id.slice(4)] : r.label);
 const priority = p => th ? ({critical:'วิกฤต',high:'สูง',medium:'ปานกลาง'})[p] : p[0].toUpperCase()+p.slice(1);
-const ext = (url,text) => '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+text+'</a>';
+const ext = (url,text,ariaLabel='') => '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'"'+(ariaLabel?' aria-label="'+esc(ariaLabel)+'"':'')+'>'+text+'</a>';
 function button(action, name, text, more='') {
   return '<button type="button" data-action="'+action+'" '+more+'>'+(name?icon(name):'')+text+'</button>';
 }
@@ -70,7 +70,7 @@ function setup() {
   const prev=$('search')?.value || '';
   $('nav').innerHTML=button('about','info','<span>'+t('About','เกี่ยวกับ')+'</span>','aria-label="'+t('About','เกี่ยวกับ')+'"')+
     button('source-index','book','<span>'+t('Sources','แหล่งอ้างอิง')+'</span>','aria-label="'+t('Browse sources','สำรวจแหล่งอ้างอิง')+'"')+
-    ext(repo,icon('github')+'<span>GitHub</span>')+
+    ext(repo,icon('github')+'<span>GitHub</span>','GitHub')+
     button('language','globe',t('ไทย','EN'),'aria-label="'+t('ภาษาไทย','English')+'"');
   $('tools').innerHTML='<div class="row"><h2>'+t('Requirements','ข้อกำหนด')+'</h2>'+button('close','x','','class="mobile" aria-label="Close"')+'</div>'+
     '<div class="search">'+icon('search')+'<input type="search" id="search" aria-label="'+t('Search requirements','ค้นหาข้อกำหนด')+'" placeholder="'+t('Search by name or ID','ค้นชื่อหรือรหัส')+'"><kbd>/</kbd></div>'+

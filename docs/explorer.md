@@ -1,6 +1,6 @@
 # UAGF Explorer
 
-[Open the interactive Alpha](https://uagf-explorer.genuinecat6.chatgpt.site/#UGR-015) · [เปิดเมนูและชื่อข้อกำหนดภาษาไทย](https://uagf-explorer.genuinecat6.chatgpt.site/?lang=th#UGR-015)
+[Open the interactive Alpha](https://explorer.sathira.institute/#UGR-015) · [เปิดเมนูและชื่อข้อกำหนดภาษาไทย](https://explorer.sathira.institute/?lang=th#UGR-015)
 
 Start with UGR-015, follow the connected cards, or use the list. The sidebar filters the index. A record can point to requirements outside the current filters. The graph follows outgoing references only. A reference does not imply equivalence or inheritance. Use the browser Back button to retrace your path. Each link identifies one record, independent of search filters.
 
@@ -55,3 +55,7 @@ python tools/package_explorer.py --ref FULL_APPROVED_COMMIT --verify-url https:/
 The current Sites host is known to inject a script into served HTML. Record the source-before-hosting hash and separately compare the served assets; strict verification must report the HTML mismatch instead of asserting that all served bytes are identical. Investigate and document the exact transformation before considering a deployment verified. No DNS or hosting change is performed by these commands.
 
 The packaged HTML adds the full application revision as a query parameter on its CSS and JavaScript URLs, and share links retain that cache key. The verifier compares the corresponding versioned asset URLs. This avoids mixing cached assets across releases; it does not promise that the host retains historical builds. Verify the actual displayed revision, not the query string alone.
+
+## PTP accessibility and public surface QA
+
+See [the PTP review and reproducible verification record](reviews/explorer-ptp-2026-12-30.md) for deployed build identity, browser observations, accessibility smoke limits, contrast fixes, exact hosted mismatch and release blockers. The public custom-domain website is separate from the repository/project README and is not redeployed by a merge. The CI browser smoke runs the reviewed ZIP on isolated localhost with pinned Playwright Chromium; a successful CI result does not prove the public host, an actual mobile device or assistive screen reader has been tested.

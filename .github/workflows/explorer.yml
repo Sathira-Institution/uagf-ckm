@@ -32,6 +32,22 @@ jobs:
           python tools/package_explorer.py --out explorer-review.zip
           python tools/package_explorer.py --out explorer-review-repeat.zip
           cmp explorer-review.zip explorer-review-repeat.zip
+      - name: Install pinned browser regression tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx --no-install playwright install --with-deps chromium
+      - name: Browser smoke on packaged artifact (fresh desktop and narrow contexts)
+        run: |
+          mkdir "$RUNNER_TEMP/uagf-explorer"
+          unzip explorer-review.zip -d "$RUNNER_TEMP/uagf-explorer"
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/uagf-explorer" &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/explorer_browser_smoke.cjs http://127.0.0.1:8765/ "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: explorer-review
