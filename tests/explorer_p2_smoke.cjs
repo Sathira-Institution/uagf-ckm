@@ -44,6 +44,7 @@ async function main() {
       assert.equal(new URL(page.url()).searchParams.get('profile'),'agent');
       await page.locator('#results a[href="#UGR-017"]').click();
       await page.waitForURL(/#UGR-017$/);
+      await page.waitForFunction(()=>document.querySelector('.badges b')?.textContent==='UGR-017');
       assert.match(await page.locator('.profile-context').innerText(),/real-time human intervention/);
       assert.match(await page.locator('.profile-context').innerText(),/Organizations deploying high-risk AI systems/);
       assert.match(await page.locator('.profile-context').innerText(),/all recorded mappings remain pending/);
@@ -53,6 +54,7 @@ async function main() {
       assert.match(await page.locator('.profile-context').innerText(),/Outside the selected shortlist/);
       await page.locator('#results a[href="#UGR-071"]').click();
       await page.waitForURL(/#UGR-071$/);
+      await page.waitForFunction(()=>document.querySelector('.badges b')?.textContent==='UGR-071');
       assert.match(await page.locator('.profile-context').innerText(),/Generative AI/);
       assert.match(await page.locator('.profile-context').innerText(),/AI Agent/);
       await page.reload();
@@ -62,6 +64,7 @@ async function main() {
       for (const id of ['071','015','017']) {
         if(id!=='071') {
           await page.goto(url+'?profile=agent#UGR-'+id);
+          await page.waitForFunction(target=>document.querySelector('.badges b')?.textContent===target,'UGR-'+id);
           await page.getByRole('button',{name:'Evidence & controls',exact:true}).click();
         }
         const walkthrough=page.locator('.walkthrough');
