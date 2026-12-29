@@ -14,9 +14,25 @@ RELEASE = "2.0.0-alpha"
 MANIFEST = "ab50409c2104b171247e98de2a2a78d8a02cc05ac295200d8422b181614ded03"
 FOLDER = ROOT / ("ckm-" + RELEASE)
 OUTPUT = ROOT / "explorer" / "snapshot.js"
-FIELDS = ("id", "label", "priority", "statement", "intent", "applicability",
+FIELDS = ("id", "label", "version", "status", "priority", "statement", "intent", "applicability",
           "expected_evidence", "implementation_guidance", "related_controls",
           "lifecycle_stages", "edges", "risk_categories", "requirement_type")
+
+
+# Editorial navigation aids, distinct from the pending CKM derivations.
+# Links checked against issuing institutions on 2026-12-29. No clause-level
+# verification or edition resolution is inferred from the existence of a link.
+OFFICIAL_LINKS = {
+    "REF-EUAIA": ("https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng", "regulation_text"),
+    "REF-ISO42001": ("https://www.iso.org/standard/42001", "catalogue_only"),
+    "REF-NIST-AIRMF": ("https://doi.org/10.6028/NIST.AI.100-1", "versioned_document"),
+    "REF-OECD-AIP": ("https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449", "current_text_edition_review"),
+    "REF-TH-PDPA": ("https://www.ratchakitcha.soc.go.th/DATA/PDF/2562/A/069/T_0052.PDF", "gazette_text"),
+    "REF-C2PA": ("https://spec.c2pa.org/", "edition_selection_pending"),
+    "REF-UNESCO-RECOMMENDATION-ON": ("https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence", "edition_selection_pending"),
+}
+SOURCE_FIELDS = ("id", "instrument_name", "instrument_version", "jurisdiction",
+                 "status", "verification", "provenance")
 
 
 def check(condition, message):
@@ -53,7 +69,24 @@ def project():
             count += 1
     check((len(rows), len(ids), len(domains), len(sources), count) == (57, 33, 11, 7, 90),
           "Unexpected Alpha scope")
-    return dict(revision=REVISION, release=RELEASE, domains=domains, sources=sources, requirements=reqs)
+    # Source authority metadata stays verbatim; official links are editorial.
+    check(set(sources) == set(OFFICIAL_LINKS), "Review the source navigation inventory")
+    source_details = {
+        key: {
+            **{k: rows[key][k] for k in SOURCE_FIELDS},
+            "official_navigation": {"url": OFFICIAL_LINKS[key][0],
+                                    "kind": OFFICIAL_LINKS[key][1],
+                                    "checked_on": "2026-12-29",
+                                    "mapping_verification": "not_established"}
+        }
+        for key in sources
+    }
+    coverage = {"activated": len(ids), "target_informational": 45,
+                "gap": 45 - len(ids), "target_authority": "informational_only",
+                "source": "manifest.yaml#L182-L184"}
+    return dict(revision=REVISION, release=RELEASE, manifest_sha256=MANIFEST,
+                institutional_release="BLOCKED", coverage=coverage, domains=domains,
+                sources=sources, source_details=source_details, requirements=reqs)
 
 
 def main():

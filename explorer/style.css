@@ -165,3 +165,18 @@ article{container-type:inline-size}
 .caution{display:flex;align-items:flex-start;gap:8px;color:#754715;background:#fff6e4;border-radius:8px;font-size:.94rem;padding:11px 13px;margin-top:15px}
 .caution svg{margin-top:2px}
 @container (max-width:700px){#network .node:last-child{isolation:isolate}}
+
+/* Source index and provenance; deliberately separate from normative content. */
+.authority{display:flex;flex-wrap:wrap;gap:6px 18px;background:#f3f7f7;padding:12px 14px;border:1px solid #dce6e5;border-radius:8px;margin-top:12px;font-size:.93rem}
+.authority p{margin:0}.authority .muted{width:100%;color:#53696a}
+.source h3{margin:0 0 6px;font-size:1.05rem}
+.source .muted,.muted{color:#53696a;font-size:.9rem}
+.source button{display:inline-flex;gap:6px;align-items:center;margin-top:5px;border:1px solid #dce6e5;padding:6px 10px}
+.source-index-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}
+.source-index-buttons button{display:inline-flex;gap:6px;border:1px solid #dce6e5;padding:8px;font-size:.9rem}
+.source-index-list{padding-left:22px;overflow-wrap:anywhere}
+.source-index-list li{margin:.45rem 0}
+.walkthrough{grid-column:1/-1;border:1px solid #dce6e5;border-radius:8px;background:#f6faf9;padding:14px}
+.walkthrough h4{margin:12px 0 5px}
+.build-meta{overflow-wrap:anywhere}
+@media(max-width:600px){.source-index-buttons{gap:5px}.source-index-buttons button{padding:6px}.source{flex-wrap:wrap}.authority{display:block}.authority p{margin:.2em 0}nav button[data-action="source-index"] svg{display:block}}

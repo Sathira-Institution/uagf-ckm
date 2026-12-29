@@ -1,7 +1,8 @@
 'use strict';
-const {requirements: records, domains, sources, revision, release} = SNAPSHOT;
+const {requirements: records, domains, sources, source_details: sourceDetails, coverage, manifest_sha256: manifestDigest, institutional_release: institutionalRelease, revision, release} = SNAPSHOT;
 const repo = 'https://github.com/Sathira-Institution/uagf-ckm';
 const pinned = repo + '/blob/' + revision + '/ckm-' + release + '/';
+const appRevision = document.querySelector('meta[name="uagf-build-revision"]')?.content || null;
 const disclaimer = 'UAGF provides verification infrastructure. Verification is not compliance certification. Organizational applicability and legal compliance remain the responsibility of the user and their qualified advisors.';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -68,6 +69,7 @@ function setup() {
   document.documentElement.lang=th?'th':'en';
   const prev=$('search')?.value || '';
   $('nav').innerHTML=button('about','info','<span>'+t('About','เกี่ยวกับ')+'</span>','aria-label="'+t('About','เกี่ยวกับ')+'"')+
+    button('source-index','book','<span>'+t('Sources','แหล่งอ้างอิง')+'</span>','aria-label="'+t('Browse sources','สำรวจแหล่งอ้างอิง')+'"')+
     ext(repo,icon('github')+'<span>GitHub</span>')+
     button('language','globe',t('ไทย','EN'),'aria-label="'+t('ภาษาไทย','English')+'"');
   $('tools').innerHTML='<div class="row"><h2>'+t('Requirements','ข้อกำหนด')+'</h2>'+button('close','x','','class="mobile" aria-label="Close"')+'</div>'+
@@ -79,7 +81,7 @@ function setup() {
   $('search').oninput=results;
   $('search').onkeydown=e=>{if(e.key==='Enter') $('results').querySelector('a')?.click()};
   $('filters').onchange=e=>{filters[e.target.id]=e.target.value;results()};
-  $('snapshot').innerHTML=icon('book')+'<span>'+t('Snapshot','ชุดข้อมูล')+' <b>'+release+'</b></span>';
+  $('snapshot').innerHTML=icon('book')+'<span>'+t('Snapshot','ชุดข้อมูล')+' <b>'+release+'</b><br>'+coverage.activated+'/'+coverage.target_informational+' '+t('informational target','เป้าหมายเพื่อให้ข้อมูล')+'<br>'+t('Gap','ช่องว่าง')+' '+coverage.gap+' · '+t('not approval','ไม่ใช่การอนุมัติ')+'</span>';
   results();
 }
 function results() {
@@ -90,7 +92,7 @@ function results() {
     (!query || (/^(ugr-)?\d+$/.test(query)?Number(r.id.slice(4))===Number(query.replace('ugr-','')):norm([r.id,r.label,titleTH[r.id.slice(4)],r.statement,domains[domain(r)],r.expected_evidence,...r.edges.derives_from.map(e=>sources[e.ref]+' '+(e.locator||''))].join(' ')).includes(query))));
   const n=Object.values(filters).filter(Boolean).length;
   $('filterLabel').textContent=t('Filters','ตัวกรอง')+(n?' ('+n+')':'');
-  $('counter').textContent=matches.length+t(' of 33',' จาก 33');
+  $('counter').textContent=matches.length+t(' of ',' จาก ')+records.length;
   $('results').innerHTML=matches.map(r=>'<a href="#'+pad(r.id)+'" '+(r===current?'aria-current="page"':'')+'><span class="id">'+pad(r.id)+'</span><span>'+label(r)+'</span></a>').join('')||
     '<div class="empty">'+t('No matching requirements','ไม่พบข้อกำหนด')+button('clear','',t('Clear search and filters','ล้างการค้นหาและตัวกรอง'))+'</div>';
 }
@@ -127,6 +129,53 @@ function connect(){
   }).join('');
 }
 const observer=new ResizeObserver(connect);
+const sourceKind = kind => ({
+  regulation_text:t('Official regulation text','ตัวบทกฎหมายทางการ'),
+  catalogue_only:t('Official catalogue; clause text not verified','ทะเบียนทางการ ยังไม่ตรวจเนื้อหาข้อ'),
+  versioned_document:t('Official versioned document','เอกสารทางการระบุรุ่น'),
+  current_text_edition_review:t('Current text; historical edition requires review','ตัวบทปัจจุบัน ต้องตรวจฉบับย้อนหลัง'),
+  gazette_text:t('Official gazette text','ราชกิจจานุเบกษาฉบับทางการ'),
+  edition_selection_pending:t('Official source; edition selection pending','แหล่งทางการ ยังไม่ยืนยันฉบับ')
+})[kind] || kind;
+const edition = v => !v || v==='unversioned' ? t('Edition unresolved','ยังไม่ระบุฉบับ') : esc(v);
+function sourceLinks(id){
+  const a=sourceDetails[id], n=a.official_navigation;
+  return '<p>'+t('CKM instrument edition','ฉบับเอกสารใน CKM')+': '+edition(a.instrument_version)+' · '+t('Jurisdiction (CKM)','เขตอำนาจตาม CKM')+': '+esc(a.jurisdiction)+'</p>'+
+    '<p>'+ext(pinned+'references/'+id+'.yaml',t('CKM source record','ระเบียนแหล่งที่มาใน CKM'))+' · '+ext(n.url,t('Official source','แหล่งทางการ'))+'</p>'+
+    '<p class="muted">'+esc(sourceKind(n.kind))+' · '+t('Navigation checked','ตรวจลิงก์นำทาง')+' '+esc(n.checked_on)+' · '+t('Not mapping verification','ไม่ใช่การยืนยันการเชื่อมโยง')+'</p>'+
+    '<p class="muted">'+t('Source record lifecycle','สถานะระเบียนแหล่งอ้างอิง')+': '+esc(a.status)+' · '+t('Source verification','การยืนยันแหล่งอ้างอิง')+': '+esc(a.verification)+'</p>'+
+    '<p class="muted">'+t('CKM provenance','ที่มาระเบียน CKM')+': '+esc(a.provenance.batch)+' · '+esc(a.provenance.minted_by)+' · '+esc(a.provenance.note)+'</p>';
+}
+function sourceIndex(id){
+  const links = Object.keys(sources).map(key => {
+    const hits=records.filter(r=>r.edges.derives_from.some(e=>e.ref===key));
+    return button('source-index:'+key,'book',esc(sources[key])+' · '+hits.length);
+  }).join('');
+  const matches = id ? records.filter(r=>r.edges.derives_from.some(e=>e.ref===id)) : [];
+  const rows = matches.map(r=>{
+    const edges=r.edges.derives_from.filter(e=>e.ref===id);
+    return '<li><a href="#'+pad(r.id)+'">'+pad(r.id)+' · '+label(r)+'</a><ul>'+edges.map(e=>'<li>'+t('Derives from (pending)','อ้างอิงจาก (รอตรวจสอบ)')+' · '+edition(e.version)+' · '+esc(e.locator||t('Locator missing','ยังไม่ระบุตำแหน่ง'))+'</li>').join('')+'</ul></li>';
+  }).join('');
+  const body='<p>'+t('Reverse index of recorded derives_from edges, not equivalence or compliance. All mappings remain pending.','ดัชนีย้อนกลับจากความสัมพันธ์ derives_from ในระเบียน ไม่ใช่ความเทียบเท่าหรือการรับรอง ทุก mapping ยังรอตรวจสอบ')+'</p><div class="source-index-buttons">'+links+'</div>'+
+    (id?'<h3>'+esc(sources[id])+'</h3>'+sourceLinks(id)+'<p>'+matches.length+' '+t('linked requirements','ข้อกำหนดที่เชื่อมโยง')+'</p><ul class="source-index-list">'+rows+'</ul>':'<p>'+t('Select a source to browse its linked requirements.','เลือกแหล่งอ้างอิงเพื่อสำรวจข้อกำหนดที่เกี่ยวข้อง')+'</p>');
+  if($('dialog').open){$('dialog').close();}
+  modal(t('Source → requirement','แหล่งอ้างอิง → ข้อกำหนด'),body);
+}
+const walkthroughs={
+  'UGR-15':{
+    weak:['A policy says humans oversee AI, without named authority, review records or a tested intervention.','มีนโยบายกำกับดูแล แต่ไม่ระบุผู้มีอำนาจ ไม่มีบันทึกการทบทวนหรือทดสอบการแทรกแซง'],
+    strong:['A documented responsibility and approval workflow, plus timestamped review and override records, with tests showing a human could act before the consequence.','ระบุผู้รับผิดชอบและขั้นตอนอนุมัติ มีบันทึกทบทวนและ override พร้อมผลทดสอบว่ามนุษย์ดำเนินการทันก่อนเกิดผลกระทบ']},
+  'UGR-17':{
+    weak:['A stop button or automated blocking log alone, without proof an authorized operator can intervene.','มีปุ่มหยุดหรือ log การบล็อกอัตโนมัติ โดยไม่มีหลักฐานว่าผู้ควบคุมที่ได้รับอนุญาตแทรกแซงได้'],
+    strong:['A representative intervention test recording the authorized operator, trigger, intervention time, observed response and independent check of the achieved state.','ผลทดสอบการแทรกแซงในกรณีตัวแทน โดยบันทึกผู้มีอำนาจ ตัวกระตุ้น เวลา การตอบสนองที่สังเกต และผลตรวจสถานะปลายทาง']},
+  'UGR-71':{
+    weak:['A threshold document without monitored traces, alert timing or follow-up records.','มีเอกสารเกณฑ์ แต่ไม่มีข้อมูลติดตาม เวลาการแจ้งเตือน หรือบันทึกตอบสนอง'],
+    strong:['Versioned safety thresholds, timestamped monitoring traces and a threshold-breach test showing an alert and recorded incident response.','เกณฑ์ความปลอดภัยระบุรุ่น ข้อมูลติดตามมีเวลา และการทดสอบเมื่อเกินเกณฑ์ที่แสดงการแจ้งเตือนกับบันทึกการตอบสนอง']},
+};
+function evidenceWalkthrough(r){
+  const w=walkthroughs[r.id];
+  return !w?'':'<section class="walkthrough"><h3>'+t('Illustrative evidence walkthrough','ตัวอย่างพิจารณาหลักฐาน')+'</h3><p>'+t('Editorial examples only; not ratified controls, not an assessment or proof of compliance.','ตัวอย่างประกอบการอ่านเท่านั้น ไม่ใช่มาตรการที่รับรองแล้ว ไม่ใช่ผลประเมินหรือหลักฐานการปฏิบัติตามกฎหมาย')+'</p><h4>'+t('Insufficient by itself','ไม่เพียงพอเมื่อใช้ลำพัง')+'</h4><p>'+esc(t(...w.weak))+'</p><h4>'+t('Stronger candidate evidence','ตัวอย่างหลักฐานที่มีน้ำหนักกว่า')+'</h4><p>'+esc(t(...w.strong))+'</p></section>';
+}
 function details(){
   const r=current,src=r.edges.derives_from;
   const tabs={overview:t('Overview','ภาพรวม'),evidence:t('Evidence & controls','หลักฐานและมาตรการ'),sources:t('Sources','แหล่งอ้างอิง')+' ('+src.length+')'};
@@ -139,9 +188,9 @@ function details(){
   }else if(detail==='evidence'){
     body=section('audit',t('Expected evidence','หลักฐานที่คาดหวัง'),para(r.expected_evidence))+
      section('shield',t('Related controls','มาตรการที่เกี่ยวข้อง'),para(r.related_controls))+
-     section('doc',t('Implementation guidance','แนวทางดำเนินการ'),'<ol lang="en">'+r.implementation_guidance.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ol>');
+     section('doc',t('Implementation guidance','แนวทางดำเนินการ'),'<ol lang="en">'+r.implementation_guidance.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ol>')+evidenceWalkthrough(r);
   }else{
-    body=src.map(e=>'<div class="source"><div>'+ext(pinned+'references/'+e.ref+'.yaml',esc(sources[e.ref]))+'<p>'+esc(e.version==='unversioned'?t('Edition unresolved','ยังไม่ระบุฉบับ'):e.version)+' · '+esc(e.locator||t('Locator missing','ยังไม่ระบุตำแหน่ง'))+'</p></div><span>'+t('Pending review','รอตรวจสอบ')+'</span></div>').join('');
+    body=src.map(e=>'<div class="source"><div><h3>'+esc(sources[e.ref])+'</h3><p>'+t('Recorded derives_from','ความสัมพันธ์ derives_from')+' · '+t('Mapping edition','ฉบับที่เชื่อมโยง')+': '+edition(e.version)+' · '+esc(e.locator||t('Locator missing','ยังไม่ระบุตำแหน่ง'))+'</p>'+sourceLinks(e.ref)+button('source-index:'+e.ref,'book',t('Browse linked requirements','ดูข้อกำหนดที่เชื่อมโยง'))+'</div><span>'+t('Pending review','รอตรวจสอบ')+'</span></div>').join('');
     body+='<p>'+t('Source records describe proposed mappings. Check the original text and its scope before relying on a citation.','ควรตรวจฉบับต้นทางและขอบเขตการใช้ก่อนอ้างอิง ข้อมูลเหล่านี้ยังรอการทวนสอบ')+'</p>';
   }
   $('details').innerHTML='<div class="tabs">'+Object.entries(tabs).map(([key,text])=>button(key,'',text,'aria-pressed="'+(detail===key)+'"')).join('')+'</div><div class="'+(detail==='sources'?'sources':'facts')+'">'+body+'</div>';
@@ -165,12 +214,13 @@ function draw(){
    '<div class="badges"><b>'+pad(r.id)+'</b><span class="'+r.priority+'">'+t('Priority','ความสำคัญ')+'&#58; '+priority(r.priority)+'</span></div>'+
    '<h1>'+label(r)+'</h1>'+(th?'<div class="original" lang="en">'+esc(r.label)+'</div>':'')+
    '<p class="statement" lang="en">'+esc(r.statement)+'</p>'+
+   '<div class="authority"><p><b>'+t('Snapshot lifecycle','สถานะในชุดข้อมูล')+'</b>: '+esc(r.status)+' · '+esc(r.id)+' · v'+esc(r.version)+'</p><p><b>'+t('Mapping verification','การทวนสอบ mapping')+'</b>: '+t('Pending review','รอตรวจสอบ')+'</p><p><b>'+t('Institutional release authority','อำนาจเผยแพร่ระดับสถาบัน')+'</b>: '+esc(institutionalRelease)+'</p><p class="muted">'+t('Published snapshot status is not source verification or approval for a new release.','สถานะ published ใน snapshot ไม่ใช่การยืนยันแหล่งอ้างอิงหรืออนุมัติรุ่นเผยแพร่ใหม่')+'</p></div>'+
    (th&&r.id==='UGR-15'?'<p class="translation">คำอธิบายไทยประกอบการอ่าน · ผู้ดูแลต้องสามารถแทรกแซง เปลี่ยนผลการตัดสินใจ หรือหยุดระบบ AI ความเสี่ยงสูงได้เมื่อจำเป็น</p>':'')+
    (caution(r.id)?'<div class="caution">'+icon('info')+'<span>'+caution(r.id)+'</span></div>':'')+
    '<div id="connections"></div><div class="notice">'+icon('clock')+'<span>'+t('Source mappings pending review.','แหล่งอ้างอิงทั้งหมดรอตรวจสอบ')+'</span>'+button('review','',t('View sources','ดูแหล่งที่มา'))+'</div>'+
    '<div id="details"></div>'+
    '<footer><div>'+ext(pinned+'requirements/'+r.id+'.yaml',t('Original record','ระเบียนต้นฉบับ'))+' · '+ext(repo+'/tree/'+revision,revision.slice(0,7))+' · Sathira Institution · '+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'</div>'+
-   '<p>'+t('Interactive prototype','ต้นแบบเชิงโต้ตอบ · ชื่อไทยใช้ประกอบการอ่าน ข้อความต้นฉบับเป็นภาษาอังกฤษ')+' · '+release+'</p><p lang="en">'+disclaimer+'</p></footer></article>';
+   '<p>'+t('Interactive prototype','ต้นแบบเชิงโต้ตอบ · ชื่อไทยใช้ประกอบการอ่าน ข้อความต้นฉบับเป็นภาษาอังกฤษ')+' · '+release+'</p><p class="build-meta">'+t('Snapshot manifest SHA-256','SHA-256 ของ manifest')+': <code>'+esc(manifestDigest)+'</code></p><p class="build-meta">'+t('Application build revision','revision ของแอป')+': '+(appRevision?ext(repo+'/commit/'+appRevision,esc(appRevision)):t('Unpackaged; deployment revision unverified','ยังไม่ผ่านการจัดแพ็ก; ไม่ยืนยัน revision ที่ deploy'))+'</p><p lang="en">'+disclaimer+'</p></footer></article>';
   graph();details();
 }
 function navigate(){
@@ -218,6 +268,8 @@ async function action(key){
     $('details').scrollIntoView({block:'nearest'});
   }
   if(key==='about') modal('UAGF Explorer','<h3>The Open AI Governance Knowledge Explorer</h3><p>'+t('Explore 33 requirements across 11 domains. Select a connected record to follow a reference. Links show outgoing references, not equivalence.','สำรวจข้อกำหนด 33 ข้อใน 11 หมวด กดการ์ดเพื่อดูข้อที่ระเบียนปัจจุบันอ้างถึง ความสัมพันธ์ไม่ได้แปลว่าข้อกำหนดเทียบเท่ากัน')+'</p><p>'+t('All 90 mappings to 7 sources are pending review. This read-only prototype uses the Alpha snapshot. Exports include selected fields only.','การเชื่อมโยงทั้ง 90 รายการจาก 7 แหล่งยังรอตรวจสอบ ต้นแบบนี้อ่านจากชุด Alpha และส่งออกเฉพาะฟิลด์ที่เลือก ชื่อไทยเป็นคำแปลประกอบการอ่าน')+'</p><p>'+disclaimer+'</p>'+ext(pinned+'release_manifest.json','Sathira Institution · '+release+' · '+revision.slice(0,7)));
+  if(key==='source-index') sourceIndex();
+  if(key.startsWith('source-index:') && sourceDetails[key.slice(13)]) sourceIndex(key.slice(13));
   if(key==='dismiss') $('dialog').close();
   if(key==='share'){
     const url=shareURL();
@@ -225,7 +277,7 @@ async function action(key){
     catch{modal(t('Copy link','คัดลอกลิงก์'),'<input readonly aria-label="URL" value="'+esc(url)+'">');$('dialog').querySelector('input').select()}
   }
   if(key==='export'){
-    const data={view:'UAGF Explorer · selected Alpha fields',release,revision,disclaimer,license:'CC BY 4.0',attribution:'Sathira Institution',source:pinned+'requirements/'+current.id+'.yaml',domain:domains[domain(current)],requirement:current};
+    const data={view:'UAGF Explorer · selected Alpha fields',release,revision,disclaimer,license:'CC BY 4.0',attribution:'Sathira Institution',source:pinned+'requirements/'+current.id+'.yaml',domain:domains[domain(current)],manifest_sha256:manifestDigest,application_build_revision:appRevision,institutional_release:institutionalRelease,coverage,source_details:Object.fromEntries(current.edges.derives_from.map(e=>[e.ref, sourceDetails[e.ref]])),requirement:current};
     const file=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=pad(current.id)+'-alpha.json';
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -234,7 +286,10 @@ async function action(key){
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-action]');
   if(btn)action(btn.dataset.action);
-  if(e.target.closest('a[href^="#"]')||e.target===$('veil'))drawer(false);
+  if(e.target.closest('a[href^="#"]')||e.target===$('veil')){
+    if($('dialog').open) $('dialog').close();
+    drawer(false);
+  }
 });
 document.addEventListener('keydown',e=>{
   if($('dialog').open)return;
