@@ -7,7 +7,11 @@
 
 An open public-good initiative by [Sathira Institution](https://sathira.institute).
 
-[Explore a requirement](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) · [Validate the snapshot](#2-validate-the-alpha-snapshot) · [Read the operator guide](./docs/GUIDE.md)
+**[Open UAGF Explorer · Interactive Alpha](https://uagf-explorer.genuinecat6.chatgpt.site/#UGR-015)** · [ภาษาไทย](https://uagf-explorer.genuinecat6.chatgpt.site/?lang=th#UGR-015)
+
+Explore 33 requirements, follow their connections, and inspect suggested evidence directly in your browser. All source mappings are pending review. No installation required.
+
+[Read the UGR-15 source record](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) · [Validate the snapshot](#2-validate-the-alpha-snapshot) · [Read the operator guide](./docs/GUIDE.md)
 
 ## What is UAGF?
 

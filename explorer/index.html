@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103f42">
+  <title>UAGF Explorer · The Open AI Governance Knowledge Explorer</title>
+  <meta name="description" content="Explore 33 AI governance requirements and their relationships, evidence and source mappings. Interactive Alpha prototype from the UAGF snapshot by Sathira Institution.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#UGR-015" aria-label="UAGF Explorer">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#006c63"/>
+        <path d="M7 12 18 6l11 6-11 6Z" fill="white"/>
+        <path d="m7 17 11 6 11-6M7 23l11 6 11-6" stroke="#8ce5ce" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>UAGF <b>Explorer</b></span>
+    </a>
+    <span class="alpha">Alpha</span>
+    <nav id="nav"></nav>
+  </header>
+  <div class="workspace">
+    <button id="veil" hidden tabindex="-1" aria-label="Close"></button>
+    <aside id="library" aria-label="Requirements">
+      <div id="tools"></div>
+      <div id="results"></div>
+      <div id="snapshot"></div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Enable JavaScript to explore this Alpha snapshot or browse the <a href="https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha/requirements">source records</a>.</noscript>
+</body>
+</html>
