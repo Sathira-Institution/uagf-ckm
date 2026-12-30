@@ -7,9 +7,9 @@
 
 An open public-good initiative by [Sathira Institution](https://sathira.institute).
 
-**[Open UAGF Explorer · Interactive Alpha](https://explorer.sathira.institute/#UGR-015)** · [ภาษาไทย](https://explorer.sathira.institute/?lang=th#UGR-015)
+**[Explorer accuracy review notice · แจ้งพักการใช้งาน](https://uagf.sathira.institute/explorer/)**
 
-Explore 33 requirements, follow their connections, and inspect suggested evidence directly in your browser. All source mappings are pending review. No installation required. This is an exploration prototype, not an institutional release approval. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
+The public interactive Alpha is temporarily paused for accuracy review. The pinned historical records remain available for inspection; the 90 source mappings are pending and must not be relied upon as verified legal duties. The project is not an institutional release.
 
 [Read the UGR-15 source record](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) · [Validate the snapshot](#2-validate-the-alpha-snapshot) · [Read the operator guide](./docs/GUIDE.md)
 

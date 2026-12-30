@@ -1,39 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#103f42">
-  <title>UAGF Explorer · The Open AI Governance Knowledge Explorer</title>
-  <meta name="description" content="Explore 33 AI governance requirements and their relationships, evidence and source mappings. Interactive Alpha prototype from the UAGF snapshot by Sathira Institution.">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="snapshot.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UAGF Explorer — อยู่ระหว่างทบทวน / Accuracy review</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:#172b36;background:#f4f7f8}body{margin:0}main{box-sizing:border-box;max-width:760px;margin:0 auto;padding:clamp(1rem,4vw,2.5rem)}section{background:#fff;color:#172b36;border:1px solid #d0dee2;border-radius:12px;padding:clamp(1rem,4vw,2rem);margin:1rem 0}h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.25}h2{font-size:1.25rem}p,li{line-height:1.65}a{color:#005776;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #bd5800;outline-offset:4px}.status{font-weight:700;display:inline-block;border:2px solid #8a4700;background:#fff0d6;color:#593000;padding:.3rem .6rem;border-radius:6px}footer{font-size:.9rem}nav a{margin-right:1rem}@media(prefers-color-scheme:dark){:root{background:#101b20;color:#e4f0f2}section{background:#19292f;color:#e4f0f2;border-color:#46636b}a{color:#a8e5f4}.status{color:#593000;background:#fff0d6}}
+</style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="#UGR-015" aria-label="UAGF Explorer">
-      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="10" fill="#006c63"/>
-        <path d="M7 12 18 6l11 6-11 6Z" fill="white"/>
-        <path d="m7 17 11 6 11-6M7 23l11 6 11-6" stroke="#8ce5ce" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
-      </svg>
-      <span>UAGF <b>Explorer</b></span>
-    </a>
-    <span class="alpha">Alpha</span>
-    <nav id="nav"></nav>
-  </header>
-  <div class="workspace">
-    <button id="veil" hidden tabindex="-1" aria-label="Close"></button>
-    <aside id="library" aria-label="Requirements">
-      <div id="tools"></div>
-      <div id="results"></div>
-      <div id="snapshot"></div>
-    </aside>
-    <main id="main" tabindex="-1"></main>
-  </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
-  <div id="toast" role="status"></div>
-  <noscript>Enable JavaScript to explore this Alpha snapshot or browse the <a href="https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha/requirements">source records</a>.</noscript>
+<main>
+<header><p>Sathira Institution · UAGF Explorer</p><nav aria-label="ภาษา / Language"><a href="#th">ภาษาไทย</a><a href="#en" lang="en">English</a></nav></header>
+<section id="th" lang="th" aria-labelledby="th-title">
+<p class="status">ALPHA · INSTITUTIONAL RELEASE BLOCKED</p>
+<h1 id="th-title">พักการใช้งาน Explorer สาธารณะชั่วคราว</h1>
+<p>กำลังทบทวนความถูกต้องของข้อความและแหล่งอ้างอิงก่อนเปิดใช้งานเชิงการเรียนรู้อีกครั้ง ข้อมูลในชุด Alpha เดิมยังคงอยู่เพื่อการตรวจสอบย้อนหลัง แต่การเผยแพร่ข้อมูลเดิมไม่ได้ยืนยันว่าทุกข้อและแหล่งอ้างอิงผ่านการรับรอง และไม่ใช่รายการหน้าที่ตามกฎหมายที่ตรวจสอบแล้ว</p>
+<p>ทั้ง 90 รายการเชื่อมโยงแหล่งอ้างอิงยังรอตรวจสอบ มีข้อสังเกตเรื่องข้อความและตำแหน่งอ้างอิงในบางระเบียน รวมถึง UGR-036, UGR-027, UGR-020, UGR-022, UGR-060, UGR-062 และ UGR-064 จึงไม่ควรนำข้อความเดิมไปใช้ตัดสินหน้าที่ตามกฎหมาย การปฏิบัติตามกฎหมาย หรือความเทียบเท่าของแหล่งอ้างอิง</p>
+<p>หากต้องการตรวจประวัติ สามารถเปิด <a href="https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha">ชุดข้อมูล Alpha ต้นฉบับที่ตรึง revision ไว้ (ข้อมูลเดิมสำหรับทบทวนเท่านั้น)</a> และแจ้งข้อสังเกตผ่าน <a href="https://github.com/Sathira-Institution/uagf-ckm/issues">GitHub Issues</a> โปรดอย่าส่งข้อมูลลับหรือข้อมูลส่วนบุคคล หากเป็นช่องโหว่ โปรดใช้ <a href="https://github.com/Sathira-Institution/uagf-ckm/blob/main/SECURITY.md">ช่องทางแจ้งความปลอดภัย</a></p>
+<p>UAGF เป็นโครงสร้างพื้นฐานสำหรับการตรวจสอบ ไม่ใช่การรับรองการปฏิบัติตามกฎหมาย</p>
+</section>
+<section id="en" lang="en" aria-labelledby="en-title">
+<p class="status">ALPHA · INSTITUTIONAL RELEASE BLOCKED</p>
+<h2 id="en-title">Public Explorer temporarily paused</h2>
+<p>We are reviewing the accuracy of the recorded statements and source citations before reopening the learning experience. The historical Alpha snapshot remains available for traceability; historical publication is not evidence that all content and source mappings have been ratified, nor a verified checklist of legal duties.</p>
+<p>All 90 source mappings remain pending. Review observations concern wording and source locators in several records, including UGR-036, UGR-027, UGR-020, UGR-022, UGR-060, UGR-062 and UGR-064. Do not use the historical statements to determine legal obligations, compliance or equivalence of sources.</p>
+<p>For historical review only, see the <a href="https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha">pinned original Alpha snapshot</a>. Report content concerns through <a href="https://github.com/Sathira-Institution/uagf-ckm/issues">GitHub Issues</a>; do not include confidential or personal information. For vulnerabilities, use the <a href="https://github.com/Sathira-Institution/uagf-ckm/blob/main/SECURITY.md">security reporting instructions</a>.</p>
+<p>UAGF provides verification infrastructure, not a legal determination or certificate.</p>
+</section>
+<footer><p>Sathira Institution · Evidence over Assumption · Preserve the Canon</p></footer>
+</main>
 </body>
 </html>
