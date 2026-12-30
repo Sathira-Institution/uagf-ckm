@@ -47,7 +47,7 @@ const byId = new Map(records.map(r=>[r.id,r]));
 const pad = id => 'UGR-'+id.slice(4).padStart(3,'0');
 const domain = r => r.edges.belongs_to.primary;
 const norm = s => s.toLowerCase().replace(/ugr[\s-]*0*(\d+)/g,'ugr-$1');
-let th = new URLSearchParams(location.search).get('lang')==='th', view='map', detail='overview', current, timeout;
+let th = new URLSearchParams(location.search).get('lang')==='th', view='map', detail='overview', current, timeout, guidedRoute='home';
 // Editorial profile selection pinned to this historical snapshot, not a CKM artifact.
 const profiles = {
   "agent": {
@@ -616,11 +616,69 @@ function feedback(){
     $('feedback-draft').innerHTML='<h3>'+t('Review the public draft','ตรวจร่างสาธารณะ')+'</h3><pre tabindex="0" aria-label="'+t('Public issue draft','ร่าง Issue สาธารณะ')+'">'+esc(body)+'</pre><p>'+t('Opening this link transfers the draft to GitHub. Nothing is submitted automatically.','การเปิดลิงก์นี้จะส่งข้อความร่างไปยัง GitHub ไม่มีการส่ง Issue โดยอัตโนมัติ')+'</p><p>'+ext(issue.href,t('Open draft in GitHub','เปิดร่างใน GitHub'))+'</p>';
   });
 }
+// Newcomer navigation is editorial presentation over the same pinned CKM.
+function routeURL(hash, options={}){
+  const url=new URL(location.href);
+  url.search='';
+  if(appRevision&&location.protocol!=='file:')url.searchParams.set('v',appRevision);
+  if(th)url.searchParams.set('lang','th');
+  if(options.profile&&profileAvailable)url.searchParams.set('profile',options.profile);
+  if(options.section){url.searchParams.set('section',options.section);url.searchParams.set('focus',hash);}
+  url.hash=hash;
+  return url.href;
+}
+function guideLink(hash,text,options={},kind=''){
+  return '<a class="guide-link '+kind+'" href="'+esc(routeURL(hash,options))+'">'+text+'</a>';
+}
+function guideRoutes(){
+  const cards=[
+    ['learn','book',t('Learn','เรียนรู้'),t('New to AI governance? Start with a familiar example.','เพิ่งรู้จักการกำกับดูแล AI? เริ่มจากตัวอย่างใกล้ตัว')],
+    ['build','building',t('Build','พัฒนา'),t('Developing AI? Find requirements that may be relevant.','กำลังพัฒนา AI? สำรวจข้อกำหนดที่อาจเกี่ยวข้อง')],
+    ['practice','audit',t('Practice','ฝึกตรวจสอบ'),t('Try an evidence review using a safe, synthetic exercise.','ลองตรวจหลักฐานจากแบบฝึกหัดข้อมูลจำลองที่ปลอดภัย')],
+    ['UGR-015','graph',t('Explore','สำรวจ'),t('Search, filter and follow the knowledge graph and original sources.','ค้นหา กรอง ดูแผนผังความรู้ และย้อนถึงแหล่งต้นฉบับ')]
+  ];
+  return '<nav class="guide-routes" aria-label="'+t('Choose how to start','เลือกทางเริ่มต้น')+'">'+cards.map(([hash,i,title,description])=>guideLink(hash,'<span class="guide-icon">'+icon(i)+'</span><span><strong>'+title+'</strong><span class="guide-description">'+description+'</span></span>')).join('')+'</nav>';
+}
+function guideStatus(){
+  const contract=repo+'/blob/'+revision+'/docs/authority-contract.md';
+  const statusRows=[
+    ['Draft','ร่าง',t('Illustrative profiles, exercises and these learning aids are proposals, not requirements or approved controls.','โปรไฟล์ แบบฝึกหัด และคำอธิบายเหล่านี้เป็นร่างประกอบการเรียนรู้ ไม่ใช่ข้อกำหนดหรือมาตรการที่อนุมัติแล้ว')],
+    ['Published Historical Snapshot','ชุดข้อมูลเผยแพร่ในอดีต',t('A released historical record can be inspected. It is not approval of a new release or validation of the cited source.','ระเบียนในชุดข้อมูลที่เผยแพร่แล้วตรวจย้อนกลับได้ ไม่ใช่การอนุมัติรุ่นใหม่หรือการยืนยันแหล่งอ้างอิง')],
+    ['Pending Verification','รอทวนสอบ',t('The recorded source relationship still needs evidence and review; do not treat it as confirmed equivalence or law.','ความสัมพันธ์กับแหล่งอ้างอิงยังต้องมีหลักฐานและทบทวน อย่าใช้เป็นความเทียบเท่าหรือข้อกฎหมายที่ยืนยันแล้ว')],
+    ['Ratified Content','เนื้อหาที่รับรองแล้ว',t('Approval must be explicitly recorded for a defined scope. Example: the ratified','ต้องมีหลักฐานอนุมัติอย่างชัดเจนภายในขอบเขตที่กำหนด เช่น')+' '+ext(contract,t('UAGF Authority & Semantic Contract v1.0','UAGF Authority & Semantic Contract v1.0'))+'. '+t('This does not ratify pending mappings.','การรับรองนี้ไม่ได้รับรอง mapping ที่ยังรอตรวจ')]
+  ];
+  return '<section class="guide-status" aria-labelledby="status-title"><h2 id="status-title">'+t('Know the difference between statuses','แยกความหมายของสถานะก่อนใช้งาน')+'</h2><dl>'+statusRows.map(([en,thai,meaning])=>'<div><dt>'+esc(t(en,thai))+(th?' <span lang="en">('+esc(en)+')</span>':'')+'</dt><dd>'+meaning+'</dd></div>').join('')+'</dl><p class="guide-blocked"><strong>'+t('Institutional release authority','อำนาจเผยแพร่ระดับสถาบัน')+': '+esc(institutionalRelease)+'</strong> · '+t('No compliance conclusion.','ไม่ใช่ข้อสรุปว่าปฏิบัติตามกฎหมาย')+'</p></section>';
+}
+function guideFooter(){
+  return '<footer><div>'+ext(pinned+'release_manifest.json',t('Pinned snapshot manifest','manifest ของชุดข้อมูลที่ตรึง'))+' · '+ext(repo+'/tree/'+revision,revision.slice(0,7))+' · Sathira Institution · '+ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'</div><p>'+t('All paths use the same read-only Alpha snapshot. The Thai summaries and examples are learning aids; original records and source statuses remain unchanged.','ทุกเส้นทางใช้ชุดข้อมูล Alpha เดียวกันแบบอ่านอย่างเดียว คำอธิบายไทยและตัวอย่างเป็นสื่อการเรียนรู้ ระเบียนต้นฉบับและสถานะแหล่งอ้างอิงไม่เปลี่ยน')+'</p><p class="build-meta">'+t('Application build revision','revision ของแอป')+': '+(appRevision?ext(repo+'/commit/'+appRevision,esc(appRevision)):t('Unpackaged; deployment revision unverified','ยังไม่ผ่านการจัดแพ็ก; ไม่ยืนยัน revision ที่ deploy'))+'</p><p lang="en">'+disclaimer+'</p></footer>';
+}
+function drawGuided(){
+  const titles={home:t('Start here','เริ่มต้นที่นี่'),learn:t('Learn AI governance','เรียนรู้การกำกับดูแล AI'),build:t('Build with governance in mind','พัฒนา AI โดยคำนึงถึงการกำกับดูแล'),practice:t('Practice evidence review','ฝึกตรวจสอบหลักฐาน')};
+  const back=guidedRoute==='home'?'':guideLink('home',t('Back to Start here','กลับหน้าเริ่มต้น'),{},'guide-back');
+  let body='';
+  if(guidedRoute==='home'){
+    body='<section class="guide-intro"><p class="guide-eyebrow">'+t('Open AI governance knowledge · Alpha','องค์ความรู้การกำกับดูแล AI แบบเปิด · Alpha')+'</p><h1>'+t('Understand AI governance, one step at a time','เข้าใจการกำกับดูแล AI ทีละขั้น')+'</h1><p class="guide-lead">'+t('Learn what to check, why it matters and what evidence to look for. No account or installation required to explore.','เรียนรู้ว่าควรตรวจอะไร เพราะเหตุใด และต้องมองหาหลักฐานแบบไหน สำรวจได้โดยไม่ต้องสมัครหรือติดตั้ง')+'</p><p class="guide-preview-status">'+t('Published historical snapshot · Source mappings pending verification · Institutional release ','ชุดข้อมูลเผยแพร่ในอดีต · mapping รอทวนสอบ · การเผยแพร่ระดับสถาบัน ')+esc(institutionalRelease)+'</p><dl class="guide-questions"><div><dt>'+t('What is UAGF?','UAGF คืออะไร?')+'</dt><dd>'+t('An open AI governance knowledge framework. It organizes requirements and links them to evidence and sources.','กรอบองค์ความรู้แบบเปิดสำหรับการกำกับดูแล AI จัดระเบียบข้อกำหนดและเชื่อมโยงกับหลักฐานและแหล่งที่มา')+'</dd></div><div><dt>'+t('What problem does it help solve?','UAGF ช่วยแก้ปัญหาอะไร?')+'</dt><dd>'+t('Instead of guessing what safe, accountable AI should look like, explore a shared set of questions and trace where they came from. It does not certify compliance.','แทนการเดาว่า AI ที่ปลอดภัยและรับผิดชอบควรเป็นอย่างไร คุณสำรวจประเด็นร่วมและตรวจย้อนที่มาได้ ไม่ใช่การรับรองการปฏิบัติตามกฎหมาย')+'</dd></div><div><dt>'+t('How do I get started?','ฉันสามารถเริ่มต้นใช้งานอย่างไร?')+'</dt><dd>'+t('Choose Learn, Build, Practice or Explore below. All four use the same knowledge records.','เลือกเรียนรู้ พัฒนา ฝึกตรวจสอบ หรือสำรวจด้านล่าง ทั้งสี่ทางใช้ระเบียนความรู้ชุดเดียวกัน')+'</dd></div></dl></section><h2 class="guide-heading">'+t('Choose your next step','เลือกทางเริ่มต้นของคุณ')+'</h2>'+guideRoutes()+guideStatus();
+  }
+  if(guidedRoute==='learn'){
+    body='<p class="guide-eyebrow">'+t('Learn · plain-language introduction','Learn · เริ่มจากภาษาที่เข้าใจง่าย')+'</p><h1>'+titles.learn+'</h1><p class="guide-lead">'+t('AI governance means making clear who is responsible, what AI is allowed to do, and how people can check or change its actions.','การกำกับดูแล AI คือการกำหนดว่าใครรับผิดชอบ AI ทำอะไรได้ และคนสามารถตรวจสอบหรือเปลี่ยนการทำงานได้อย่างไร')+'</p><section class="guide-example"><h2>'+t('A familiar example','ตัวอย่างใกล้ตัว')+'</h2><p>'+t('Imagine a school uses AI to suggest which student requests need attention. A person may need to review a serious decision, correct a mistake, and retain a record of the review. Ask three simple questions:','สมมติว่าโรงเรียนใช้ AI ช่วยแนะนำว่าคำร้องของนักเรียนเรื่องใดควรได้รับความสนใจ มนุษย์อาจต้องทบทวนการตัดสินใจที่มีผลสำคัญ แก้ไขข้อผิดพลาด และเก็บบันทึกการทบทวน ลองถามสามข้อ')+'</p><ol><li>'+t('Who can make or stop the decision?','ใครตัดสินใจหรือหยุดการตัดสินใจได้?')+'</li><li>'+t('How would we know the review happened?','เราจะรู้ได้อย่างไรว่ามีการทบทวนจริง?')+'</li><li>'+t('Where can we check the original rule and its status?','เราตรวจข้อกำหนดต้นฉบับและสถานะได้จากที่ไหน?')+'</li></ol><p class="muted">'+t('Illustrative example only; this does not classify the school system as high-risk or determine a legal obligation.','เป็นตัวอย่างเพื่อการเรียนรู้เท่านั้น ไม่ได้จัดระบบโรงเรียนเป็นความเสี่ยงสูงหรือกำหนดหน้าที่ตามกฎหมาย')+'</p></section><h2 class="guide-heading">'+t('Follow one real knowledge record','ลองเปิดระเบียนความรู้หนึ่งรายการ')+'</h2><p>'+t('Read the original English requirement, its stated applicability and the pending source references. Then compare an illustrative example of evidence.','อ่านข้อกำหนดอังกฤษต้นฉบับ ขอบเขตที่ระบุ และแหล่งอ้างอิงที่ยังรอตรวจสอบ จากนั้นเปรียบเทียบตัวอย่างหลักฐาน')+'</p><div class="guide-actions">'+guideLink('UGR-015',t('Open UGR-015 · Human oversight','เปิด UGR-015 · การกำกับโดยมนุษย์'),{},'guide-primary')+guideLink('practice',t('Try a practice exercise','ลองแบบฝึกหัด'))+'</div>'+guideStatus();
+  }
+  if(guidedRoute==='build'){
+    body='<p class="guide-eyebrow">'+t('Build · find a starting point (Draft)','Build · ค้นจุดเริ่มต้น (ร่าง)')+'</p><h1>'+titles.build+'</h1><p class="guide-lead">'+t('Choose a system type to see a shortlist of existing knowledge records. You can still browse any other requirement.','เลือกประเภทระบบเพื่อดูรายการคัดเลือกจากระเบียนความรู้เดิม ยังสามารถสำรวจข้อกำหนดอื่นได้ทั้งหมด')+'</p><p class="guide-warning">'+t('These draft shortlists overlap and are not a legal applicability determination or an exhaustive checklist. Use the original applicability and source status to decide what needs further review.','รายการคัดเลือกฉบับร่างซ้อนทับกันได้ ไม่ใช่การตัดสินหน้าที่ตามกฎหมายหรือรายการตรวจที่ครบถ้วน ให้ใช้ขอบเขตต้นฉบับและสถานะแหล่งอ้างอิงพิจารณาสิ่งที่ต้องตรวจต่อ')+'</p><div class="guide-build">'+(profileAvailable?Object.entries(profiles).map(([k,p])=>'<section><p class="guide-eyebrow">'+t('Illustrative Draft','ร่างตัวอย่าง')+' '+esc(p.revision)+'</p><h2>'+esc(t(...p.name))+'</h2><p>'+esc(t(...p.scope))+'</p><p class="muted">'+esc(t(...p.criteria))+'</p><p>'+Object.keys(p.members).length+' '+t('selected existing records','ระเบียนเดิมที่คัดเลือก')+'</p>'+guideLink(k==='agent'?'UGR-015':'UGR-026',t('Explore','สำรวจ')+' '+esc(t(...p.name)),{profile:k},'guide-primary')+'</section>').join(''):'<p>'+t('Draft shortlists are not available for this snapshot revision. Browse the records directly.','รายการร่างไม่พร้อมสำหรับ revision นี้ ให้สำรวจระเบียนโดยตรง')+'</p>')+'</div><div class="guide-actions">'+guideLink('UGR-015',t('Browse all requirements','ดูข้อกำหนดทั้งหมด'))+'</div>'+guideStatus();
+  }
+  if(guidedRoute==='practice'){
+    const tasks=[['UGR-15',t('Human review','การทบทวนโดยมนุษย์'),t('Who can approve or reject a consequential action before it occurs?','ใครอนุมัติหรือปฏิเสธการกระทำก่อนเกิดผลได้?')],['UGR-17',t('Human intervention','การแทรกแซงโดยมนุษย์'),t('Was a simulated stop requested by the right operator and observed in time?','ผู้ควบคุมที่ถูกต้องสั่งหยุดจำลอง และตรวจพบว่าหยุดทันเวลาหรือไม่?')],['UGR-71',t('Safety monitoring','การติดตามความปลอดภัย'),t('Can we connect a simulated threshold breach with its alert and response?','เชื่อมเหตุการณ์จำลองที่เกินเกณฑ์กับการแจ้งเตือนและการตอบสนองได้หรือไม่?')]];
+    body='<p class="guide-eyebrow">'+t('Practice · synthetic examples (Draft)','Practice · ตัวอย่างข้อมูลจำลอง (ร่าง)')+'</p><h1>'+titles.practice+'</h1><p class="guide-lead">'+t('Choose one small exercise. Read its requirement, inspect the sample data, follow the manual steps and compare your observation with the expected one.','เลือกแบบฝึกหัดเล็ก ๆ หนึ่งข้อ อ่านข้อกำหนด ดูข้อมูลตัวอย่าง ทำตามขั้นตอนด้วยตนเอง แล้วเปรียบเทียบสิ่งที่พบกับสิ่งที่คาดไว้')+'</p><p class="guide-warning">'+t('Every exercise is synthetic and illustrative. No real system runs, no automatic compliance decision, and no account is needed.','ทุกแบบฝึกหัดเป็นข้อมูลจำลองเพื่อประกอบการเรียนรู้ ไม่ได้รันระบบจริง ไม่มีการตัดสินการปฏิบัติตามกฎหมายโดยอัตโนมัติ และไม่ต้องมีบัญชี')+'</p><div class="guide-build guide-exercises">'+tasks.filter(([id])=>byId.has(id)&&syntheticExercises[id]).map(([id,title,description])=>'<section><p class="guide-eyebrow">'+esc(pad(id))+' · '+t('Draft','ร่าง')+'</p><h2>'+title+'</h2><p>'+description+'</p>'+guideLink(pad(id),t('Start exercise','เริ่มแบบฝึกหัด')+' '+esc(pad(id)),{section:'evidence'},'guide-primary')+'</section>').join('')+'</div><p>'+t('The exercise page retains the pinned requirement and source links. Report a correction or issue using the optional feedback draft under that record; nothing is sent automatically.','หน้าแบบฝึกหัดยังคงลิงก์ข้อกำหนดและแหล่งอ้างอิงที่ตรึงไว้ คุณสามารถเสนอแก้ไขหรือแจ้งปัญหาด้วยร่าง feedback ใต้ระเบียน ไม่มีการส่งโดยอัตโนมัติ')+'</p>'+guideStatus();
+  }
+  document.title=titles[guidedRoute]+' | UAGF Explorer';
+  $('main').innerHTML='<article class="guide-page">'+back+body+guideFooter()+'</article>';
+}
 function draw(){
   observer.disconnect();
+  if(guidedRoute){drawGuided();return;}
+
   const r=current;
   document.title=pad(r.id)+' · '+r.label+' | UAGF Explorer';
-  $('main').innerHTML='<article><div class="row context">'+button('browse','list',t('Browse','ค้นหา'),'class="mobile"')+
+  $('main').innerHTML='<article><a class="beginner-return" href="#home">'+t('New here? Start here','เพิ่งเริ่มใช้? ไปหน้าเริ่มต้น')+'</a><div class="row context">'+button('browse','list',t('Browse','ค้นหา'),'class="mobile"')+
    '<div class="crumb">'+icon('book')+esc(domains[domain(r)])+'</div><div class="actions">'+
    button('share','link','<span>'+t('Copy link','คัดลอกลิงก์')+'</span>','aria-label="'+t('Copy link','คัดลอกลิงก์')+'"')+
    button('export','save','<span>'+t('Export','ส่งออก')+'</span>','aria-label="Export JSON"')+'</div></div>'+
@@ -637,12 +695,24 @@ function draw(){
   graph();details();
 }
 function navigate(){
-  const key=location.hash.slice(1).match(/^UGR-0*(\d+)$/i);
+  const hash=location.hash.slice(1);
+  guidedRoute=['','home','learn','build','practice'].includes(hash)?(hash||'home'):null;
+  document.body.classList.toggle('guided',Boolean(guidedRoute));
+  const key=hash.match(/^UGR-0*(\d+)$/i);
   const next=key&&byId.get('UGR-'+key[1]);
   current=next||byId.get('UGR-15');
-  if(!next&&location.hash) toast(t('Unknown ID. Showing UGR-015.','ไม่พบรหัสที่ระบุ แสดง UGR-015'));
-  detail='overview';setup();draw();reveal();$('main').scrollTop=0;
+  if(!guidedRoute&&!next&&hash) toast(t('Unknown ID. Showing UGR-015.','ไม่พบรหัสที่ระบุ แสดง UGR-015'));
+  const params=new URLSearchParams(location.search);
+  const requested=params.get('section');
+  detail=!guidedRoute&&params.get('focus')===pad(current.id)&&['evidence','sources'].includes(requested)?requested:'overview';
+  setup();draw();reveal();$('main').scrollTop=0;
   $('main').focus({preventScroll:true});
+  if(!guidedRoute&&detail==='evidence'&&$('main').querySelector('.walkthrough')){
+    const section=$('main').querySelector('.walkthrough');
+    const heading=section.querySelector('h3');
+    if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+    section.scrollIntoView({block:'start'});
+  }
 }
 function drawer(open){
   document.body.classList.toggle('open',open);
@@ -657,13 +727,14 @@ function modal(title,body){
   $('dialog').showModal();
 }
 function shareURL(){
-  const url=new URL(location.href);url.search='';if(appRevision&&location.protocol!=='file:')url.searchParams.set('v',appRevision);if(th)url.searchParams.set('lang','th');if(filters.profile)url.searchParams.set('profile',filters.profile);url.hash=pad(current.id);return url.href;
+  if(guidedRoute)return routeURL(guidedRoute);
+  return routeURL(pad(current.id),{profile:filters.profile,section:detail==='overview'?'':detail});
 }
 async function action(key){
   if(key==='language'){
     th=!th;
     if(location.protocol!=='file:') history.replaceState(null,'',shareURL());
-    setup();draw();reveal();
+    setup();draw();reveal();document.querySelector('[data-action="language"]').focus({preventScroll:true});
   }
   if(key==='browse'||key==='close') drawer(key==='browse');
   if(key==='filters'){
@@ -713,7 +784,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if($('dialog').open)return;
   if(e.key==='Escape'&&!$('veil').hidden)drawer(false);
-  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=='INPUT'){
+  if(!guidedRoute&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=='INPUT'){
     e.preventDefault();if(mobile.matches)drawer(true);$('search').focus();
   }
 });

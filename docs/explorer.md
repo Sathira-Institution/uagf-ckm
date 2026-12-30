@@ -63,3 +63,7 @@ See [the PTP review and reproducible verification record](reviews/explorer-ptp-2
 ## Illustrative P2 draft views
 
 The separate stacked P2 proposal adds AI Agent and Generative AI shortlists, synthetic rehearsal fixtures and a feedback-draft form. Read [the P2 review handoff](reviews/explorer-p2-draft.md) for selection rules, evidence limits, reproduction and issue routing. This is an editorial proposal, not ratified governance content or an authorized deployment.
+
+## Beginner-first candidate (separate Draft)
+
+The proposed Start here, Learn, Build and Practice paths make the existing Alpha knowledge accessible to newcomers while preserving Explore, direct requirement links and the same pinned CKM. See [beginner UX review and real-user acceptance plan](reviews/explorer-beginner-draft.md). This candidate is not authorization to publish, approve a mapping, or certify compliance.
