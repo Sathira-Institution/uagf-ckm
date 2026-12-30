@@ -51,6 +51,7 @@ jobs:
           node tests/explorer_p2_smoke.cjs "$RUNNER_TEMP/uagf-explorer" "$(git rev-parse HEAD)"
           node tests/explorer_beginner_smoke.cjs http://127.0.0.1:8765/ "$(git rev-parse HEAD)"
           node tests/explorer_phase2_smoke.cjs http://127.0.0.1:8765/ "$(git rev-parse HEAD)"
+          node tests/explorer_integrity_smoke.cjs "$RUNNER_TEMP/uagf-explorer" "$(git rev-parse HEAD)" http://127.0.0.1:8765/
       - uses: actions/upload-artifact@v4
         with:
           name: explorer-review

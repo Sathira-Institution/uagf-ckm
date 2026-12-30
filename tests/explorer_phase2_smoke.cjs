@@ -2,6 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const review=JSON.parse(fs.readFileSync(require('node:path').resolve(__dirname,'../docs/reviews/accuracy-gate-2026-12-30.json'),'utf8'));
 const {chromium}=require('playwright');
 const [entry, expectedBuild]=process.argv.slice(2);
 if(!entry||!/^[a-f0-9]{40}$/.test(expectedBuild||''))throw new Error('Usage: explorer_phase2_smoke.cjs ENTRY_URL FULL_BUILD_SHA');
@@ -30,7 +31,7 @@ const pad=id=>'UGR-'+id.slice(4).padStart(3,'0');
     assert.match(await page.locator('.historical-record').innerText(),/Published Historical Snapshot · not endorsed/);
     assert.match(await page.locator('.historical-record').innerText(),/not a verified legal duty/);
     assert.match(await page.locator('.reader-guidance').innerText(),/Draft source review note/);
-    assert.equal(await page.locator('.reader-guidance p').first().textContent(),await page.evaluate(id=>readerGuidance[id][0],r.id));
+    assert.equal(await page.locator('.reader-guidance p').first().textContent(),review.requirements.find(x=>x.id===r.id).reader_guidance_en);
     assert.match(await page.locator('.reader-guidance a').getAttribute('href'),/e29c3d2142e0a951361144b8040ce95164296103/);
     assert.equal(await page.locator('.statement').textContent(),r.statement);
     assert.match(await page.locator('.historical-detail-note').innerText(),/unchanged historical text/);
@@ -44,6 +45,10 @@ const pad=id=>'UGR-'+id.slice(4).padStart(3,'0');
     for(const [i,e] of r.edges.derives_from.entries()){
      const citation=citations.nth(i), text=await citation.innerText(),kind=await citation.getAttribute('data-citation-state');
      assert.equal(await citation.getAttribute('data-verified-support'),'false');
+     const expected=review.mappings.find(m=>m.id===r.id&&m.pointer==='/edges/derives_from/'+i);
+     assert.equal(await citation.getAttribute('data-review-pointer'),expected.pointer);
+     assert.equal(await citation.getAttribute('data-review-disposition'),expected.display_disposition);
+     assert.ok(text.includes(expected.reader_guidance_en));
      assert.match(text,/Historical citation · Pending review/);
      assert.match(text,/Recorded locator \(unverified\)/);
      if(e.locator)assert.ok(text.includes(e.locator),r.id+':'+i);
@@ -78,7 +83,7 @@ const pad=id=>'UGR-'+id.slice(4).padStart(3,'0');
     assert.equal(await page.locator('.walkthrough .historical-citation:not([data-verified-support="false"])').count(),0);
     await page.getByRole('button',{name:'ภาษาไทย'}).click();
     assert.match(await page.locator('.learning-note').innerText(),/ไม่ใช่คำแปลทางการ/);
-    assert.equal(await page.locator('.reader-guidance p').first().textContent(),await page.evaluate(target=>readerGuidance[target][1],id));
+    assert.equal(await page.locator('.reader-guidance p').first().textContent(),review.requirements.find(x=>x.id===id).reader_guidance_th);
     assert.match(await page.locator('.historical-record').innerText(),/ไม่ใช่การรับรอง/);
     await page.getByRole('button',{name:'English'}).click();
    }

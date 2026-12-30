@@ -71,3 +71,7 @@ The proposed Start here, Learn, Build and Practice paths make the existing Alpha
 ## Phase 2 closure and accuracy boundary (Draft)
 
 See [Phase 2 candidate review](reviews/explorer-phase2-closure.md): plain-language journeys, historical-only display, pinned bilingual review cautions, navigation/accessibility fixes and exact-head regression. Content/source approval and publication authority remain separate.
+
+### Historical review integrity (candidate)
+
+The beginner Draft binds the existing 33 requirements and 90 historical source occurrences to a separately pinned review register. Exact text and source references remain historical, pending records, not legal duties or verified supporting evidence. Open the historical disclosure intentionally to inspect raw wording; illustrative paths and examples are questions only. JSON retains the original selected fields and adds a separate `editorial_review` scope/limitations envelope. Integrity mismatch blocks educational display, source rendering and export. See [Phase 2 closure notes](reviews/explorer-phase2-closure.md); this is not substantive review acceptance or publication authority. Offline browser use requires Web Crypto for integrity and session storage for language persistence across document reloads; external issuer and GitHub links require connectivity.

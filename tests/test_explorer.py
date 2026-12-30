@@ -11,6 +11,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.package_explorer import ASSETS, package
+from tools.build_explorer import review_projection, REVIEW_REGISTER_PATH, REVIEW_REGISTER_SHA256
+from copy import deepcopy
 
 
 class ExplorerTests(unittest.TestCase):
@@ -94,14 +96,35 @@ class ExplorerTests(unittest.TestCase):
     def test_reader_guidance_projection_matches_pinned_review(self):
         # Exact text-only editorial projection from #20 (not source ratification).
         app = (ROOT / "explorer" / "app.js").read_text(encoding="utf-8")
-        notes = json.JSONDecoder().raw_decode(app.split("const readerGuidance = ", 1)[1])[0]
-        self.assertEqual(set(self.records), set(notes))
-        self.assertTrue(all(len(pair) == 2 and all(pair) for pair in notes.values()))
-        digest = hashlib.sha256(json.dumps(notes, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
-        self.assertEqual("f683df2e550de8c04dadd41de2d20b87b42ded36aa3fc52cf4d5086dabafea5d", digest)
-        self.assertIn("e29c3d2142e0a951361144b8040ce95164296103", app)
-        self.assertIn("888dcf712c6e03dc36ba68d1602055df71f69027213c1ddb5dd41c1e8c4fd01d", app)
-        self.assertNotIn("readerGuidance", self.snapshot)
+        projection = json.JSONDecoder().raw_decode(app.split("const reviewProjection = ", 1)[1])[0]
+        register = REVIEW_REGISTER_PATH.read_bytes()
+        self.assertEqual(REVIEW_REGISTER_SHA256, hashlib.sha256(register).hexdigest())
+        self.assertEqual(review_projection(self.snapshot, register), projection)
+        self.assertEqual(33, len(projection["requirements"]))
+        self.assertEqual(90, len(projection["occurrences"]))
+        self.assertTrue(all(not r["may_present_as_verified_support"] for r in projection["occurrences"].values()))
+        self.assertNotIn("reviewProjection", self.snapshot)
+
+    def test_review_projection_rejects_any_mismatched_identity_or_typed_absence(self):
+        register = REVIEW_REGISTER_PATH.read_bytes()
+        for mutation in [
+            lambda x: x.update(revision="0"*40),
+            lambda x: x["requirements"][0].update(statement="altered wording"),
+            lambda x: x["requirements"][0].update(applicability="altered scope"),
+            lambda x: x["requirements"][0]["edges"]["derives_from"][0].update(ref="REF-EUAIA"),
+            lambda x: x["requirements"][0]["edges"]["derives_from"][0].update(locator=None),
+            lambda x: x["requirements"][0]["edges"]["derives_from"][0].update(version="2024"),
+            lambda x: x["requirements"][0]["edges"]["derives_from"].reverse(),
+            lambda x: x["source_details"]["REF-EUAIA"].update(instrument_version="2025"),
+            lambda x: x["source_details"]["REF-EUAIA"].update(verification="verified"),
+            lambda x: next(e for r in x["requirements"] for e in r["edges"]["derives_from"] if "locator" not in e).update(locator=None),
+        ]:
+            changed=deepcopy(self.snapshot)
+            mutation(changed)
+            with self.assertRaises(ValueError):
+                review_projection(changed, register)
+        with self.assertRaises(ValueError):
+            review_projection(self.snapshot, register+b" ")
 
     def test_deterministic_bundle(self):
         assets = {n: (ROOT / "explorer" / n).read_bytes() for n in ASSETS}

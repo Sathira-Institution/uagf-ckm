@@ -46,7 +46,9 @@ async function main() {
       await page.waitForURL(/#UGR-017$/);
       await page.waitForFunction(()=>document.querySelector('.badges b')?.textContent==='UGR-017');
       assert.match(await page.locator('.profile-context').innerText(),/real-time human intervention/);
-      assert.match(await page.locator('.profile-context').innerText(),/Organizations deploying high-risk AI systems/);
+      assert.doesNotMatch(await page.locator('.profile-context').innerText(),/Organizations deploying high-risk AI systems/);
+      await page.locator('.raw-history summary').click();
+      assert.match(await page.locator('.raw-history').innerText(),/Organizations deploying high-risk AI systems/);
       assert.match(await page.locator('.profile-context').innerText(),/all recorded mappings remain pending/);
       if(label==='mobile') await page.getByRole('button',{name:'Browse',exact:true}).click();
       await page.locator('#profile').selectOption('generative');
