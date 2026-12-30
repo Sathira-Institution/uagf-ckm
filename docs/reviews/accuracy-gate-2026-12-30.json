@@ -3,7 +3,7 @@
   "authoritative": false,
   "institutional_release": "BLOCKED",
   "scope": "Knowledge accuracy gate: presentation disposition review only, no schema or Canon changes; no human review or legal verification.",
-  "snapshot_commit": "a15196d4728b48b9d8758be20f34e5cf4d9e7f16",
+  "snapshot_commit": "38c1c20372c020e31137cefdb7e6bdb1d361a7e5",
   "prior_review_commit": "4750fe3edc34d7b79f2f0aa00b43ca4ea4dc040c",
   "prior_decision_record_head": "c21867a6c6cdcd6cebab5359be439b4337f7764c",
   "source_inventory_fingerprint_sha256": "46d9455f87640a6d6b0d2c92215badb6fa3042f5dbb0bc3aaf0ed83c31ea55fe",
@@ -4994,5 +4994,16 @@
   ],
   "requirement_exact_data_sha256": "ad589a8e7b8c744522241997c5084262435182f8ad25e167ee7b0bd15a4676fd",
   "occurrence_exact_data_sha256": "400aa2b01b16ebd0fa5de4c711dcf46782180ccaf6d8d1b4b1af11de81781fea",
-  "exact_data_digest_method": "SHA-256 compact UTF-8 JSON, arrays ordered by numeric UGR ID then zero-based edge index. Requirement row [id,record_git_blob_sha,statement,applicability,historical_status]; occurrence row [id,pointer,ref,historical_version,historical_reference_version,historical_locator,historical_edge_verification,historical_reference_verification]. Typed objects key order present then value (if present), no newline."
+  "exact_data_digest_method": "SHA-256 compact UTF-8 JSON, arrays ordered by numeric UGR ID then zero-based edge index. Requirement row [id,record_git_blob_sha,statement,applicability,historical_status]; occurrence row [id,pointer,ref,historical_version,historical_reference_version,historical_locator,historical_edge_verification,historical_reference_verification]. Typed objects key order present then value (if present), no newline.",
+  "review_checkout_commit": "a15196d4728b48b9d8758be20f34e5cf4d9e7f16",
+  "snapshot_identity_checks": {
+    "comparison_status": "review_checkout_ahead_of_pinned_snapshot",
+    "changed_files_total": 27,
+    "alpha_tree_changed_files": 0,
+    "alpha_release_manifest_same_blob_sha": "9a7e8a89b98639873cd9a26b3ad1a42f63f40e8c",
+    "direct_requirement_blob_checks": 33,
+    "direct_requirement_blob_matches": 33,
+    "direct_reference_blob_checks": 7,
+    "direct_reference_blob_matches": 7
+  }
 }
