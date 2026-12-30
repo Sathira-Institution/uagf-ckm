@@ -38,7 +38,7 @@ All occurrences and original locators remain visible; propose a quarantined or c
 | UGR-62 /edges/derives_from/0 | Thai PDPA §23 | Notice, not general DPIA. Prospective quarantine/reclassify; research applicable Thai binding source or identify UAGF voluntary assessment. GDPR Article 35 is a new EU source lead for high-risk DPIA, not Thai authority. |
 | UGR-64 /edges/derives_from/0 | Thai PDPA §23 | Notice, not general pre-deployment PIA. Prospective quarantine/reclassify; distinguish UGR-62 risk-triggered DPIA from general PIA policy. |
 
-[Thai Royal Gazette 2019 text, government-hosted](https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11). Original source inspection and candidate locator judgments do not establish applicability or equivalence. All old verification states remain pending.
+[Thai Royal Gazette 2019 text, government-hosted](https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11): re-opened the 44-page Gazette PDF, section 23 begins on PDF page 11 (printed p62), continues p12. The official source confirms collection notice. Original source inspection and candidate locator judgments do not establish applicability or equivalence. All old verification states remain pending.
 
 ## Human reviewer brief — 90 exact occurrences
 
@@ -62,10 +62,17 @@ Founder must name reviewers and confirm independence and competence; do not infe
 
 ### C2PA historical edition (one occurrence)
 
-UGR-26 /edges/derives_from/1 and REF-C2PA are both unversioned; locator absent. The UGR creation date is 2026-06-28. Official [C2PA 2.3](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification.html) version history records December 2025; [2.4](https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html) records April 2026. Both precede the UGR. Both §18.15.4.5 describes digital source type metadata and §18.15.4.7 Example 8 illustrates generative image provenance. This is a **candidate historical evidence lead**; the intended edition is not established. The mechanism can support technical machine-readable marking, but it does not prove a universal legal duty or all human-readable labeling. Require original author/source evidence or explicit prospective edition selection, authenticated exact locator/edition, relation scope and independent review. Do not adopt 2.4 or current 2.5 simply because newer. The committed unversioned edge remains pending, so the exact original-source coverage remains 62/90, not 63.
+UGR-26 /edges/derives_from/1 and REF-C2PA are both unversioned; locator absent. The UGR creation date is 2026-06-28. Official [C2PA 2.3](https://spec.c2pa.org/specifications/specifications/2.3/specs/C2PA_Specification.html) version history records December 2025; [2.4](https://spec.c2pa.org/specifications/specifications/2.4/specs/C2PA_Specification.html) records April 2026. Both precede the UGR. Both editions' §18.15.4.5 describes digital source type metadata and §18.15.4.7 Example 8 illustrates generative image provenance. This is a **candidate historical evidence lead**; the intended edition is not established. The mechanism can support technical machine-readable marking, but it does not prove a universal legal duty or all human-readable labeling. Require original author/source evidence or explicit prospective edition selection, authenticated exact locator/edition, relation scope and independent review. Do not adopt 2.4 or current 2.5 simply because newer. The committed unversioned edge remains pending, so the exact original-source coverage remains 62/90, not 63.
 
 ## QA and reproducibility
 
 The exact register in the prior Review Pack was used, with pinned 148-field SHA-256 `61837b9791d929423c2f5e743cba8efec9bf442d6abbd778b0e4321738f50c8a` and ordered 90-edge SHA-256 `46d9455f87640a6d6b0d2c92215badb6fa3042f5dbb0bc3aaf0ed83c31ea55fe`. Main `773a159ce9d8c3b93af4f94fc53c5a5d7845d016` is unchanged in migration inputs, Canon, ledger, staging, baseline, and review generator compared with #17 head `4750fe3edc34d7b79f2f0aa00b43ca4ea4dc040c`. The prior fresh E2E failure and authorized mode block therefore remain unresolved; no fresh PASS asserted.
 
-To revalidate in a disposable checkout with dependencies, run `python review_bc.py | python review_source_register.py` into an external temporary report and compare exact field/edge fingerprints against this packet before reuse. If they differ, stop and refresh the queue. Neither queue supplies executable scope or changes the status of any canonical artifact.
+The previous Merge-and-Decision Pack was also inspected: all seven archived file hashes matched its SHA256SUMS and both individual decision packets contain the same four typed differences. Re-ran the review pipeline below at isolated checkout `773a159`, with an allowed temporary directory; exit 0, 90 edges, 148 fields, both fingerprints exactly matched, institutional release BLOCKED. The read-only sandbox without a writable temporary directory returned exit 1 from both stages; do not mistake that for a changed comparison.
+
+```bash
+set -o pipefail
+python review_bc.py | python review_source_register.py > /tmp/uagf-source-register.json
+```
+
+Use a disposable checkout with dependencies and a new temporary output path. Compare the exact field/edge fingerprints against this packet before reuse. If either stage fails or the fingerprints differ, stop and refresh the queue. Neither queue supplies executable scope or changes the status of any canonical artifact.
