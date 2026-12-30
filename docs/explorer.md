@@ -67,3 +67,7 @@ The separate stacked P2 proposal adds AI Agent and Generative AI shortlists, syn
 ## Beginner-first candidate (separate Draft)
 
 The proposed Start here, Learn, Build and Practice paths make the existing Alpha knowledge accessible to newcomers while preserving Explore, direct requirement links and the same pinned CKM. See [beginner UX review and real-user acceptance plan](reviews/explorer-beginner-draft.md). This candidate is not authorization to publish, approve a mapping, or certify compliance.
+
+## Phase 2 closure and accuracy boundary (Draft)
+
+See [Phase 2 candidate review](reviews/explorer-phase2-closure.md): plain-language journeys, historical-only display, pinned bilingual review cautions, navigation/accessibility fixes and exact-head regression. Content/source approval and publication authority remain separate.

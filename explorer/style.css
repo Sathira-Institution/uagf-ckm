@@ -95,7 +95,7 @@ h3 svg{color:#007565}
 .facts p,li,.sources p,dialog p{color:#405968;font-size:1rem;line-height:1.58}
 ol{margin:4px 0;padding-left:20px}
 .source{border-bottom:1px solid var(--border);padding:15px 0;flex-wrap:wrap}
-.source span{color:#805519;background:#fff5df;border-radius:5px;padding:3px 7px;font-size:.875rem}
+.source>span{color:#805519;background:#fff5df;border-radius:5px;padding:3px 7px;font-size:.875rem}
 .sources>p{padding:14px 0}
 .source a,footer a,dialog a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:550}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;margin-top:15px;padding-top:20px}
@@ -247,3 +247,25 @@ dialog section{border-top:1px solid #dce6e5;padding:12px 0}
 @media(max-width:600px){.guide-page .guide-routes a.guide-link{display:flex}.guide-page .guide-routes a span{display:block}.guide-page{padding:16px 5% 32px}}
 
 .guide-preview-status{color:#754715;background:#fff4db;border-radius:7px;padding:7px 10px;font-size:.92rem;font-weight:650;line-height:1.45}
+
+/* Phase 2: explicit historical-review boundary and mobile path entry. */
+.historical-record{margin:16px 0 10px;padding:12px 14px;border:1px solid #d3dfdc;border-radius:8px;background:#f7faf9}
+.historical-record h2{font-size:1rem;color:#103f42}
+.historical-statement-note,.historical-detail-note{margin:.45rem 0;color:#754715;font-size:.94rem}
+.historical-detail-note{padding:10px 0 0}
+.historical-citation{display:block;color:#405968;overflow-wrap:anywhere;font-size:.94rem}
+.historical-citation strong{color:#754715}
+.citation-warning{color:#754715;font-weight:600}
+.historical-citation[data-citation-state="mismatch"] .citation-warning{color:#a12d27}
+.citations-intro,.connection-note{margin:.55rem 0}
+.learning-note{display:block;border-left:4px solid #006e62;padding:12px 14px;background:#edf6f2;color:#103f42}
+.learning-note p{margin:.45rem 0}
+.guide-jump{min-height:44px;background:#006e62;color:white;padding:8px 14px;border-radius:7px;font-weight:650}
+.guide-jump:hover{background:#005149;color:white}
+#start-paths{scroll-margin-top:12px}
+#start-paths:focus{outline:3px solid #388add;outline-offset:3px}
+
+.catalog-note{margin:8px 0;font-size:.88rem}
+
+.reader-guidance{margin:12px 0;padding:12px 14px;background:#fff4db;border-radius:8px;color:#694014;font-size:.94rem}
+.reader-guidance p{margin:.4rem 0}.reader-guidance a{color:var(--teal);text-decoration:underline}

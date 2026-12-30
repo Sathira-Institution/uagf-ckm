@@ -91,6 +91,18 @@ class ExplorerTests(unittest.TestCase):
             self.assertTrue(all(len(pair) == 2 and all(pair)
                                 for pair in [exercise["task"], exercise["expected"], exercise["limits"], *exercise["steps"]]))
 
+    def test_reader_guidance_projection_matches_pinned_review(self):
+        # Exact text-only editorial projection from #20 (not source ratification).
+        app = (ROOT / "explorer" / "app.js").read_text(encoding="utf-8")
+        notes = json.JSONDecoder().raw_decode(app.split("const readerGuidance = ", 1)[1])[0]
+        self.assertEqual(set(self.records), set(notes))
+        self.assertTrue(all(len(pair) == 2 and all(pair) for pair in notes.values()))
+        digest = hashlib.sha256(json.dumps(notes, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual("f683df2e550de8c04dadd41de2d20b87b42ded36aa3fc52cf4d5086dabafea5d", digest)
+        self.assertIn("e29c3d2142e0a951361144b8040ce95164296103", app)
+        self.assertIn("888dcf712c6e03dc36ba68d1602055df71f69027213c1ddb5dd41c1e8c4fd01d", app)
+        self.assertNotIn("readerGuidance", self.snapshot)
+
     def test_deterministic_bundle(self):
         assets = {n: (ROOT / "explorer" / n).read_bytes() for n in ASSETS}
         ref = "1" * 40
