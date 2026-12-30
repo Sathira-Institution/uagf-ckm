@@ -11,11 +11,33 @@
   "mapping_pending_count": 90,
   "decision_records": {
     "FD-01": {
-      "status": "conditional_approval",
+      "status": "conditional_approval_conditions_satisfied",
       "approved_head": "f1f48b8375222fec78fc1bf23e61bc60d4a401b9",
-      "scope": "PR #19 only; condition checks and merge outcome recorded separately; no deploy or Canon approval",
-      "execution_status": "held_founder_selected_keep_draft_and_prepare_pages_separation",
-      "hold_reason": "P2 changes would be auto-published by GitHub Pages on main merge; Founder chose keep Draft and prepare Pages separation; no production change authorized"
+      "premerge_base": "773a159ce9d8c3b93af4f94fc53c5a5d7845d016",
+      "scope": "PR #19 exact head only; no P2 deployment or Canon approval",
+      "prior_hold": "P2 would auto-publish from Pages main; Founder selected keep Draft and prepare Pages separation",
+      "pages_separation": {
+        "status": "separately_authorized_and_executed",
+        "source_branch": "pages-approved",
+        "source_path": "/",
+        "approved_source_commit": "773a159ce9d8c3b93af4f94fc53c5a5d7845d016",
+        "deployment_run": "https://github.com/Sathira-Institution/uagf-ckm/actions/runs/52662964673",
+        "workflow_result": "success_3_of_3",
+        "served_raw_files_match": "4_of_4",
+        "official_explorer_revision": "c376813",
+        "scope": "unchanged previously approved content only; no P2 production publication"
+      },
+      "premerge_checks": {
+        "head_base_diff": "unchanged",
+        "ci": "3_of_3_pass",
+        "mergeability": "checked",
+        "classic_branch_rules": "none",
+        "active_rules": "empty"
+      },
+      "execution_status": "normal_merge_completed",
+      "merge_commit": "a15196d4728b48b9d8758be20f34e5cf4d9e7f16",
+      "postmerge_main_ci_and_live_verification": "tracked_separately_by_release_operator",
+      "p2_deployment_authorized": false
     },
     "FD-02": {
       "status": "historical_evidence_accepted",

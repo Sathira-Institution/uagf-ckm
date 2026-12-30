@@ -6,10 +6,17 @@
 
 | Directive | Disposition | Precisely limited scope |
 |---|---|---|
-| FD-01 | Conditional approval; execution held | PR #19 exact approved head `f1f48b8375222fec78fc1bf23e61bc60d4a401b9`. Head/base/diff/CI/required checks/mergeability and no automatic P2 publication prerequisite. GitHub Pages was observed serving the existing main Explorer directly; merging P2 would automatically publish it. Founder subsequently chose to retain the Draft and prepare separate Pages source controls. No merge or production change is recorded here. |
+| FD-01 | Conditional approval; conditions satisfied and merge executed | PR #19 exact approved head `f1f48b8375222fec78fc1bf23e61bc60d4a401b9`, premerge base `773a159ce9d8c3b93af4f94fc53c5a5d7845d016`. Initially held because automatic Pages publication would follow main merge; separately authorized Pages source separation removed that path. Normal merge completed at `a15196d4728b48b9d8758be20f34e5cf4d9e7f16`. No P2 public deployment or Canon approval granted. |
 | FD-02 | Historical evidence ACCEPTED | UAGF-001 Foundations v1.0 PUBLIC RELEASE, §8 p15, SHA-256 `0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac`. The ten original domain descriptions only; not blanket approval of 50 field mutations or Canon ratification. |
 | FD-03 | Option A selected | Preserve historical published DOM-FAIRNESS under UFD-001, and keep independent proposed Batch B draft. No status, release or lifecycle changes. |
 | FD-04 | Option A selected | Preserve historical published UGR-52 under UFD-007, and keep independent proposed Batch B draft. No status, release or lifecycle changes. Conformance level and mandatory-for-high-risk escalation are separate unresolved decisions. |
+
+### FD-01 gate chronology (record only)
+
+1. The original conditional approval did not authorize P2 public deployment. Pages was serving main / (root); Founder selected keeping Draft #19 while preparing separation.
+2. Founder separately authorized switching Pages to `pages-approved` / (root) at exact approved source `773a159ce9d8c3b93af4f94fc53c5a5d7845d016`, not the P2 branch/head. [Authorized Pages deployment run 52662964673](https://github.com/Sathira-Institution/uagf-ckm/actions/runs/52662964673) succeeded 3/3; four served raw files matched the approved source and the official Explorer remained at c376813. This is a deployment of unchanged previously approved content, not P2.
+3. Before merge, root verified #19 exact approved head/base and diff fingerprint unchanged, CI 3/3, mergeability and required/active rules checked (no classic rules, active rules empty). The separate Pages source satisfied the no-automatic-P2-publication gate. [Normal #19 merge](https://github.com/Sathira-Institution/uagf-ckm/pull/19) completed successfully at [a15196d](https://github.com/Sathira-Institution/uagf-ckm/commit/a15196d4728b48b9d8758be20f34e5cf4d9e7f16). Post-merge live verification and main CI are tracked separately by the release operator.
+4. This decision record does not authorize deploying P2 or editing Canon. No code or deployment settings changed in this review PR.
 
 The directive IDs denote the Founder communication recorded here, **not new UFD ledger IDs**. No signed_by/signed_date, no migration_scope, no canonical record edits.
 
