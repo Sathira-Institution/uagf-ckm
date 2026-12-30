@@ -59,3 +59,7 @@ The packaged HTML adds the full application revision as a query parameter on its
 ## PTP accessibility and public surface QA
 
 See [the PTP review and reproducible verification record](reviews/explorer-ptp-2026-12-30.md) for deployed build identity, browser observations, accessibility smoke limits, contrast fixes, exact hosted mismatch and release blockers. The public custom-domain website is separate from the repository/project README and is not redeployed by a merge. The CI browser smoke runs the reviewed ZIP on isolated localhost with pinned Playwright Chromium; a successful CI result does not prove the public host, an actual mobile device or assistive screen reader has been tested.
+
+## Illustrative P2 draft views
+
+The separate stacked P2 proposal adds AI Agent and Generative AI shortlists, synthetic rehearsal fixtures and a feedback-draft form. Read [the P2 review handoff](reviews/explorer-p2-draft.md) for selection rules, evidence limits, reproduction and issue routing. This is an editorial proposal, not ratified governance content or an authorized deployment.

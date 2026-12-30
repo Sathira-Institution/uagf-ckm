@@ -61,6 +61,36 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual("current_text_edition_review", snap["source_details"]["REF-OECD-AIP"]["official_navigation"]["kind"])
         self.assertEqual("unversioned", snap["source_details"]["REF-C2PA"]["instrument_version"])
 
+    def test_illustrative_profile_views_are_pinned_and_noncanonical(self):
+        source = (ROOT / "explorer" / "app.js").read_text(encoding="utf-8")
+        profiles = json.JSONDecoder().raw_decode(source.split("const profiles = ", 1)[1])[0]
+        self.assertEqual({"agent", "generative"}, set(profiles))
+        self.assertEqual(15, len(profiles["agent"]["members"]))
+        self.assertEqual(21, len(profiles["generative"]["members"]))
+        self.assertTrue(profiles["agent"]["members"].keys() & profiles["generative"]["members"].keys())
+        for profile in profiles.values():
+            self.assertEqual("illustrative_draft", profile["status"])
+            self.assertEqual(self.snapshot["revision"], profile["snapshot_revision"])
+            self.assertEqual("0.1", profile["revision"])
+            self.assertTrue(profile["members"].keys() <= self.records.keys())
+            self.assertNotEqual(set(profile["members"]), set(self.records))
+            for texts in [profile["name"], profile["scope"], profile["criteria"], *profile["members"].values()]:
+                self.assertEqual(2, len(texts))
+                self.assertTrue(all(isinstance(t, str) and t.strip() for t in texts))
+        self.assertNotIn("profiles", self.snapshot)
+
+    def test_synthetic_exercises_are_separate_and_manual(self):
+        source = (ROOT / "explorer" / "app.js").read_text(encoding="utf-8")
+        exercises = json.JSONDecoder().raw_decode(source.split("const syntheticExercises = ", 1)[1])[0]
+        self.assertEqual({"UGR-15", "UGR-17", "UGR-71"}, set(exercises))
+        self.assertNotIn("syntheticExercises", self.snapshot)
+        for exercise in exercises.values():
+            self.assertEqual({"task", "input", "steps", "expected", "limits"}, set(exercise))
+            self.assertIn("-SYN-", exercise["input"]["exercise"])
+            self.assertGreaterEqual(len(exercise["steps"]), 4)
+            self.assertTrue(all(len(pair) == 2 and all(pair)
+                                for pair in [exercise["task"], exercise["expected"], exercise["limits"], *exercise["steps"]]))
+
     def test_deterministic_bundle(self):
         assets = {n: (ROOT / "explorer" / n).read_bytes() for n in ASSETS}
         ref = "1" * 40
