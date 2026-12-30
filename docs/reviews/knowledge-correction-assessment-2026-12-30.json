@@ -1,0 +1,1940 @@
+{
+  "status": "REVIEW_ONLY",
+  "authoritative": false,
+  "institutional_release": "BLOCKED",
+  "pinned_snapshot": "38c1c20372c020e31137cefdb7e6bdb1d361a7e5",
+  "input_pr22_commit": "becce255ef0bec1e97625e9c4344b991c75eb4ce",
+  "input_register_git_blob": "174b6d3e380516ae1e452d7b49f1bcaad242dcdd",
+  "input_register_sha256": "9a65fe464e85a4201e113cfd0f8b0de054744bbcbe6054906db32b462bb50112",
+  "category_scope": "Classify proposed change, not historical mapping or legal verification. Primary evidence-supported within narrow scope does not authorize edit, source verification, or full legal equivalence.",
+  "categories": [
+    "Supported by primary evidence",
+    "Partially supported",
+    "Incorrect or misleading",
+    "Insufficient evidence",
+    "Requires independent human review"
+  ],
+  "category_counts": {
+    "Supported by primary evidence": 11,
+    "Partially supported": 26,
+    "Incorrect or misleading": 0,
+    "Insufficient evidence": 0,
+    "Requires independent human review": 7
+  },
+  "row_count": 44,
+  "exact_proposal_ids_and_before_after_preserved": true,
+  "proposal_approvals": 0,
+  "human_reviews_completed": 0,
+  "canonical_mutations": 0,
+  "source_mapping_promotions": 0,
+  "mappings_pending": 90,
+  "learning_scope": "Only exact procedural/metadataset facts and clearly synthetic examples without outcome or legal claims. Source evidence observation is separate from legal authority. Do not expose any C2–5 as confirmed, nor promote C1 locator/description to accepted normative or legal mapping.",
+  "unresolved_access": {
+    "iso": "27 exact ISO/IEC42001:2023 normative clauses unavailable; prior lawful access options remain; no purchase/contact, no copied text.",
+    "c2pa": "Original intended 2.3/2.4 or other edition/locator unresolved, no inferred version; prior candidate official technical sections only.",
+    "unesco": "Candidate adoption-date pair COR042–044 requires institution decision and independent reviewer.",
+    "human": "All actual independent reviewer identities unassigned; no professional legal assessment or compliance certification.",
+    "scoped_library_drive_search": "Root separately searched authorized Library title/content and Drive filename metadata: no exact normative ISO copy or historically identified C2PA edition located; only governance project references. Official catalogue identity and public alternative C2PA editions do not close exact-source gaps."
+  },
+  "proposals": [
+    {
+      "proposal_id": "COR-001",
+      "object_id": "UGR-36",
+      "json_pointer": "/statement",
+      "before": {
+        "present": true,
+        "value": "The organization must retain audit trails for AI systems for a defined retention period (minimum 5 years for high-risk systems) in a tamper-evident format that supports retrieval and replay."
+      },
+      "after": {
+        "present": true,
+        "value": "The organization must define and document an audit-trail retention period appropriate to the AI system's intended purpose, risk and applicable legal obligations, and maintain tamper-evident integrity to support authorized retrieval and replay. Any legal retention duration must be determined by jurisdiction, responsible actor, log type and applicable exceptions."
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 12; Article 19(1); Article 26(6) separately",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32024R1689#page=64",
+          "scope": "Covered high-risk provider logs under control, at least six months subject to applicable law; separate deployer duty, not general five-year minimum."
+        },
+        {
+          "ref": "REF-TH-PDPA",
+          "locator": "Section 23(3)",
+          "url": "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11",
+          "scope": "Retention notice only, not five-year requirement."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202401689#page=64",
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11"
+      ],
+      "substantive_finding_en": "2024 EU AI Act Art19(1) and Art26(6) apply to controlled automatic logs of covered providers/deployers, six months subject to other law; Thai PDPA §23(3) is notice. Risk-based retention, tamper-evident storage and authorized replay in the candidate are UAGF design, not all source duties.",
+      "safe_explanation_th": "ข้อเสนอเอาเลข 5 ปีออกจากข้ออ้างกฎหมายทั่วไปได้ แต่กรอบเก็บตามความเสี่ยง ความครบถ้วน และการ replay เป็นแนวทาง UAGF; 6 เดือนใน EU จำกัดบทบาท ระบบ และกฎหมายอื่น",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Retain candidate for separate normative scope revision; do not replace 5 years with universal 6 months.",
+      "proposed_independent_reviewer_role": "EU legal reviewer + CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-002",
+      "object_id": "UGR-27",
+      "json_pointer": "/edges/derives_from/1/locator",
+      "before": {
+        "present": true,
+        "value": "Article 3(66)"
+      },
+      "after": {
+        "present": true,
+        "value": "Article 3(60)"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 3(60) versus 3(66)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=50",
+          "scope": "Definition only; 3(66) defines general-purpose AI system."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=50"
+      ],
+      "substantive_finding_en": "Original Art3(60) defines deepfake; Art3(66) denotes general-purpose AI system. Exact locator correction supported; definition not disclosure duty; separate Art50(4).",
+      "safe_explanation_th": "มาตรา 3(60) เป็นนิยาม deepfake ส่วน 3(66) เป็นระบบ AI อเนกประสงค์; การเปลี่ยนเลขอ้างอิงมีหลักฐาน แต่หน้าที่เปิดเผยอยู่มาตรา 50(4)",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact locator-only prospective correction after scoped review; no blanket relation verification.",
+      "proposed_independent_reviewer_role": "EU legal reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-003",
+      "object_id": "UGR-27",
+      "json_pointer": "/statement",
+      "before": {
+        "present": true,
+        "value": "Deepfake content (AI-generated or manipulated image, audio, or video that resembles real persons or events) must be clearly disclosed as artificially generated or manipulated."
+      },
+      "after": {
+        "present": true,
+        "value": "For AI systems within the relevant EU AI Act scope, a deployer generating or manipulating qualifying deepfake image, audio or video content must disclose its artificial origin or alteration, subject to applicable exclusions and special disclosure regimes. Qualifying deepfake content imitates an existing person, object, place, entity or event and falsely appears authentic or truthful."
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 3(60), Article 50(4)–(5)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "scope": "Definition and covered deployer disclosure; artistic attenuated rule, authorized crime-related exception, clear distinguishable information at first exposure, accessibility."
+        },
+        {
+          "ref": "CANDIDATE-COMMISSION-GUIDELINES-2026-11-12",
+          "locator": "OJ C/2026/6005 §6.1.1–6.1.4, ¶113–125; §7",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=29",
+          "scope": "Non-binding interpretation; not historical source or law. Context and foreseeable audience, no required intent; do not treat all AI content as deepfake."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=29",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=31",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=3"
+      ],
+      "substantive_finding_en": "Art3(60) adds objects/places/entities and false appearance; Art50(4) duty applies to covered deployer. Candidate wording 'imitates' may imply intent or narrower resemblance: prefer 'resembles' and explicitly false appearance to a person. OJ C/2026/6005 §6.1.1–4 is nonbinding context, not statute; artistic rule is adjusted disclosure, not exemption.",
+      "safe_explanation_th": "นิยามต้องครอบคลุมบุคคล วัตถุ สถานที่ สิ่งที่มีตัวตนหรือหน่วย (entities) และเหตุการณ์ตามถ้อยคำต้นฉบับ และลักษณะที่ทำให้บุคคลเข้าใจผิดว่าแท้จริง; ใช้ความคล้ายคลึง ไม่สื่อว่าต้องเจตนาเลียนแบบ; ผู้ใช้ระบบที่เข้าเงื่อนไขมีหน้าที่เปิดเผยตามมาตรา 50(4) และข้อยกเว้น",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Revise wording to resemblance rather than intentional imitation and keep role/territory/exceptions, then independent EU review and precise Founder approval.",
+      "proposed_independent_reviewer_role": "EU legal reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-004",
+      "object_id": "UGR-27",
+      "json_pointer": "/applicability",
+      "before": {
+        "present": true,
+        "value": "Organizations that generate or distribute deepfake content"
+      },
+      "after": {
+        "present": true,
+        "value": "Deployers of AI systems generating or manipulating qualifying deepfake content where Article 50(4) of the EU AI Act applies; other dissemination or organizational policy is assessed separately."
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Articles 2, 3(4), 50(4)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "scope": "Covered deployer and territorial scope; purely personal non-professional use excluded; law-enforcement exception and special creative disclosure."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=29",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=31",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=3"
+      ],
+      "substantive_finding_en": "Art2, Art3(4), Art50(4) support covered deployer scope; candidate avoids generic distributor duty but actor, territory, professional/use exclusions, legal crime exception and creative regimes still require evaluation.",
+      "safe_explanation_th": "ขอบเขตผู้ใช้ระบบที่สร้างหรือดัดแปลง deepfake เมื่อกฎหมาย EU ใช้บังคับ ไม่ได้หมายถึงผู้เผยแพร่ทุกราย; ต้องแยกการใช้ส่วนตัว ข้อยกเว้น และบริบท",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Keep candidate narrowed scope, verify actual actor/jurisdiction and do not extend to every distributor.",
+      "proposed_independent_reviewer_role": "EU legal reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-005",
+      "object_id": "UGR-26",
+      "json_pointer": "/implementation_guidance/2",
+      "before": {
+        "present": true,
+        "value": "Label all synthetic content"
+      },
+      "after": {
+        "present": true,
+        "value": "Apply machine-readable marking and human-perceivable disclosure according to the applicable provider or deployer duties, content type, feasibility conditions and exceptions; treat broader labels as separate organizational policy."
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 50(2), (4), (5)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "scope": "Provider marking vs specific deployer disclosure; ordinary editing, crime-related and special creative conditions."
+        },
+        {
+          "ref": "CANDIDATE-COMMISSION-GUIDELINES-2026-11-12",
+          "locator": "§6.1.2 ¶117; §4 and §7",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=31",
+          "scope": "Non-binding guidance; machine marking is not adequate substitute for perceivable deployer disclosure."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=29",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=31",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=3"
+      ],
+      "substantive_finding_en": "Art50(2) provider machine marking vs Art50(4) specific deployer perceptible disclosure, Art50(5) presentation. Scope, feasibility and exceptions differ. Candidate improvement but both duties must not be read as always simultaneous; C2PA not verified.",
+      "safe_explanation_th": "แยกการทำเครื่องหมายที่เครื่องอ่านได้ของผู้ให้บริการกับการเปิดเผยที่คนรับรู้ได้ของผู้ใช้ระบบเฉพาะกรณี ไม่เรียกร้องทั้งสองอย่างเสมอ และยังไม่ยืนยัน C2PA",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Separate two obligation clauses in prospective guidance and retain broader labels only as explicit policy.",
+      "proposed_independent_reviewer_role": "EU legal + technical provenance reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-006",
+      "object_id": "UGR-35",
+      "json_pointer": "/statement",
+      "before": {
+        "present": true,
+        "value": "AI systems must log all material decisions, actions, and events, including inputs, outputs, decision rationale, and human interventions, in a format suitable for audit and review."
+      },
+      "after": {
+        "present": true,
+        "value": "The organization must define and implement risk-appropriate AI event logging that supports traceability and authorized audit. Select material inputs, outputs, decision records and human-intervention events for the system's intended purpose, applicable law and privacy obligations; document coverage and limitations."
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 12(1)–(3)",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=59",
+          "scope": "Automatic event recording for relevant covered high-risk systems; some biometric contexts have specified events, not universal exhaustive input/output/rationale logging."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=59"
+      ],
+      "substantive_finding_en": "Art12 automatic events support traceability for covered high-risk systems, with special biometric logs. Full event/rationale coverage, risk choices and privacy constraints differ; broad candidate logging remains UAGF policy.",
+      "safe_explanation_th": "มาตรา 12 รองรับการบันทึกเหตุการณ์ของระบบความเสี่ยงสูงที่เข้าเงื่อนไข; รายการ input/output/เหตุผลและความเป็นส่วนตัวขึ้นกับระบบ; ไม่ใช่ข้อบังคับทุกระบบ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review risk-based policy and scope separately; no universal exhaustive logging claim.",
+      "proposed_independent_reviewer_role": "EU legal + audit evidence reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-007",
+      "object_id": "UGR-60",
+      "json_pointer": "/edges/derives_from/1",
+      "before": {
+        "present": true,
+        "value": {
+          "ref": "REF-EUAIA",
+          "version": "2024",
+          "locator": "Article 10",
+          "verification": "pending"
+        }
+      },
+      "after": {
+        "present": false
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-EUAIA",
+          "locator": "Article 10",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=57",
+          "scope": "High-risk provider data rules; does not replace applicable personal-data law."
+        }
+      ],
+      "source_access_and_review": "prior_original_source_read_and_this_pass_official_OJ_indexed_text_corroboration; direct URL open was challenged for some EUR-Lex pages",
+      "precise_source_links": [
+        "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=58"
+      ],
+      "substantive_finding_en": "Art10 high-risk data governance, narrowly Art10(5) sensitive-data bias processing, does not establish general lawful basis. Source fact supports withholding legal attribution, but future support-set omission needs human relation disposition; do not delete historical edge.",
+      "safe_explanation_th": "มาตรา 10 เป็นการกำกับข้อมูลระบบเสี่ยงสูง ไม่ใช่ฐานกฎหมายทั่วไป; ระงับการนำไปอ้างเป็นหลักฐานเทียบเท่า ไม่ลบขอบประวัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Decide prospective quarantine/reclassification only after scoped legal review; separate GDPR Art6 lead, no new source record.",
+      "proposed_independent_reviewer_role": "EU privacy/legal reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-008",
+      "object_id": "UGR-20",
+      "json_pointer": "/edges/derives_from/2",
+      "before": {
+        "present": true,
+        "value": {
+          "ref": "REF-TH-PDPA",
+          "version": "2019",
+          "locator": "Section 23",
+          "verification": "pending"
+        }
+      },
+      "after": {
+        "present": false
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-TH-PDPA",
+          "locator": "Section 23",
+          "url": "https://mdes.go.th/law/detail/3541pdf#page=9",
+          "scope": "Thai personal-data collection notice; data rights/accuracy duties elsewhere."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11",
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=20"
+      ],
+      "substantive_finding_en": "Original Thai §23 is controller collection notice, not general dataset quality. §35 narrower personal-data accuracy lead, not UGR20 full scope. Future support-set omission semantics require human decision.",
+      "safe_explanation_th": "PDPA มาตรา 23 เป็นการแจ้งก่อน/ขณะเก็บข้อมูล ไม่ใช่คุณภาพชุดข้อมูล AI; มาตรา 35 จำกัดหน้าที่ข้อมูลส่วนบุคคล; ไม่ลบอ้างอิงเดิม",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Withhold current legal support; decide future relation separately; no verified replacement across all data quality.",
+      "proposed_independent_reviewer_role": "Thai privacy-law reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-009",
+      "object_id": "UGR-22",
+      "json_pointer": "/edges/derives_from/0",
+      "before": {
+        "present": true,
+        "value": {
+          "ref": "REF-TH-PDPA",
+          "version": "2019",
+          "locator": "Section 23",
+          "verification": "pending"
+        }
+      },
+      "after": {
+        "present": false
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-TH-PDPA",
+          "locator": "Section 23",
+          "url": "https://mdes.go.th/law/detail/3541pdf#page=9",
+          "scope": "Thai personal-data collection; sensitive data requirements separate."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11",
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=13"
+      ],
+      "substantive_finding_en": "Thai §23 notice does not establish universal data classification. §26 enumerated sensitive data and conditions are separate context only; support-set omission not deletion.",
+      "safe_explanation_th": "มาตรา 23 ไม่ได้กำหนดการจำแนกข้อมูล AI ทั่วไป; มาตรา 26 เป็นข้อมูลอ่อนไหวและเงื่อนไขเฉพาะ; คงประวัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Withhold legal attribution; review narrow sensitive-data linkage separately, no literal array edit.",
+      "proposed_independent_reviewer_role": "Thai privacy-law reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-010",
+      "object_id": "UGR-62",
+      "json_pointer": "/edges/derives_from/0",
+      "before": {
+        "present": true,
+        "value": {
+          "ref": "REF-TH-PDPA",
+          "version": "2019",
+          "locator": "Section 23",
+          "verification": "pending"
+        }
+      },
+      "after": {
+        "present": false
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-TH-PDPA",
+          "locator": "Section 23",
+          "url": "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11",
+          "scope": "Thai controller collection notice; no general impact-assessment requirement established by this clause."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11"
+      ],
+      "substantive_finding_en": "Thai §23 notice is not general DPIA trigger; GDPR Art35 separate EU risk-triggered lead. No complete Thai replacement verified. Omit from future supporting set only with scoped decision.",
+      "safe_explanation_th": "มาตรา 23 ไม่ใช่หน้าที่ DPIA ทั่วไป; GDPR มาตรา 35 เป็นแหล่ง EU ตามความเสี่ยง ไม่ใช่กฎหมายไทย; ไม่ลบประวัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Separate DPIA legal trigger and UAGF assessment practice; appoint qualified Thai privacy reviewer before relation decision.",
+      "proposed_independent_reviewer_role": "Thai privacy-law reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-011",
+      "object_id": "UGR-64",
+      "json_pointer": "/edges/derives_from/0",
+      "before": {
+        "present": true,
+        "value": {
+          "ref": "REF-TH-PDPA",
+          "version": "2019",
+          "locator": "Section 23",
+          "verification": "pending"
+        }
+      },
+      "after": {
+        "present": false
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-TH-PDPA",
+          "locator": "Section 23",
+          "url": "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11",
+          "scope": "Thai controller notice at collection; distinguish privacy assessment practice from statutory requirements."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=11"
+      ],
+      "substantive_finding_en": "Thai §23 notice is not general pre-deployment PIA; distinguish broader UAGF practice and legally triggered DPIA. Future support-set omission requires exact relation review.",
+      "safe_explanation_th": "มาตรา 23 ไม่ได้บังคับ PIA ก่อนใช้งานทุกระบบ; แยกแนวปฏิบัติ UAGF กับ DPIA ตามข้อกฎหมาย และคงประวัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "No verified alternative Thai general PIA clause; human decision on prospective relation only.",
+      "proposed_independent_reviewer_role": "Thai privacy-law reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-012",
+      "object_id": "DOM-GOV",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Governance & Leadership."
+      },
+      "after": {
+        "present": true,
+        "value": "Organizational structure, roles, responsibilities, and accountability for AI"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact accepted Foundations §8 p15 source wording: structure, roles, responsibilities, accountability; prior digest and exact text matched. Not approval for lifecycle/metadata.",
+      "safe_explanation_th": "โครงสร้างองค์กร บทบาท ความรับผิดชอบและความรับผิดรับชอบด้าน AI; ตรงแหล่งประวัติที่ยอมรับ ไม่อนุมัติแก้สถานะ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider this exact concern text only, separate ID/field decision.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-013",
+      "object_id": "DOM-RISK",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Risk Management."
+      },
+      "after": {
+        "present": true,
+        "value": "Identification, assessment, mitigation, and monitoring of AI risks"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: identify/assess/mitigate/monitor AI risks; historical interim placeholder separate.",
+      "safe_explanation_th": "การระบุ ประเมิน ลด และติดตามความเสี่ยง AI; ตรงแหล่งที่ยอมรับ ไม่แก้ไขโดยอัตโนมัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-014",
+      "object_id": "DOM-HUMAN",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Human Oversight."
+      },
+      "after": {
+        "present": true,
+        "value": "Human review, approval, and intervention at critical decision points"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: human review, approval, intervention at critical decision points, not every decision or statute.",
+      "safe_explanation_th": "การตรวจทาน อนุมัติ และแทรกแซงโดยมนุษย์ ณ จุดตัดสินใจสำคัญ ไม่ได้หมายถึงทุกการตัดสินใจตามกฎหมาย",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-015",
+      "object_id": "DOM-DATA",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Data Governance."
+      },
+      "after": {
+        "present": true,
+        "value": "Data quality, lineage, classification, provenance, and management"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: data quality, lineage, classification, provenance, management.",
+      "safe_explanation_th": "คุณภาพ สายข้อมูล การจำแนก ที่มา และการจัดการข้อมูล; ข้อความแหล่งเดิมเท่านั้น",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-016",
+      "object_id": "DOM-TRANSPARENCY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Transparency."
+      },
+      "after": {
+        "present": true,
+        "value": "Disclosure of AI system capabilities, logic, limitations, and usage"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: capabilities, logic, limitations, usage disclosure.",
+      "safe_explanation_th": "เปิดเผยความสามารถ ตรรกะ ข้อจำกัด และการใช้งานระบบ AI; ไม่ใช่ข้อหน้าที่ตามกฎหมายทุกกรณี",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-017",
+      "object_id": "DOM-AUDITABILITY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Auditability."
+      },
+      "after": {
+        "present": true,
+        "value": "Logging, retention, retrieval, and replayability of AI decisions"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: logging, retention, retrieval, replayability of AI decisions, no time minimum.",
+      "safe_explanation_th": "การบันทึก เก็บรักษา เรียกคืน และทำซ้ำเพื่อตรวจสอบการตัดสินใจ AI; ไม่ได้กำหนดระยะขั้นต่ำ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-018",
+      "object_id": "DOM-ACCOUNTABILITY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Accountability."
+      },
+      "after": {
+        "present": true,
+        "value": "Clear chain of responsibility for AI system outcomes"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: clear responsibility chain for AI outcomes.",
+      "safe_explanation_th": "สายความรับผิดชอบที่ชัดเจนต่อผลลัพธ์ AI; ไม่ได้บังคับชื่อบุคคลทุกผลลัพธ์",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-019",
+      "object_id": "DOM-SECURITY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Security."
+      },
+      "after": {
+        "present": true,
+        "value": "Protection against unauthorized access, tampering, and misuse"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: protection from unauthorized access, tampering, misuse, no universal implementation.",
+      "safe_explanation_th": "คุ้มครองจากการเข้าถึงโดยไม่ได้รับอนุญาต การแก้ไขแทรกแซง และการใช้ผิดวัตถุประสงค์",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-020",
+      "object_id": "DOM-PRIVACY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Privacy."
+      },
+      "after": {
+        "present": true,
+        "value": "Compliance with privacy laws and protection of data subject rights"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: privacy law compliance and data subject rights, not determination of applicability.",
+      "safe_explanation_th": "ปฏิบัติตามกฎหมายความเป็นส่วนตัวและคุ้มครองสิทธิเจ้าของข้อมูล ไม่ใช่ข้อสรุปว่ากฎหมายใดใช้บังคับ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-021",
+      "object_id": "DOM-SAFETY",
+      "json_pointer": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Safety."
+      },
+      "after": {
+        "present": true,
+        "value": "System safety thresholds, emergency response, and rollback capability"
+      },
+      "category": {
+        "number": 1,
+        "label": "Supported by primary evidence"
+      },
+      "primary_evidence": [
+        {
+          "artifact": "FD-02 UAGF-001 Foundations v1.0",
+          "locator": "§8 p15",
+          "sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+          "scope": "Accepted historical evidence for original ten domains only."
+        }
+      ],
+      "source_access_and_review": "root_independent_byte_digest_and_exact_original_text_match_this_pass; prior assistant reproduction",
+      "precise_source_links": [],
+      "substantive_finding_en": "FD-02 exact §8 wording: safety thresholds, emergency response, rollback capability, not verified operational outcome.",
+      "safe_explanation_th": "เกณฑ์ความปลอดภัย การตอบสนองฉุกเฉิน และความสามารถย้อนกลับ; ไม่ใช่ผลทดสอบความปลอดภัย",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Consider exact concern field only.",
+      "proposed_independent_reviewer_role": "CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Narrow source fact can be explained separately as candidate; historical record unchanged and no mapping promotion.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-022",
+      "object_id": "UGR-2",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "2019 §1.4(c), §1.5"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-OECD-AIP",
+          "locator": "2019 §1.4(c), §1.5",
+          "url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "scope": "OECD AI actors by role and ability to act; recommendation.",
+          "supported_fact": "Systematic lifecycle risk management and role-based accountability are recommended."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4"
+      ],
+      "substantive_finding_en": "OECD 2019 §1.4(c) context/roles/capacity risk management and §1.5 accountability; not explicit enterprise-wide AI policy format.",
+      "safe_explanation_th": "OECD แนะนำการจัดการความเสี่ยงตามบทบาท บริบท และความสามารถในการดำเนินการ พร้อมความรับผิดรับชอบ ไม่ใช่แบบนโยบายองค์กรบังคับ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial principle relation; no universal enterprise legal duty.",
+      "proposed_independent_reviewer_role": "OECD historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-023",
+      "object_id": "UGR-6",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MAP 1.1, 1.5 and MAP 2"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MAP 1.1, 1.5 and MAP 2",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+          "scope": "Voluntary framework, use-case context.",
+          "supported_fact": "Risk tolerance, use context and system categorization support risk classification."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=32"
+      ],
+      "substantive_finding_en": "NIST MAP1.1 context, MAP1.5 risk tolerance and MAP2 categorization; no prescribed EU-style or internal tier taxonomy; MAP2 broad category, refine subcategories before acceptance.",
+      "safe_explanation_th": "NIST ให้ระบุบริบท ความทนต่อความเสี่ยง และจำแนกระบบ; ไม่กำหนดชั้นความเสี่ยงสากล ต้องเจาะข้อย่อยของ MAP2",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Narrow locator to relevant subcategory and confirm relation as voluntary context.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-024",
+      "object_id": "UGR-7",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MAP 5.1; MAP 1.1"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MAP 5.1; MAP 1.1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=32",
+          "scope": "Voluntary contextual risk framework.",
+          "supported_fact": "Impact magnitude and likelihood for individuals/groups and other affected parties are assessed in context."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=32"
+      ],
+      "substantive_finding_en": "NIST MAP5.1 impact magnitude/likelihood and MAP1.1 use/context; not specified legal FRIA/DPIA or all-impact mandatory form.",
+      "safe_explanation_th": "NIST ให้ประเมินขนาดและโอกาสเกิดผลกระทบตามบริบท ไม่ใช่ FRIA/DPIA ตามกฎหมาย",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review general impact assessment relation only.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-025",
+      "object_id": "UGR-15",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "2019 §1.2(b)"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-OECD-AIP",
+          "locator": "2019 §1.2(b)",
+          "url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "scope": "OECD AI actors, respective roles and context; recommendation.",
+          "supported_fact": "Human determination safeguards should be context-appropriate."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4"
+      ],
+      "substantive_finding_en": "OECD 2019 §1.2(b) recommends context-appropriate human determination safeguards; not high-risk intervention law or all manual approvals.",
+      "safe_explanation_th": "OECD แนะนำกลไกคงอำนาจกำหนดโดยมนุษย์ตามบริบท ไม่ใช่กฎหมายให้อนุมัติด้วยมือทุกครั้ง",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial human oversight principle only.",
+      "proposed_independent_reviewer_role": "OECD historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-026",
+      "object_id": "UGR-21",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MAP 2.3 and 4.1"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MAP 2.3 and 4.1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=32",
+          "scope": "Voluntary risk framework; context-specific record evidence.",
+          "supported_fact": "Data selection, collection documentation and third-party component risks are review topics."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=32"
+      ],
+      "substantive_finding_en": "NIST MAP2.3 data collection/selection and scientific testing documentation; MAP4.1 component/third-party data risks. No full origin-through-consumption lineage mandate.",
+      "safe_explanation_th": "NIST ครอบคลุมเอกสารการเลือก/เก็บข้อมูลและความเสี่ยงข้อมูลบุคคลที่สาม ไม่ใช่สายข้อมูลตลอดระบบบังคับ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review contextual provenance relation; keep full lineage as design.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-027",
+      "object_id": "UGR-22",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MAP 1.6; MEASURE 2.10 separately"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MAP 1.6; MEASURE 2.10 separately",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+          "scope": "Voluntary framework; not a mandatory classification scheme.",
+          "supported_fact": "Risk-related system requirements and privacy examination are articulated; no prescribed sensitivity taxonomy."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MAP1.6 system requirements informed by AI actors and MEASURE2.10 privacy risk examination; not a sensitivity classification taxonomy.",
+      "safe_explanation_th": "NIST ให้สำรวจข้อกำหนดและประเมินความเสี่ยงความเป็นส่วนตัว ไม่ได้กำหนดระบบจำแนกชั้นข้อมูล",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review voluntary privacy-context linkage only.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-028",
+      "object_id": "UGR-25",
+      "json_pointer": "/edges/derives_from/1/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "2019 §1.3"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-OECD-AIP",
+          "locator": "2019 §1.3",
+          "url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "scope": "OECD AI actors and stakeholders; recommendation.",
+          "supported_fact": "Responsible disclosure and information on interactions with AI are recommended, context-sensitive."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4"
+      ],
+      "substantive_finding_en": "OECD 2019 §1.3 responsible disclosure and awareness of interactions, in context; no specific jurisdictional disclosure rule or exact interface.",
+      "safe_explanation_th": "OECD แนะนำความโปร่งใสและแจ้งเมื่อมีปฏิสัมพันธ์กับ AI ตามบริบท ไม่ใช่กฎหมายเปิดเผยเฉพาะทุกกรณี",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review voluntary transparency principle; no statutory equivalence.",
+      "proposed_independent_reviewer_role": "OECD historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-029",
+      "object_id": "UGR-30",
+      "json_pointer": "/edges/derives_from/1/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.11"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.11",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary context-specific evaluation.",
+          "supported_fact": "Fairness and bias risks are evaluated and outcomes documented."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.11 evaluate identified fairness/bias risks and document outcomes; not guaranteed mitigation effectiveness or prescribed metrics.",
+      "safe_explanation_th": "NIST ให้ประเมินความเป็นธรรม/อคติที่ระบุและบันทึกผล ไม่ได้กำหนดตัวชี้วัดหรือพิสูจน์ผลแก้ไข",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial evaluation relation and risk treatment separately.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-030",
+      "object_id": "UGR-31",
+      "json_pointer": "/edges/derives_from/0/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.4, 2.11 and 3.1"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.4, 2.11 and 3.1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary framework; operational context.",
+          "supported_fact": "Production monitoring, fairness evaluation and risk tracking address related outcomes."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=34",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.4 production monitoring, 2.11 fairness evaluation, 3.1 risk tracking; no universal fairness triggers/thresholds.",
+      "safe_explanation_th": "NIST ครอบคลุมติดตามการทำงานจริง ประเมินความเป็นธรรม และติดตามความเสี่ยง ไม่ได้กำหนดเกณฑ์หรือ trigger สากล",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review relation as voluntary outcome; local thresholds need separate decision.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-031",
+      "object_id": "UGR-31",
+      "json_pointer": "/edges/derives_from/1/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "2019 §1.2(a), §1.4(c)"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-OECD-AIP",
+          "locator": "2019 §1.2(a), §1.4(c)",
+          "url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "scope": "OECD AI actors by role and context; recommendation.",
+          "supported_fact": "Fairness/non-discrimination and continuous risk management are principles."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4"
+      ],
+      "substantive_finding_en": "OECD §1.2(a) human rights/fairness, §1.4(c) ongoing context/role risk management; not mandated monitoring metric or threshold.",
+      "safe_explanation_th": "OECD กล่าวถึงสิทธิ ความเป็นธรรม และจัดการความเสี่ยงต่อเนื่องตามบทบาท ไม่ได้กำหนดตัวชี้วัดความเป็นธรรมตายตัว",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review principle relation; no metric or statutory mandate.",
+      "proposed_independent_reviewer_role": "OECD historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-032",
+      "object_id": "UGR-35",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "GOVERN 4.2-4.3; MEASURE 2.4"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "GOVERN 4.2-4.3; MEASURE 2.4",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=29",
+          "scope": "Voluntary framework, organizational procedures.",
+          "supported_fact": "Documentation, incidents and production monitoring are framework outcomes, not full event schema."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=29",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=34"
+      ],
+      "substantive_finding_en": "NIST GOVERN4.2 risk/impact documentation, 4.3 testing/incidents/info-sharing, MEASURE2.4 production monitoring; no exhaustive audit log format.",
+      "safe_explanation_th": "NIST กล่าวถึงเอกสารความเสี่ยง การทดสอบ/เหตุการณ์/แลกเปลี่ยนข้อมูลและติดตามการทำงาน ไม่ใช่รายการ log ครบทุกเหตุการณ์",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial process context; event schema local and lawful.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-033",
+      "object_id": "UGR-45",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "2019 §1.5, §1.2(b)"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-OECD-AIP",
+          "locator": "2019 §1.5, §1.2(b)",
+          "url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "scope": "OECD AI actors, context and respective roles; recommendation.",
+          "supported_fact": "Role- and context-based accountability and human determination safeguards are principles."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4"
+      ],
+      "substantive_finding_en": "OECD §1.5 role/context accountability, §1.2(b) human determination safeguards; not naming one human per consequential output.",
+      "safe_explanation_th": "OECD แนะนำความรับผิดรับชอบตามบทบาทและกลไกกำหนดโดยมนุษย์ ไม่ได้ระบุบุคคลรับผิดทุกผลลัพธ์",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial principle relation, no one-person mandate.",
+      "proposed_independent_reviewer_role": "OECD historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-034",
+      "object_id": "UGR-50",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.7; MANAGE 1.3 separately"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.7; MANAGE 1.3 separately",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary and risk-based controls.",
+          "supported_fact": "Security/resilience evaluation and risk treatment are related outcome areas."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=37"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.7 security/resilience evaluation & documentation; MANAGE1.3 high-priority risk response; not universal encryption/access controls.",
+      "safe_explanation_th": "NIST ให้ประเมินความมั่นคง/ความยืดหยุ่นและตอบสนองความเสี่ยงสำคัญ ไม่กำหนดชุดควบคุมเทคโนโลยีเดียว",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial security outcome; specific controls separate.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-035",
+      "object_id": "UGR-51",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.7 and 2.4; MANAGE 1.3 separately"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.7 and 2.4; MANAGE 1.3 separately",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary framework, risk and context.",
+          "supported_fact": "Security evaluation and operational monitoring can support testing and remediation decisions."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=34",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=37"
+      ],
+      "substantive_finding_en": "MEASURE2.7 security/resilience evaluation, 2.4 production monitoring, MANAGE1.3 risk response; not mandatory fixed testing interval.",
+      "safe_explanation_th": "NIST ครอบคลุมประเมินความมั่นคง ติดตามการทำงาน และตอบสนองความเสี่ยง ไม่กำหนดช่วงเวลาทดสอบตายตัว",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review contextual testing/remediation and local cadence.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-036",
+      "object_id": "UGR-52",
+      "json_pointer": "/edges/derives_from/1/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.7"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.7",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "NIST voluntary framework; security/resilience evidence, risk and applicability; no universal attack test menu.",
+          "supported_fact": "AI RMF 1.0 calls for security and resilience evaluation and documentation. This is a partial lead, not an equivalence to the entire attack-testing requirement."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.7 evaluates and documents security/resilience; no universal attack list, mandatory test or conformance escalation. FD04 unchanged.",
+      "safe_explanation_th": "NIST ให้ประเมินและบันทึกความมั่นคง/ความยืดหยุ่น ไม่กำหนดชุดโจมตีทดสอบสากล; FD-04 ยังคงเดิม",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review candidate locator only; conformance/mandatory escalation separately unresolved.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-037",
+      "object_id": "UGR-62",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.10; MAP 1.6 separately"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.10; MAP 1.6 separately",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary framework, privacy risk context.",
+          "supported_fact": "Privacy risk examination/documentation supports assessment concept."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=31",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.10 privacy-risk examination, MAP1.6 context requirements; no legally triggered DPIA duty.",
+      "safe_explanation_th": "NIST ให้ประเมินความเสี่ยงความเป็นส่วนตัวและข้อกำหนดตามบริบท ไม่ใช่หน้าที่ DPIA ตามกฎหมาย",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial voluntary assessment context; distinguish legal DPIA.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-038",
+      "object_id": "UGR-64",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.10"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.10",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary framework; no mandatory PIA form.",
+          "supported_fact": "Privacy risk is an explicit evaluation topic."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.10 examines/document privacy risk; no mandatory pre-deployment PIA form or procedure.",
+      "safe_explanation_th": "NIST ให้ประเมินและบันทึกความเสี่ยงความเป็นส่วนตัว ไม่กำหนด PIA ก่อนใช้งานแบบบังคับ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial voluntary practice; PIA scope separate.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-039",
+      "object_id": "UGR-70",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.6 and 2.1-2.3"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.6 and 2.1-2.3",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "Voluntary framework and relevant safety risks.",
+          "supported_fact": "Safety risk and pre-deployment demonstration are evaluation outcomes alongside documented tests and metrics."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=34",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.6 safety evaluation/residual risk, 2.1 TEVV documentation, 2.2 human subjects conditional, 2.3 contextual performance; not mandatory identical test menu.",
+      "safe_explanation_th": "NIST ให้ประเมินความปลอดภัยและความเสี่ยงคงเหลือ บันทึกการทดสอบ และเงื่อนไขผู้เกี่ยวข้องเมื่อมี ไม่กำหนดชุดทดสอบเดียว",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review contextual safety evidence and test coverage only.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-040",
+      "object_id": "UGR-71",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "MEASURE 2.6 and 3.1"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "MEASURE 2.6 and 3.1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "scope": "NIST voluntary framework, context and residual-risk tolerance; not numerical statutory minima.",
+          "supported_fact": "AI RMF 1.0 discusses recurring safety evaluation, risk tolerance, reliable monitoring and risk tracking. It does not prescribe one universal threshold."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35"
+      ],
+      "substantive_finding_en": "NIST MEASURE2.6 safety risk tolerance/response and 3.1 risk tracking; no universal numeric threshold or frequency.",
+      "safe_explanation_th": "NIST ให้ประเมินความเสี่ยงความปลอดภัย ความทนต่อความเสี่ยงและติดตาม ไม่กำหนดตัวเลขหรือความถี่เดียว",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial monitoring relation; thresholds local.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-041",
+      "object_id": "UGR-72",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "GOVERN 1.7; MANAGE 2.4 and 4.1"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-NIST-AIRMF",
+          "locator": "GOVERN 1.7; MANAGE 2.4 and 4.1",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=37",
+          "scope": "Voluntary framework; relevant risk thresholds and system context.",
+          "supported_fact": "Safe retirement, system disengagement and post-deployment risk-management mechanisms are practices."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=28",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=37",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=38"
+      ],
+      "substantive_finding_en": "NIST GOVERN1.7 safe decommissioning, MANAGE2.4 disengage/deactivate inconsistent performance, MANAGE4.1 monitoring/response/recovery; no guarantee of rollback or safe outcome.",
+      "safe_explanation_th": "NIST ให้เลิกใช้โดยปลอดภัย แยกหรือปิดระบบเมื่อผลไม่สอดคล้อง และติดตาม/ตอบสนอง/กู้คืน ไม่รับประกัน rollback",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review partial relation and actual test evidence separately.",
+      "proposed_independent_reviewer_role": "NIST AI RMF reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": null
+    },
+    {
+      "proposal_id": "COR-042",
+      "object_id": "REF-UNESCO-RECOMMENDATION-ON",
+      "json_pointer": "/instrument_version",
+      "before": {
+        "present": true,
+        "value": "unversioned"
+      },
+      "after": {
+        "present": true,
+        "value": "2021-11-23"
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-UNESCO-RECOMMENDATION-ON",
+          "locator": "Adoption 23 November 2021; paragraph 38",
+          "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+          "scope": "UNESCO recommendation for AI actors and Member States; policy guidance."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+      ],
+      "substantive_finding_en": "UNESCO official adoption date 23 Nov 2021 confirmed, but date-as-version encoding and intended historical citation require institutional decision; no automatic version change.",
+      "safe_explanation_th": "วันรับรอง UNESCO 23 พฤศจิกายน 2021 มีหลักฐาน แต่การใช้วันรับรองเป็นเลขฉบับและฉบับที่ตั้งใจอ้างต้องตัดสินใจ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Choose adoption-date convention only after human review; pair COR043/044, preserve pending.",
+      "proposed_independent_reviewer_role": "UNESCO historical source reviewer + CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": [
+        "COR-043",
+        "COR-044"
+      ]
+    },
+    {
+      "proposal_id": "COR-043",
+      "object_id": "UGR-25",
+      "json_pointer": "/edges/derives_from/2/version",
+      "before": {
+        "present": true,
+        "value": "unversioned"
+      },
+      "after": {
+        "present": true,
+        "value": "2021-11-23"
+      },
+      "category": {
+        "number": 5,
+        "label": "Requires independent human review"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-UNESCO-RECOMMENDATION-ON",
+          "locator": "Adoption 23 November 2021; paragraph 38",
+          "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+          "scope": "UNESCO recommendation for AI actors and Member States; policy guidance."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+      ],
+      "substantive_finding_en": "Same official adoption date, but exact edge version must match a separately approved REF edition convention and intended historical source, not date alone.",
+      "safe_explanation_th": "วันรับรองตรงแหล่งทางการ แต่เลขฉบับของความสัมพันธ์ต้องตรง REF ที่อนุมัติ ไม่ใช้วันที่แทนอัตโนมัติ",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Decide only together with COR042/044 and explicit paired scope.",
+      "proposed_independent_reviewer_role": "UNESCO historical source reviewer + CKM authority reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": [
+        "COR-042",
+        "COR-044"
+      ]
+    },
+    {
+      "proposal_id": "COR-044",
+      "object_id": "UGR-25",
+      "json_pointer": "/edges/derives_from/2/locator",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "paragraph 38"
+      },
+      "category": {
+        "number": 2,
+        "label": "Partially supported"
+      },
+      "primary_evidence": [
+        {
+          "ref": "REF-UNESCO-RECOMMENDATION-ON",
+          "locator": "Adoption 23 November 2021; paragraph 38",
+          "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+          "scope": "UNESCO recommendation for AI actors and Member States; policy guidance."
+        }
+      ],
+      "source_access_and_review": "official_original_text_read_this_pass",
+      "precise_source_links": [
+        "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+      ],
+      "substantive_finding_en": "UNESCO paragraph 38 recommends context-sensitive timely disclosure for AI-assisted product/service and decisions; adoption identity supported, not mandatory general law. Candidate locator contingent on COR042/043 intended edition.",
+      "safe_explanation_th": "ย่อหน้า 38 UNESCO แนะนำแจ้งเมื่อผลิตภัณฑ์หรือบริการใช้ AI ตามบริบท ไม่ใช่กฎหมายทั่วไป; locator ขึ้นกับการเลือกฉบับที่ตั้งใจอ้าง",
+      "thai_en_semantic_scope": "Assistant-authored Thai explanatory paraphrase, same actor/conditions/limits as English finding; no Thai normative after text supplied or certified. Exact identifiers/locator values remain unchanged across languages. Candidate status retained.",
+      "founder_decision_required": "Review candidate exact paragraph as limited recommendation and pair version decisions; no independent relation approval.",
+      "proposed_independent_reviewer_role": "UNESCO historical source reviewer",
+      "reviewer_identity": null,
+      "human_review_status": "not_performed",
+      "decision_status": "pending_individual_scope",
+      "mutation_authorized": false,
+      "relation_verification_authorized": false,
+      "may_present_as_confirmed_legal_claim": false,
+      "public_learning_status": "Withhold as confirmed duty/equivalence. Show only historical pending warning or separately labeled candidate contextual explanation.",
+      "paired_decision_dependencies": [
+        "COR-042",
+        "COR-043"
+      ]
+    }
+  ]
+}
