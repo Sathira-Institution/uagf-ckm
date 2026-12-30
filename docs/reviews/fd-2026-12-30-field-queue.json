@@ -1,0 +1,3809 @@
+{
+  "status": "review_only",
+  "authoritative": false,
+  "institutional_release": "BLOCKED",
+  "input_review_head": "6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b",
+  "field_fingerprint_sha256": "61837b9791d929423c2f5e743cba8efec9bf442d6abbd778b0e4321738f50c8a",
+  "edge_fingerprint_sha256": "46d9455f87640a6d6b0d2c92215badb6fa3042f5dbb0bc3aaf0ed83c31ea55fe",
+  "field_count": 148,
+  "unapproved_field_count": 148,
+  "mapping_count": 90,
+  "mapping_pending_count": 90,
+  "decision_records": {
+    "FD-01": {
+      "status": "conditional_approval",
+      "approved_head": "f1f48b8375222fec78fc1bf23e61bc60d4a401b9",
+      "scope": "PR #19 only; condition checks and merge outcome recorded separately; no deploy or Canon approval",
+      "execution_status": "held_founder_selected_keep_draft_and_prepare_pages_separation",
+      "hold_reason": "P2 changes would be auto-published by GitHub Pages on main merge; Founder chose keep Draft and prepare Pages separation; no production change authorized"
+    },
+    "FD-02": {
+      "status": "historical_evidence_accepted",
+      "artifact": "UAGF-001 Foundations v1.0 PUBLIC RELEASE",
+      "locator": "§8 p15",
+      "byte_sha256": "0629410862d7a8474dbfe2e5f5fc9f177f9b56bfe86d174f0fee6589ebc95dac",
+      "scope": "ten original Governance Domains only; no field mutation or D-06 verification or Canon ratification"
+    },
+    "FD-03": {
+      "status": "option_A_selected_preserve_history_and_draft",
+      "object_id": "DOM-FAIRNESS",
+      "historical_decision": "UFD-001",
+      "scope": "retain published historical snapshot and independent proposed draft, no lifecycle/publication/release mutation"
+    },
+    "FD-04": {
+      "status": "option_A_selected_preserve_history_and_draft",
+      "object_id": "UGR-52",
+      "historical_decision": "UFD-007",
+      "scope": "retain published historical snapshot and independent proposed draft; conformance-level and high-risk escalation require separate decision, no lifecycle/publication/release mutation"
+    }
+  },
+  "field_queue": [
+    {
+      "path": "cv/CV-Auto.yaml",
+      "id": "CV-Auto",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Auto.yaml",
+      "id": "CV-Auto",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Auto.yaml",
+      "id": "CV-Auto",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ConfLevel.yaml",
+      "id": "CV-ConfLevel",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ConfLevel.yaml",
+      "id": "CV-ConfLevel",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ConfLevel.yaml",
+      "id": "CV-ConfLevel",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Priority.yaml",
+      "id": "CV-Priority",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Priority.yaml",
+      "id": "CV-Priority",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Priority.yaml",
+      "id": "CV-Priority",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ReqType.yaml",
+      "id": "CV-ReqType",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ReqType.yaml",
+      "id": "CV-ReqType",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-ReqType.yaml",
+      "id": "CV-ReqType",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-RiskCat.yaml",
+      "id": "CV-RiskCat",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-RiskCat.yaml",
+      "id": "CV-RiskCat",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-RiskCat.yaml",
+      "id": "CV-RiskCat",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Stage.yaml",
+      "id": "CV-Stage",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Stage.yaml",
+      "id": "CV-Stage",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "cv/CV-Stage.yaml",
+      "id": "CV-Stage",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Accountability."
+      },
+      "after": {
+        "present": true,
+        "value": "Clear chain of responsibility for AI system outcomes"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-ACCOUNTABILITY.yaml",
+      "id": "DOM-ACCOUNTABILITY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Auditability."
+      },
+      "after": {
+        "present": true,
+        "value": "Logging, retention, retrieval, and replayability of AI decisions"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-AUDITABILITY.yaml",
+      "id": "DOM-AUDITABILITY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Data Governance."
+      },
+      "after": {
+        "present": true,
+        "value": "Data quality, lineage, classification, provenance, and management"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-DATA.yaml",
+      "id": "DOM-DATA",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-FAIRNESS.yaml",
+      "id": "DOM-FAIRNESS",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-001",
+        "after": "UFD-001"
+      },
+      "review_owner_role": "Founder and CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "individual_lifecycle_decision",
+      "directive_ref": "FD-03",
+      "proposed_disposition": "retain_historical_and_independent_draft",
+      "next_action": "Keep both exact states; no new scoped mutation authority; field difference remains visible and blocks fresh authorized migration."
+    },
+    {
+      "path": "domains/DOM-FAIRNESS.yaml",
+      "id": "DOM-FAIRNESS",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-001",
+        "after": "UFD-001"
+      },
+      "review_owner_role": "Founder and CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "individual_lifecycle_decision",
+      "directive_ref": "FD-03",
+      "proposed_disposition": "retain_historical_and_independent_draft",
+      "next_action": "Keep both exact states; no new scoped mutation authority; field difference remains visible and blocks fresh authorized migration."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Governance & Leadership."
+      },
+      "after": {
+        "present": true,
+        "value": "Organizational structure, roles, responsibilities, and accountability for AI"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-GOV.yaml",
+      "id": "DOM-GOV",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Human Oversight."
+      },
+      "after": {
+        "present": true,
+        "value": "Human review, approval, and intervention at critical decision points"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-HUMAN.yaml",
+      "id": "DOM-HUMAN",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Privacy."
+      },
+      "after": {
+        "present": true,
+        "value": "Compliance with privacy laws and protection of data subject rights"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-PRIVACY.yaml",
+      "id": "DOM-PRIVACY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Risk Management."
+      },
+      "after": {
+        "present": true,
+        "value": "Identification, assessment, mitigation, and monitoring of AI risks"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-RISK.yaml",
+      "id": "DOM-RISK",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Safety."
+      },
+      "after": {
+        "present": true,
+        "value": "System safety thresholds, emergency response, and rollback capability"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SAFETY.yaml",
+      "id": "DOM-SAFETY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Security."
+      },
+      "after": {
+        "present": true,
+        "value": "Protection against unauthorized access, tampering, and misuse"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-SECURITY.yaml",
+      "id": "DOM-SECURITY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/concern_statement",
+      "before": {
+        "present": true,
+        "value": "Governance domain: Transparency."
+      },
+      "after": {
+        "present": true,
+        "value": "Disclosure of AI system capabilities, logic, limitations, and usage"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "text_supported_by_accepted_source_not_approved",
+      "next_action": "Exact §8 p15 description matches diagnostic text; propose change separately, retain committed field until scoped approval."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/provenance/batch",
+      "before": {
+        "present": true,
+        "value": "C-interim"
+      },
+      "after": {
+        "present": true,
+        "value": "C"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_batch_change_unapproved",
+      "next_action": "Review transformation lineage C-interim to C; evidence acceptance does not authorize lifecycle or batch promotion."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO VERIFY] canonical concern_statement to be sourced from UAGF-001 v1.0 Section 8 at Batch C"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "preserve_pending_disposition_until_scope_approved",
+      "next_action": "Do not delete pending evidence disposition by implication; review precise prospective wording and closure."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/provenance/source_document",
+      "before": {
+        "present": true,
+        "value": "UAGF-002 v1.0 category heading"
+      },
+      "after": {
+        "present": true,
+        "value": "UAGF-001 v1.0 Section 8"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "candidate_source_attribution_unapproved",
+      "next_action": "Propose accepted v1.0 §8 p15 with exact digest; separate scoped field decision required."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/provenance/verification",
+      "before": {
+        "present": false
+      },
+      "after": {
+        "present": true,
+        "value": "D-06 founder-verified 2026-08-18"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "Foundations source custodian",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "accepted_foundations_source_required",
+      "directive_ref": "FD-02",
+      "proposed_disposition": "reject_unsupported_D06_assertion",
+      "next_action": "FD-02 does not establish D-06 Founder verification on 2026-08-18. Preserve absent verification; new evidence acceptance record remains separate."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "domains/DOM-TRANSPARENCY.yaml",
+      "id": "DOM-TRANSPARENCY",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "references/REF-UNESCO-RECOMMENDATION-ON.yaml",
+      "id": "REF-UNESCO-RECOMMENDATION-ON",
+      "field": "/instrument_version",
+      "before": {
+        "present": true,
+        "value": "unversioned"
+      },
+      "after": {
+        "present": true,
+        "value": "2021-11-24"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": null,
+        "after": null
+      },
+      "review_owner_role": "External source reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "review_unesco_edition_or_evidence",
+      "directive_ref": null,
+      "proposed_disposition": "retain_pending_source_review",
+      "next_action": "Official adoption date 2021-11-23 is candidate only if version encoding accepted, not diagnostic 2021-11-24; align reference and exact edge version together; retain unresolved evidence until independently verified and scoped."
+    },
+    {
+      "path": "references/REF-UNESCO-RECOMMENDATION-ON.yaml",
+      "id": "REF-UNESCO-RECOMMENDATION-ON",
+      "field": "/jurisdiction",
+      "before": {
+        "present": true,
+        "value": "unknown"
+      },
+      "after": {
+        "present": true,
+        "value": "International"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": null,
+        "after": null
+      },
+      "review_owner_role": "Source metadata reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "defer_jurisdiction_metadata_decision",
+      "directive_ref": null,
+      "proposed_disposition": "retain_unknown_pending_separate_choice",
+      "next_action": "Do not infer jurisdiction encoding; require separate metadata ruling."
+    },
+    {
+      "path": "requirements/UGR-15.yaml",
+      "id": "UGR-15",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-15.yaml",
+      "id": "UGR-15",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-15.yaml",
+      "id": "UGR-15",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-17.yaml",
+      "id": "UGR-17",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-17.yaml",
+      "id": "UGR-17",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-17.yaml",
+      "id": "UGR-17",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-2.yaml",
+      "id": "UGR-2",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-2.yaml",
+      "id": "UGR-2",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-2.yaml",
+      "id": "UGR-2",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-22.yaml",
+      "id": "UGR-22",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-22.yaml",
+      "id": "UGR-22",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-22.yaml",
+      "id": "UGR-22",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-25.yaml",
+      "id": "UGR-25",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-25.yaml",
+      "id": "UGR-25",
+      "field": "/edges/derives_from/2/version",
+      "before": {
+        "present": true,
+        "value": "unversioned"
+      },
+      "after": {
+        "present": true,
+        "value": "2021-11-24"
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "External source reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "review_unesco_edition_or_evidence",
+      "directive_ref": null,
+      "proposed_disposition": "retain_pending_source_review",
+      "next_action": "Official adoption date 2021-11-23 is candidate only if version encoding accepted, not diagnostic 2021-11-24; align reference and exact edge version together; retain unresolved evidence until independently verified and scoped."
+    },
+    {
+      "path": "requirements/UGR-25.yaml",
+      "id": "UGR-25",
+      "field": "/provenance/dispositions/0",
+      "before": {
+        "present": true,
+        "value": "[TO_VERIFY] sources=UNESCO Recommendation on the Ethics of AI"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": false,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "External source reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "review_unesco_edition_or_evidence",
+      "directive_ref": null,
+      "proposed_disposition": "retain_pending_source_review",
+      "next_action": "Official adoption date 2021-11-23 is candidate only if version encoding accepted, not diagnostic 2021-11-24; align reference and exact edge version together; retain unresolved evidence until independently verified and scoped."
+    },
+    {
+      "path": "requirements/UGR-25.yaml",
+      "id": "UGR-25",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-25.yaml",
+      "id": "UGR-25",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-26.yaml",
+      "id": "UGR-26",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-26.yaml",
+      "id": "UGR-26",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-26.yaml",
+      "id": "UGR-26",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-35.yaml",
+      "id": "UGR-35",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-35.yaml",
+      "id": "UGR-35",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-35.yaml",
+      "id": "UGR-35",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-4.yaml",
+      "id": "UGR-4",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-4.yaml",
+      "id": "UGR-4",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-4.yaml",
+      "id": "UGR-4",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-5.yaml",
+      "id": "UGR-5",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-5.yaml",
+      "id": "UGR-5",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-5.yaml",
+      "id": "UGR-5",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-50.yaml",
+      "id": "UGR-50",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-50.yaml",
+      "id": "UGR-50",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-50.yaml",
+      "id": "UGR-50",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-52.yaml",
+      "id": "UGR-52",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": "UFD-007"
+      },
+      "review_owner_role": "Founder and CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "individual_lifecycle_decision",
+      "directive_ref": "FD-04",
+      "proposed_disposition": "retain_historical_and_independent_draft",
+      "next_action": "Keep both exact states; no new scoped mutation authority; field difference remains visible and blocks fresh authorized migration."
+    },
+    {
+      "path": "requirements/UGR-52.yaml",
+      "id": "UGR-52",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": "UFD-007"
+      },
+      "review_owner_role": "Founder and CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "individual_lifecycle_decision",
+      "directive_ref": "FD-04",
+      "proposed_disposition": "retain_historical_and_independent_draft",
+      "next_action": "Keep both exact states; no new scoped mutation authority; field difference remains visible and blocks fresh authorized migration."
+    },
+    {
+      "path": "requirements/UGR-61.yaml",
+      "id": "UGR-61",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-61.yaml",
+      "id": "UGR-61",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-61.yaml",
+      "id": "UGR-61",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-62.yaml",
+      "id": "UGR-62",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-62.yaml",
+      "id": "UGR-62",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-62.yaml",
+      "id": "UGR-62",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-70.yaml",
+      "id": "UGR-70",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-70.yaml",
+      "id": "UGR-70",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-70.yaml",
+      "id": "UGR-70",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-72.yaml",
+      "id": "UGR-72",
+      "field": "/ckm_release",
+      "before": {
+        "present": true,
+        "value": "2.0.0-alpha"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-72.yaml",
+      "id": "UGR-72",
+      "field": "/ratified_by",
+      "before": {
+        "present": true,
+        "value": "UFD-007"
+      },
+      "after": {
+        "present": false
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    },
+    {
+      "path": "requirements/UGR-72.yaml",
+      "id": "UGR-72",
+      "field": "/status",
+      "before": {
+        "present": true,
+        "value": "published"
+      },
+      "after": {
+        "present": true,
+        "value": "proposed"
+      },
+      "protected": true,
+      "recorded_decision_refs": {
+        "before": "UFD-007",
+        "after": null
+      },
+      "review_owner_role": "CKM authority reviewer",
+      "owner_assignment": "proposed_role_unassigned",
+      "approved": false,
+      "decision_scope": "none",
+      "prior_review_treatment": "preserve_and_review_prospective_lifecycle",
+      "directive_ref": null,
+      "proposed_disposition": "preserve_pending_prospective_review",
+      "next_action": "No blanket approval: preserve historical typed value, require exact scoped prospective decision and evidence."
+    }
+  ],
+  "human_reviews_completed": 0,
+  "source_candidate_evidence_count": 1
+}
