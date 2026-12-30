@@ -36,8 +36,17 @@
       },
       "execution_status": "normal_merge_completed",
       "merge_commit": "a15196d4728b48b9d8758be20f34e5cf4d9e7f16",
-      "postmerge_main_ci_and_live_verification": "tracked_separately_by_release_operator",
-      "p2_deployment_authorized": false
+      "postmerge_main_ci_and_live_verification": "main_ci_passed; live_verification_tracked_separately_by_release_operator",
+      "p2_deployment_authorized": false,
+      "postmerge_main_ci": {
+        "status": "success_3_of_3",
+        "commit": "a15196d4728b48b9d8758be20f34e5cf4d9e7f16",
+        "run_ids": [
+          52663430414,
+          52663430367,
+          52663430355
+        ]
+      }
     },
     "FD-02": {
       "status": "historical_evidence_accepted",

@@ -180,3 +180,22 @@ article{container-type:inline-size}
 .walkthrough h4{margin:12px 0 5px}
 .build-meta{overflow-wrap:anywhere}
 @media(max-width:600px){.source-index-buttons{gap:5px}.source-index-buttons button{padding:6px}.source{flex-wrap:wrap}.authority{display:block}.authority p{margin:.2em 0}nav button[data-action="source-index"] svg{display:block}}
+
+/* Draft editorial views and public feedback drafting. Separate from CKM fields. */
+.profile-picker{margin-top:12px;border:1px solid #cfdbde;border-radius:8px;padding:10px;background:white}
+.profile-picker label,.profile-picker select{display:block;width:100%}
+.profile-picker .muted{margin:.35rem 0}
+.profile-picker button,.profile-context button,.feedback-entry button,.walkthrough button{color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:6px 0;white-space:normal;text-align:start;justify-content:flex-start}
+.profile-context{margin:18px 0;background:#f6faf9;border:1px solid #dce6e5;border-radius:8px;padding:14px}
+.profile-context h2{margin-bottom:8px}
+.profile-context p{margin:.35rem 0}
+.profile-context ul,.walkthrough ul{padding-left:22px;margin:.35rem 0;overflow-wrap:anywhere}
+.profile-context .muted,dialog .muted{overflow-wrap:anywhere}
+.walkthrough pre,#feedback-draft pre{background:#fff;border:1px solid #dce6e5;border-radius:6px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:.9rem}
+#feedback-form label{display:block;margin:.75rem 0;font-weight:600}
+#feedback-form input,#feedback-form select,#feedback-form textarea{display:block;width:100%;margin-top:4px;font:inherit;color:var(--ink)}
+#feedback-form textarea{border:1px solid #b7c8cc;border-radius:7px;padding:8px}
+#feedback-form input[readonly]{background:#f3f7f7}
+#feedback-form button[type="submit"],dialog button[data-action^="choose-profile:"]{background:var(--teal);color:white;padding:10px;border-radius:7px}
+textarea:focus-visible,pre:focus-visible{outline:3px solid #388add;outline-offset:1px}
+dialog section{border-top:1px solid #dce6e5;padding:12px 0}
