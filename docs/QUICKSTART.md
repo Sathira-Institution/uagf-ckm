@@ -1,7 +1,7 @@
 # UAGF Quickstart Card / การ์ดเริ่มต้นใช้งาน
 
 **Alpha · Historical review only · Institutional release BLOCKED**
-Explorer แบบโต้ตอบพักชั่วคราวเพื่อตรวจความถูกต้อง ([แจ้งสถานะ / Notice](https://explorer.sathira.institute/) · [Pages mirror](https://uagf.sathira.institute/explorer/)).
+Interactive Explorer is temporarily paused for accuracy review. Explorer แบบโต้ตอบพักชั่วคราวเพื่อตรวจความถูกต้อง ([แจ้งสถานะ / Notice](https://explorer.sathira.institute/) · [Pages mirror](https://uagf.sathira.institute/explorer/)).
 
 ## ไม่ต้องติดตั้ง / No installation
 
