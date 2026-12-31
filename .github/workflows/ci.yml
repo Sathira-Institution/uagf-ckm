@@ -26,6 +26,11 @@ jobs:
         fi
         pip install pytest
 
+    - name: Test newcomer Make entry points in isolated fixtures
+      run: |
+        make setup
+        .venv/bin/python tests/test_make_quickstart.py
+
     - name: Test strict YAML loading
       run: python -m pytest -q tests/test_strict_yaml.py
 
