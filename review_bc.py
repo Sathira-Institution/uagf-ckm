@@ -153,26 +153,26 @@ def build(foundations=None, *, triage=False, sandbox=False, lifecycle=False, pol
         "committed_edges": edges,
     }
     if foundations is not None:
-        from review_foundations import compare_source
+        from tools.review.review_foundations import compare_source
 
         artifact = next(s["artifact"] for s in source_rows if s["id"] == "SRC-UAGF-001-v1.0")
         review["foundations_review"] = compare_source(foundations.read_bytes(), artifact, view,
                                                        merged_view(base, fresh))
     if triage or sandbox:
-        from review_triage import annotate
+        from tools.review.review_triage import annotate
 
         annotate(review)
     if sandbox:
-        from review_sandbox import experiment
+        from tools.review.review_sandbox import experiment
 
         review["sandbox"] = experiment(review, base, overlay, fresh, manifest, ledger, source_edges)
     if lifecycle:
-        from review_lifecycle import reconcile_lifecycle
+        from tools.review.review_lifecycle import reconcile_lifecycle
 
         review["lifecycle_review"] = reconcile_lifecycle(
             review, ROOT / "ckm-2.0.0-alpha", base, overlay, ledger)
     if policy:
-        from review_policy import rehearse
+        from tools.review.review_policy import rehearse
 
         review["policy_trial"] = rehearse(review, base, overlay, fresh, manifest, ledger, source_edges)
     return review

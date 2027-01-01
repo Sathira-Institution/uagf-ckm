@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 from reconcile_ckm import compare, merged_view, _equal
-from review_sandbox import ADOPTION, REF, REQUIREMENT, trial_copy, graph_review
+from tools.review.review_sandbox import ADOPTION, REF, REQUIREMENT, trial_copy, graph_review
 
 REFERENCE = f"references/{REF}.yaml"
 

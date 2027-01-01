@@ -7,7 +7,7 @@ import hashlib
 import json
 import sys
 from collections import Counter
-from review_source_observations import ADDITIONAL_NOTES, SCOPES
+from tools.review.review_source_observations import ADDITIONAL_NOTES, SCOPES
 
 # Pinned review INPUT commit; this is not the commit running the generator.
 REVIEW_HEAD = "6e6493cdc9e9145ac7bd67fc24b8d958c6ec530b"
