@@ -82,6 +82,68 @@ Retain historical text; approve only independent review of scoped provider/deplo
 
 Suggested reviewer competence: EU AI law + human factors and oversight engineer; identity unassigned, independent review not performed. Mutation and verification remain unauthorized.
 
+
+### Priority handoff — UGR-15 (1 January 2027)
+
+**Review only.** One candidate example for the *original 2024* EU regulation, not an applicability determination for current law or a verified UGR. Independent human review, Founder approval and ISO evidence remain outstanding. Preserve the historical record and all 14 pending occurrences across this pack.
+
+#### Exact source checks for reviewer / จุดตรวจต้นฉบับ
+
+The [original EU Official Journal PDF, CELEX 32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689), EN, 144 pages, published 12 July 2024, was directly accessible for this supplement (HTML still returned a JavaScript challenge). The following facts were checked against the original text. Page numbers are one-based PDF and printed OJ pages. No byte hash was obtained or substituted for a manifest placeholder. Independently check these paraphrases before accepting them.
+
+| ID | Narrow claim | Primary locator | Limit |
+|---|---|---|---|
+| HO-1 | Providers must ensure covered high-risk AI enables effective oversight. Measures depend on risk, autonomy and context, and may be provider-built and/or identified for deployer implementation. | [Art.14(1)–(3), p.60](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=60); [Art.16(a), p.62](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=62) | Establish classification, territorial scope and applicable edition separately. |
+| HO-2 | Appropriate, proportionate capabilities include understanding limitations, monitoring, recognizing automation bias, interpreting outputs, rejecting/reversing outputs and intervening or stopping safely. | [Art.14(4)(a)–(c), p.60](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=60); [(d)–(e), p.61](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=61) | No universal UI, timing or manual approval rule. |
+| HO-3 | The deployer assigns people with adequate competence, training, authority and support. | [Art.26(1)–(3), pp.67–68](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=68) | Distinct from provider design duty. |
+| HO-4 | Separate two-person confirmation applies to identification results of Annex III 1(a) systems, with the specified disproportionality exception under Union/national law for law enforcement, migration, border control or asylum. | [Art.14(5), p.61](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32024R1689#page=61) | Special case, outside this example; no blanket rule. |
+| HO-5 | The 2019 OECD recommendation encourages context-appropriate safeguards, including human determination, by AI actors according to their roles. | [C/MIN(2019)3/FINAL, §1.2(b), p.4](https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4) (adopted 22 May 2019) | Voluntary recommendation, not equivalent to a statutory stop obligation. |
+
+**Candidate explanation / ข้อความเพื่อทบทวน** (not a replacement of historical wording)
+
+EN: Under the original 2024 EU AI Act, covered high-risk systems must enable effective human oversight. Providers identify proportionate safeguards; deployers assign competent, trained and empowered people with support. Where appropriate, people can disregard or override outputs and intervene or stop safely. Not every decision requires manual approval.
+
+TH: ตาม EU AI Act ฉบับต้นฉบับปี 2024 ระบบ AI ความเสี่ยงสูงที่เข้าข่ายต้องรองรับการกำกับโดยมนุษย์อย่างมีประสิทธิผล ผู้ให้บริการระบุมาตรการที่ได้สัดส่วนกับความเสี่ยง ระดับความเป็นอิสระ และบริบท ส่วนผู้ใช้งานระบบแต่งตั้งบุคคลที่มีความสามารถ ผ่านการฝึกอบรม มีอำนาจ และได้รับการสนับสนุน เมื่อเหมาะสม บุคคลนั้นสามารถไม่ใช้หรือเปลี่ยนผลลัพธ์ แทรกแซง หรือหยุดระบบได้อย่างปลอดภัย ไม่ใช่กฎว่ามนุษย์ต้องอนุมัติทุกการตัดสินใจในทุกกรณี
+
+#### One worked example / ตัวอย่างสมมติ
+
+Assume a fictitious benefits-screening AI is high-risk and in scope solely for this exercise. Recommendation R-01 might wrongly deny a benefit. The provider designs a review/override mechanism and safe stop. The deployer assigns an empowered, trained reviewer. The organization chooses to hold ambiguous recommendations before final dispatch: this is a **local illustrative control**, not a universal statutory rule.
+
+| Layer | Example | Evidence to request |
+|---|---|---|
+| Requirement | Effective human oversight (HO-1–3) | Scope and risk decision |
+| Control | Reviewer can reject a recommendation, halt processing safely, and hold a case if no reviewer responds | System/version-specific design and instructions; reviewer role, competence, authority and support |
+| Evidence | Test result tied to the chosen control | Same recommendation ID, system version, relevant events, observed outcome and test conditions |
+
+**Fictional records only** (not observed results, real human feedback, or compliance proof):
+
+| Evidence presented | What it can establish for this example |
+|---|---|
+| R-01 override request precedes effective HOLD; no dispatch within the declared observation window; same version and ID | Supports this one limited test if evidence is authentic and complete. |
+| R-01 override requested; no effect or final-state evidence | Insufficient evidence of effective intervention. |
+| Override observed for R-02, offered as proof for R-01 | Wrong case; insufficient for R-01. |
+| R-01 dispatched before override took effect despite signed approval form | Fails the chosen hold-before-dispatch policy. |
+
+Actual test coverage needs adverse cases, authorized and unauthorized roles, no-response scenarios, causal event ordering and residual-risk assessment. Not executed here. No private data or real AI system.
+
+#### Unresolved edges and human review / สิ่งที่ยังต้องตรวจ
+
+- `/edges/derives_from/0` REF-EUAIA 2024, recorded Article 14: remains pending. Art.26 is contextual evidence, not a locator edit.
+- `/edges/derives_from/1` REF-ISO42001 2023, recorded Clause 8: exact normative text unavailable. [ISO catalogue](https://www.iso.org/standard/42001) confirms identity only. Obtain permitted human access and review before any disposition; no license purchase, contact, AI ingestion or reproduction of protected text here.
+- `/edges/derives_from/2` REF-OECD-AIP 2019, recorded locator absent: [COR-025](https://github.com/Sathira-Institution/uagf-ckm/blob/9c9df2900d4a0204e7f6610c9ad205a14a88e30a/docs/reviews/knowledge-correction-assessment-2026-12-30.json) proposes 2019 §1.2(b); not applied. Assess locator and substantive mapping separately.
+- C2PA is not a recorded source for any of these five requirements. No new C2PA mapping needed. The other four packs retain their existing findings and gaps.
+
+**Return record for independent human reviewers** (EU AI law + oversight/human-factors competence; licensed ISO reviewer separately as needed; reviewer(s) not yet assigned). Confirm independence; document conflicts and evidence limitations. Return permitted reasoning/references, not restricted source text.
+
+- Identity/competence, date, independence/conflict statement: ______
+- Exact reviewed PR #23 SHA/tree; source edition/page for each HO-1–5: ______
+- HO-1 / HO-2 / HO-3 / HO-4 / HO-5, each: Supported / Needs correction / Insufficient evidence, with reason: ______
+- Bilingual scope/role equivalence and example distinction between requirement, control and evidence: ______
+- ISO authorized review result or unavailable; COR-025 locator vs substantive support separately: ______
+- Recommendation: [ ] accept only scoped educational wording for Founder decision; [ ] revise/re-review; [ ] defer.
+
+**Founder decisions:** authorize independent review scope and assign reviewers; confirm permitted ISO access/cost/usage rights before acquisition; after human reviews, decide exact wording and COR-025 separately. Any future reviewed-alpha status requires approved definition, complete evidence within scope, real human review and explicit approval. No status promotion now. **0/5 fully verified; 0 independent human reviews; 14/14 source occurrences pending; institutional release BLOCKED.** No Canon mutation, merge or publication authorized.
+
 ## UGR-25 — AI System Disclosure
 
 [Exact historical record](https://github.com/Sathira-Institution/uagf-ckm/blob/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha/requirements/UGR-25.yaml) · Git blob `d39dd2cef728e5310e38fe9cbc12829a79a65634` · status published historical, relation pending.
