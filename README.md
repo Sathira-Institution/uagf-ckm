@@ -46,9 +46,9 @@ Illustrative only: check applicability, relevance, sufficiency, currency and per
 
 ### Motion explainer / วิดีโออธิบาย
 
-[![Play or download the silent UAGF motion explainer: a diagram of governance knowledge, source links, evidence reuse and the Quickstart.](docs/assets/UAGF-Video-Cover.png)](docs/assets/UAGF-Motion-Explainer.mp4)
+[![Download the silent UAGF motion explainer (mobile version): a diagram of governance knowledge, source links, evidence reuse and the Quickstart.](docs/assets/UAGF-Video-Cover.png)](docs/assets/UAGF-Motion-Explainer-Mobile.mp4?raw=true)
 
-[Open or download MP4 / เปิดหรือดาวน์โหลด MP4](docs/assets/UAGF-Motion-Explainer.mp4) (50 seconds · H.264 · silent / ไม่มีเสียง). This schematic is not an Explorer recording or an audit. If playback is unavailable, download the MP4 or read the equivalent description below.
+[Download mobile MP4 / ดาวน์โหลดสำหรับมือถือ (720p)](docs/assets/UAGF-Motion-Explainer-Mobile.mp4?raw=true) · [Original Full HD MP4 / ต้นฉบับ Full HD](docs/assets/UAGF-Motion-Explainer.mp4?raw=true) (50 seconds · H.264 · silent / ไม่มีเสียง). GitHub may download the file instead of playing it inline. If playback is unavailable, open the downloaded MP4 with a local video player, or read the equivalent description below. / หาก GitHub ไม่เล่นวิดีโอ ให้ดาวน์โหลดแล้วเปิดไฟล์ MP4 จากแอปไฟล์หรือแกลเลอรี หรืออ่านคำบรรยายด้านล่าง This schematic is not an Explorer recording or an audit.
 
 <details>
 <summary>Video description / คำบรรยายเนื้อหาวิดีโอ (ไทย · English)</summary>
