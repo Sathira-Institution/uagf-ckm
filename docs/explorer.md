@@ -1,8 +1,8 @@
 # UAGF Explorer
 
-[Open the interactive Alpha](https://explorer.sathira.institute/#UGR-015) · [เปิดเมนูและชื่อข้อกำหนดภาษาไทย](https://explorer.sathira.institute/?lang=th#UGR-015)
+[Explorer accuracy-review notice / พักใช้งานเพื่อตรวจความถูกต้อง](https://explorer.sathira.institute/) · [Pages notice](https://uagf.sathira.institute/explorer/)
 
-Start with UGR-015, follow the connected cards, or use the list. The sidebar filters the index. A record can point to requirements outside the current filters. The graph follows outgoing references only. A reference does not imply equivalence or inheritance. Use the browser Back button to retrace your path. Each link identifies one record, independent of search filters.
+The public interactive Alpha is temporarily paused. The following instructions describe the historical local prototype for technical review only, not an available public service. Start with UGR-015, follow the connected cards, or use the list. The sidebar filters the index. A record can point to requirements outside the current filters. The graph follows outgoing references only. A reference does not imply equivalence or inheritance. Use the browser Back button to retrace your path. Each link identifies one record, independent of search filters.
 
 The English statement is the snapshot text. Thai labels, the UGR-15 reading aid and review cautions are editorial aids. The Explorer has no write path to the CKM. The UI and JSON downloads are for exploration only.
 
@@ -10,7 +10,7 @@ The English statement is the snapshot text. Thai labels, the UGR-15 reading aid 
 
 ## Scope and provenance
 
-This static prototype uses [the Alpha snapshot at 38c1c20](https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha). It reads neither the staging overlay nor diagnostic replay output. No external API, installation, or credentials are needed by the reader. Open explorer/index.html in a browser for local use. Share links from the hosted version.
+This static prototype uses [the Alpha snapshot at 38c1c20](https://github.com/Sathira-Institution/uagf-ckm/tree/38c1c20372c020e31137cefdb7e6bdb1d361a7e5/ckm-2.0.0-alpha). It reads neither the staging overlay nor diagnostic replay output. The historical static prototype requires no external API or credentials. Maintainers may inspect the local `explorer/index.html` for technical review; do not share hosted interactive links while the public Explorer is paused.
 
 The build reads 57 manifest-listed YAML files. Its projection includes 33 requirements, 11 domain labels, 7 source labels, 81 outgoing requirement links and 90 pending source mappings. Missing locators and unresolved editions remain visible. UGR-27 has two distinct EU references. The prototype retains both even when the source identifier is the same.
 

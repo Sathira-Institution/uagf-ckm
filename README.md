@@ -10,7 +10,7 @@ An open, evidence-based, vendor-neutral public-good initiative by [Sathira Insti
 [![Status: Alpha](https://img.shields.io/badge/Status-2.0.0--alpha-orange)](#project-status)
 [![Knowledge license: CC BY 4.0](https://img.shields.io/badge/Knowledge-CC%20BY%204.0-blue.svg)](./LICENSE)
 
-> **Alpha · Institutional release BLOCKED.** The public interactive Explorer is temporarily paused for accuracy review. See the [notice](https://explorer.sathira.institute/) or [Pages mirror](https://uagf.sathira.institute/explorer/). Historical records and local technical checks remain available.
+> **Alpha · Institutional release BLOCKED.** The public interactive Explorer is temporarily paused for accuracy review. See the [notice](https://explorer.sathira.institute/) or [Pages mirror](https://uagf.sathira.institute/explorer/). Historical records and local technical checks remain available. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
 >
 > **Alpha · ยังไม่เปิดเผยแพร่ระดับสถาบัน** Explorer แบบโต้ตอบพักชั่วคราวเพื่อตรวจความถูกต้อง แต่ยังเปิดดูระเบียนเดิมและตรวจทางเทคนิคในเครื่องได้
 
@@ -32,8 +32,8 @@ Related governance questions often occur across different documents, but their r
 
 ## 3. How do I start? / เริ่มใช้งานอย่างไร?
 
-- **No installation / ไม่ต้องติดตั้ง:** follow the [Thai/English Quickstart Card](docs/QUICKSTART.md) to read a sample and its limitations directly on GitHub.
-- **Local technical check / ตรวจในเครื่อง:** the card links to verified manual commands for the reviewed revision, plus proposed Make shortcuts awaiting separate approval.
+- **No installation / ไม่ต้องติดตั้ง:** open the [fictional zero-install example](docs/examples/zero-install-example.md) or follow the [Thai/English Quickstart Card](docs/QUICKSTART.md) to read a sample and its limitations directly on GitHub.
+- **Local technical check / ตรวจในเครื่อง:** the card gives the tested Make commands and manual fallback on the reviewed main revision. Dependencies are required. / มีคำสั่ง Make และวิธีรันด้วยตนเองที่ทดสอบแล้ว ต้องติดตั้ง dependencies ก่อน
 - **Feedback / แจ้งข้อสังเกต:** [report an issue](https://github.com/Sathira-Institution/uagf-ckm/issues) with the topic ID, source edition and locator if relevant. Do not include personal, confidential or security-sensitive data.
 
 ## Project status
@@ -42,7 +42,7 @@ Related governance questions often occur across different documents, but their r
 
 **ข้อมูลเดิม ≠ การยืนยันแหล่งอ้างอิง** Alpha มี 57 ระเบียน การเชื่อมโยงแหล่งอ้างอิงทั้ง 90 รายการยังรอตรวจสอบ สถานะระเบียน `status: published` ไม่ใช่ผลยืนยันแหล่งอ้างอิง ผลผ่านทางเทคนิคไม่ได้รับรองหน้าที่ตามกฎหมายหรืออนุมัติการเผยแพร่
 
-- [Review-only accuracy register](docs/reviews/accuracy-gate-2026-12-30.md): documented review, not independent human verification.
+- [Review-only accuracy register](docs/reviews/accuracy-gate-2026-12-30.md) and [five Golden Example review packs](docs/reviews/golden-examples-review.md): documented review, not independent human verification.
 - [Reconciliation and authority checks](docs/reconciliation-and-authority-gate.md): committed view passes scoped checks; fresh migration remains blocked.
 - [Authority & Semantic Contract](docs/authority-contract.md) · [Decision ledger](governance/UFD_Decisions_Ledger.yaml) · [Release notes](RELEASE.md) · [Alpha manifest](ckm-2.0.0-alpha/release_manifest.json): decisions apply only within their expressly recorded scope.
 

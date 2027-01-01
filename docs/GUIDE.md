@@ -23,10 +23,20 @@ institutional release (but not the technical pipeline):
 
 Verified runtime: **Python 3.12** (3.12.14 on the verification host). Other Python
 versions are unverified. Install Python 3.12 with venv support before starting.
-Run this Bash sequence from the repository root. Make is optional convenience
-only; it was unavailable on the verification host, so its targets are UNVERIFIED.
-The existing Make targets use repository output paths and are not substitutes for
-this isolated sequence.
+Run this Bash sequence from the repository root. It is a separate developer
+verification flow. The newcomer Make targets (`make help`, `make setup`,
+`make check` and `make demo`) are a narrower convenience path: help
+prints instructions, setup creates `.venv`, check validates only the
+Alpha snapshot with the decision ledger, and demo additionally renders UGR-15
+and a loss manifest into a fresh temporary directory. Neither checks source
+mapping accuracy or release hashes. The draft Markdown example is a historical
+render with pending source mappings, not approved educational or legal content.
+
+The older `make test` target runs isolated technical-staging preparation and the
+committed-overlay E2E runner's five implemented summary gates, without replaying
+migration or supplying the E2E ledger argument. It writes reports in the
+checkout. The older `make render` target also writes in the checkout. Neither is a
+substitute for the isolated sequence below.
 
 The runner writes some reports relative to its working directory even when
 `--out-summary` is supplied. Copy only its required inputs and scripts to a fresh
@@ -248,12 +258,12 @@ of those decisions.
 
 ## Newcomer standalone Alpha verification
 
-Use Git, Python 3.12 with venv, Bash/POSIX tools and network access for package installation. This sequence pins the reviewed current layout; it also works independently of the proposed Make shortcuts. Other Python versions and native Windows shells are unverified.
+Use Git, Python 3.12 with venv, Bash/POSIX tools and network access for package installation. This sequence pins the reviewed current layout; it also works independently of the integrated Make shortcuts. Other Python versions and native Windows shells are unverified.
 
 ```bash
 git clone https://github.com/Sathira-Institution/uagf-ckm.git
 cd uagf-ckm
-git checkout d3a68632be35febd242834411042763007fbb935
+git checkout 130747c637b2166a197c08c0ee74247ce0884f8d
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

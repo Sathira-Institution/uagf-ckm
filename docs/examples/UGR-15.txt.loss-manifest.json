@@ -1,0 +1,28 @@
+{
+  "stamp": {
+    "profile": "registry-ai-context",
+    "scope": "object:UGR-15",
+    "ckm_release": "2.0.0-alpha",
+    "release_cut": "2026-07-29T10:43:18.239894+00:00",
+    "render_token": "431deaa334334de7",
+    "engine": "uagf-renderer/0.2",
+    "source_of_truth": "https://uagf.sathira.institute"
+  },
+  "loss": {
+    "profile_rule": "registry-ai-context is declared-lossy; normative statement is never truncated or paraphrased",
+    "items": [
+      {
+        "object": "UGR-15",
+        "compressed": [
+          "implementation_guidance",
+          "expected_evidence",
+          "related_controls",
+          "requirement_type",
+          "lifecycle_stages",
+          "risk_categories"
+        ],
+        "statement_integrity": "byte-equal (uncompressed by rule)"
+      }
+    ]
+  }
+}

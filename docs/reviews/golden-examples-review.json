@@ -1,0 +1,773 @@
+{
+  "status": "DRAFT_REVIEW_ONLY",
+  "authoritative": false,
+  "institutional_release": "BLOCKED",
+  "review_input_main": "d3a68632be35febd242834411042763007fbb935",
+  "review_input_pr22": "9c9df2900d4a0204e7f6610c9ad205a14a88e30a",
+  "pinned_snapshot": "38c1c20372c020e31137cefdb7e6bdb1d361a7e5",
+  "counts": {
+    "packs": 5,
+    "fully_verified_requirements": 0,
+    "partially_supported_requirements": 5,
+    "mappings": 14,
+    "partial_mappings": 9,
+    "unavailable_mappings": 4,
+    "human_judgment_mappings": 1,
+    "human_review_completed": 0,
+    "ratified": 0
+  },
+  "packs": [
+    {
+      "id": "UGR-5",
+      "label": "AI Risk Management System",
+      "record_path": "ckm-2.0.0-alpha/requirements/UGR-5.yaml",
+      "record_blob": "8b1a14df8fd4d4a8c053399478bea86b6328aae1",
+      "historical": {
+        "statement": {
+          "present": true,
+          "value": "The organization must establish, implement, and maintain a risk management system for AI systems that identifies, analyzes, evaluates, treats, and monitors AI-related risks throughout the AI system lifecycle."
+        },
+        "applicability": {
+          "present": true,
+          "value": "Organizations deploying high-risk AI systems; all organizations with AI systems"
+        },
+        "evidence": {
+          "present": true,
+          "value": "Risk assessment methodology document, completed risk assessments, risk treatment plans, risk monitoring records, risk review meeting minutes"
+        },
+        "guidance": {
+          "present": true,
+          "value": [
+            "Define AI risk assessment methodology",
+            "Conduct risk assessments for all AI systems",
+            "Document risk treatment plans",
+            "Monitor risks continuously",
+            "Review and update assessments regularly"
+          ]
+        },
+        "status": {
+          "present": true,
+          "value": "published"
+        }
+      },
+      "statement_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "applicability_disposition": {
+        "number": 5,
+        "label": "Requires independent human judgment"
+      },
+      "source_occurrences": [
+        {
+          "pointer": "/edges/derives_from/0",
+          "ref": "REF-EUAIA",
+          "issuer": "European Parliament and Council of the European Union",
+          "instrument_kind": "regulation",
+          "historical_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Article 9"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "Article 9(1)-(4)",
+          "supported_source_fact": "High-risk providers must apply a lifecycle risk management process covering foreseeable risk and treatment.",
+          "actor_conditions_exceptions": "Covered high-risk systems; risks reasonably mitigable by design or technical information.",
+          "observation_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=56",
+          "proposed_next_action": "Keep contextual statutory limits; broader organization-wide control remains separate policy relation.",
+          "official_instrument_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/1",
+          "ref": "REF-ISO42001",
+          "issuer": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+          "instrument_kind": "international_standard",
+          "historical_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Clause 6.1"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "source_fact_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "actual_locator_review": null,
+          "supported_source_fact": null,
+          "actor_conditions_exceptions": "No substantive scope or exceptions assessed; source-text evidence unavailable.",
+          "observation_url": null,
+          "proposed_next_action": "Acquire an authorized ISO/IEC 42001:2023 normative copy; inspect the recorded clause and independently assess a specific relation.",
+          "official_instrument_url": "https://www.iso.org/standard/42001",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/2",
+          "ref": "REF-NIST-AIRMF",
+          "issuer": "National Institute of Standards and Technology (NIST)",
+          "instrument_kind": "voluntary_framework",
+          "historical_version": {
+            "present": true,
+            "value": "1.0"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "1.0"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Govern Function"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "GOVERN 1.1-1.5 plus MAP/MEASURE/MANAGE",
+          "supported_source_fact": "Governance establishes risk processes; mapping, evaluation and treatment require the other functions.",
+          "actor_conditions_exceptions": "Voluntary AI RMF; all functions selected based on context.",
+          "observation_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=27",
+          "proposed_next_action": "Refine broad locator and distinguish framework guidance from statutory duty.",
+          "official_instrument_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+          "verification_remains_pending": true
+        }
+      ],
+      "scope_review": "Art9(1)–(4): documented continuous iterative lifecycle process, reasonably foreseeable risk, intended use/misuse and post-market evidence, risk treatment including acceptable residual risk. Scope limited to risks reasonably mitigable through design/development or adequate technical information; Art16(a) provider duty. Article 9(9) integrates existing sector risk management where applicable; Art9(8) considers under-18 and other vulnerable groups where appropriate. NIST January 2023 AI100-1 GOVERN broad organizational policy; MAP contextual identification, MEASURE evaluation, MANAGE prioritization/treatment (not GOVERN alone); voluntary and tailored, not identical EU duty. ISO Clause 6.1 unavailable. Historical all-organization and high-risk deployer text conflates actor scope.",
+      "learning_explanation_en": "The original EU Article 9 requires a risk management process for covered high-risk AI systems, not every organization. NIST AI RMF 1.0 offers voluntary risk-management outcomes. Organization-wide assessment and monitoring frequency are proposed governance choices, not a universal statutory rule.",
+      "learning_explanation_th": "มาตรา 9 ฉบับต้นฉบับกำหนดกระบวนการบริหารความเสี่ยงสำหรับระบบ AI ความเสี่ยงสูงที่เข้าข่าย ไม่ใช่ทุกองค์กร NIST AI RMF 1.0 เป็นกรอบผลลัพธ์โดยสมัครใจ การประเมินทั้งองค์กรและความถี่ติดตามเป็นทางเลือกในการกำกับดูแล ไม่ใช่กฎหมายสากล",
+      "synthetic_example": "Synthetic document classifier can route sensitive files wrongly. Record risk, affected people, treatment and owner; compare false-route rate under representative conditions before/after mock access restrictions. Residual risk acceptance must be explicit rather than inferred from a risk table.",
+      "example_test_plan": "Check each hazard’s evidence, mitigation, test coverage, residual risk and accountable decision; confirm change-triggered review and intended misuse cases; a completed risk register proves process presence only.",
+      "example_executed": false,
+      "human_reviewer_role": "AI risk management specialist + EU AI law",
+      "reviewer_identity": null,
+      "human_review_completed": false,
+      "founder_decision_requested": "Clarify UAGF organization-wide core policy versus applicable EU high-risk provider duty; retain exact historical statement pending separate decision; authorize contextual NIST cross-function locator review and obtain licensed ISO 6.1.",
+      "mutation_authorized": false,
+      "verified_legal_equivalence": false
+    },
+    {
+      "id": "UGR-15",
+      "label": "Human Oversight for High-Risk AI",
+      "record_path": "ckm-2.0.0-alpha/requirements/UGR-15.yaml",
+      "record_blob": "d6f0d549ce9ff2aa4f4db55e3d0264702007ae2e",
+      "historical": {
+        "statement": {
+          "present": true,
+          "value": "High-risk AI systems must be designed and operated in a way that enables effective human oversight, including the ability for humans to intervene, override, or stop the system when necessary."
+        },
+        "applicability": {
+          "present": true,
+          "value": "Organizations deploying high-risk AI systems"
+        },
+        "evidence": {
+          "present": true,
+          "value": "Human oversight design documentation, approval workflow definitions, human review logs, override records"
+        },
+        "guidance": {
+          "present": true,
+          "value": [
+            "Identify decision points requiring human review",
+            "Define approval workflows",
+            "Assign responsible human authorities",
+            "Log all review decisions",
+            "Maintain audit trail"
+          ]
+        },
+        "status": {
+          "present": true,
+          "value": "published"
+        }
+      },
+      "statement_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "applicability_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "source_occurrences": [
+        {
+          "pointer": "/edges/derives_from/0",
+          "ref": "REF-EUAIA",
+          "issuer": "European Parliament and Council of the European Union",
+          "instrument_kind": "regulation",
+          "historical_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Article 14"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "Article 14(1)-(4), especially (4)(d)-(e)",
+          "supported_source_fact": "The article addresses effective human oversight, overriding output and interrupting a high-risk system safely. Not all consequential decisions require universal manual approval.",
+          "actor_conditions_exceptions": "EU high-risk oversight; provider design versus deployer assignment; risk-proportionate and special biometric cases.",
+          "observation_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=61",
+          "proposed_next_action": "Refine locator and check the distinction between provider design and deployer oversight; separate UAGF evidence examples.",
+          "official_instrument_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/1",
+          "ref": "REF-ISO42001",
+          "issuer": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+          "instrument_kind": "international_standard",
+          "historical_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Clause 8"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "source_fact_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "actual_locator_review": null,
+          "supported_source_fact": null,
+          "actor_conditions_exceptions": "No substantive scope or exceptions assessed; source-text evidence unavailable.",
+          "observation_url": null,
+          "proposed_next_action": "Acquire an authorized ISO/IEC 42001:2023 normative copy; inspect the recorded clause and independently assess a specific relation.",
+          "official_instrument_url": "https://www.iso.org/standard/42001",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/2",
+          "ref": "REF-OECD-AIP",
+          "issuer": "Organisation for Economic Co-operation and Development (OECD) Council",
+          "instrument_kind": "recommendation",
+          "historical_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_locator": {
+            "present": false
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "2019 §1.2(b)",
+          "supported_source_fact": "Human determination safeguards should be context-appropriate.",
+          "actor_conditions_exceptions": "OECD AI actors, respective roles and context; recommendation.",
+          "observation_url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "proposed_next_action": "Do not infer EU high-risk duty or generic stop control; use voluntary principle scope.",
+          "official_instrument_url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "verification_remains_pending": true
+        }
+      ],
+      "scope_review": "Article 14(1)–(4) provider design, risk/autonomy/context proportionality, understanding limitations and automation bias, interpreting outputs, ability to disregard/override/reverse and safely interrupt; Article 26(2) separately deployer assignment and support [OJ p68](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=68). Art14(5), Annex III 1(a) biometric identification two-person confirmation, with specific proportionality exception for law enforcement, migration, border control or asylum under applicable law. OECD C/MIN(2019)3/FINAL §1.2(b) voluntary context safeguards, not mandatory stop or universal manual approval. ISO Clause 8 wording not inspected. Historical intent's blanket prevention of full automation is broader than the specific sources.",
+      "learning_explanation_en": "For a covered high-risk system, review provider design for effective human oversight and deployer assignment of competent, trained and empowered people. Intervention, override and safe stop are risk- and context-dependent; this does not mean that every consequential decision universally requires prior human approval.",
+      "learning_explanation_th": "สำหรับระบบ AI ความเสี่ยงสูงที่เข้าข่าย ให้แยกการออกแบบเพื่อการกำกับโดยมนุษย์ของผู้ให้บริการออกจากการแต่งตั้งผู้กำกับที่มีความสามารถ ผ่านการฝึกอบรม และมีอำนาจของผู้ใช้งาน การแทรกแซง ยกเลิกผล และหยุดอย่างปลอดภัยขึ้นอยู่กับความเสี่ยงและบริบท ไม่ใช่ข้อบังคับสากลว่าทุกการตัดสินใจสำคัญต้องได้รับอนุมัติล่วงหน้าจากมนุษย์",
+      "synthetic_example": "Synthetic benefits-screening system, with reviewer authorized to reject a recommendation; present an ambiguous case, force escalation, observe whether output can be overridden before final decision and record intervention time, action, and safe state. Approval forms alone do not prove effective intervention.",
+      "example_test_plan": "Inspect role/competence records; run predeclared adverse output and no-response scenarios; verify omission, override and escalation fail safe; retain before/after output, timestamps, version and limitations; no actual results supplied.",
+      "example_executed": false,
+      "human_reviewer_role": "EU AI law + human factors and oversight engineer",
+      "reviewer_identity": null,
+      "human_review_completed": false,
+      "founder_decision_requested": "Retain historical text; approve only independent review of scoped provider/deployer interpretation and candidate OECD missing locator §1.2(b) (separate COR row), seek licensed Clause 8. Decide separately whether UAGF requires broader manual approval beyond legal duties.",
+      "mutation_authorized": false,
+      "verified_legal_equivalence": false
+    },
+    {
+      "id": "UGR-25",
+      "label": "AI System Disclosure",
+      "record_path": "ckm-2.0.0-alpha/requirements/UGR-25.yaml",
+      "record_blob": "d39dd2cef728e5310e38fe9cbc12829a79a65634",
+      "historical": {
+        "statement": {
+          "present": true,
+          "value": "Users must be informed when they are interacting with an AI system, including the nature and purpose of the system, in a clear and understandable manner."
+        },
+        "applicability": {
+          "present": true,
+          "value": "All organizations with user-facing AI systems"
+        },
+        "evidence": {
+          "present": true,
+          "value": "Disclosure mechanism implementation records, user awareness verification, disclosure policy documents"
+        },
+        "guidance": {
+          "present": true,
+          "value": [
+            "Identify all user-facing AI systems",
+            "Design disclosure mechanisms",
+            "Implement disclosures",
+            "Verify user awareness",
+            "Monitor compliance"
+          ]
+        },
+        "status": {
+          "present": true,
+          "value": "published"
+        }
+      },
+      "statement_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "applicability_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "source_occurrences": [
+        {
+          "pointer": "/edges/derives_from/0",
+          "ref": "REF-EUAIA",
+          "issuer": "European Parliament and Council of the European Union",
+          "instrument_kind": "regulation",
+          "historical_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Article 50"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "Article 50(1)",
+          "supported_source_fact": "Directly interacting AI must inform natural persons, subject to obviousness and specified crime-related exception.",
+          "actor_conditions_exceptions": "Provider of AI intended to interact with natural persons, with express exceptions.",
+          "observation_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=82",
+          "proposed_next_action": "Narrow direct-interaction requirement; distinguish general system-purpose transparency guidance from statutory wording.",
+          "official_instrument_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/1",
+          "ref": "REF-OECD-AIP",
+          "issuer": "Organisation for Economic Co-operation and Development (OECD) Council",
+          "instrument_kind": "recommendation",
+          "historical_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_locator": {
+            "present": false
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "2019 §1.3",
+          "supported_source_fact": "Responsible disclosure and information on interactions with AI are recommended, context-sensitive.",
+          "actor_conditions_exceptions": "OECD AI actors and stakeholders; recommendation.",
+          "observation_url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "proposed_next_action": "Distinguish transparency principle from specific jurisdictional notice obligations.",
+          "official_instrument_url": "https://one.oecd.org/document/C/MIN%282019%293/FINAL/en/pdf#page=4",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/2",
+          "ref": "REF-UNESCO-RECOMMENDATION-ON",
+          "issuer": "UNESCO General Conference",
+          "instrument_kind": "recommendation",
+          "historical_version": {
+            "present": true,
+            "value": "unversioned"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "unversioned"
+          },
+          "historical_locator": {
+            "present": false
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 5,
+            "label": "Requires independent human judgment"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "adoption 2021-11-23; paragraph 38",
+          "supported_source_fact": "Official adoption is 23 November 2021; paragraph 38 addresses user disclosure of AI-assisted products/services, timely and context-sensitive.",
+          "actor_conditions_exceptions": "UNESCO recommendation for AI actors and Member States; policy guidance.",
+          "observation_url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+          "proposed_next_action": "Decide edition encoding institutionally; propose paired source/edge version plus exact paragraph separately. Not binding law.",
+          "official_instrument_url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+          "verification_remains_pending": true
+        }
+      ],
+      "scope_review": "Art50(1) direct interaction with natural persons, obviousness to a reasonably informed/observant/circumspect person in context; legally authorized detect/prevent/investigate/prosecute crime exception subject to third-party rights safeguards, except systems available for public crime reporting. Art50(5) first interaction/exposure and accessibility; separate synthetic content/provider marking and deployer disclosure in Art50(2)–(4). OECD 2019 §1.3 contextual responsible disclosure and awareness of AI interaction. UNESCO recommendation 23 Nov 2021 ¶38 contextual timely disclosure of AI-assisted products/services and balancing privacy/safety/security; historical edition unversioned, candidate version/locator requires separate COR042–044 decision. Commission OJ C/2026/6005 § on interaction notice and §7 nonbinding candidate guidance only [p12](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AC_202606005#page=12).",
+      "learning_explanation_en": "For AI intended to interact directly with natural persons, Article 50(1) places a disclosure design obligation on covered providers, subject to obviousness and specified crime-related exceptions. Article 50(5) sets timely clear, distinguishable and accessible presentation. A general explanation of purpose is good governance guidance but not automatically a statutory disclosure detail for every user-facing AI.",
+      "learning_explanation_th": "สำหรับ AI ที่ตั้งใจโต้ตอบโดยตรงกับบุคคลธรรมดา มาตรา 50(1) กำหนดหน้าที่ด้านการออกแบบเพื่อแจ้งให้ทราบแก่ผู้ให้บริการที่เข้าข่าย มีข้อยกเว้นเมื่อบริบททำให้เห็นชัดและกรณีเกี่ยวกับอาชญากรรมที่กฎหมายอนุญาต มาตรา 50(5) กำหนดให้แจ้งอย่างชัดเจน แยกแยะได้ ทันเวลา และเข้าถึงได้ การอธิบายวัตถุประสงค์โดยทั่วไปเป็นแนวกำกับดูแลที่ดี แต่ไม่ใช่รายละเอียดที่กฎหมายกำหนดอัตโนมัติสำหรับทุกระบบที่ผู้ใช้พบ",
+      "synthetic_example": "Synthetic support chat shows ‘You are chatting with AI’ before the first message, with a plain explanation of purpose and human escalation. Test first-use, screen reader, small screen, language switching and whether the user identifies AI interaction; do not claim actual compliance.",
+      "example_test_plan": "Capture first-interaction state without relying on hidden help text; check visual and screen-reader distinction, user comprehension tasks, known context/exception review and policy-version traceability.",
+      "example_executed": false,
+      "human_reviewer_role": "EU AI law + accessibility/UX research reviewer",
+      "reviewer_identity": null,
+      "human_review_completed": false,
+      "founder_decision_requested": "Keep source edition uncertainty and all mappings pending; separately assess OECD §1.3 candidate locator and UNESCO paired version/locator proposals COR042–044, distinguish Art50 provider role from broad UAGF user notice.",
+      "mutation_authorized": false,
+      "verified_legal_equivalence": false
+    },
+    {
+      "id": "UGR-50",
+      "label": "AI System Security",
+      "record_path": "ckm-2.0.0-alpha/requirements/UGR-50.yaml",
+      "record_blob": "d1eb2426b45a5e4926a659bc92ebf45481cc31ee",
+      "historical": {
+        "statement": {
+          "present": true,
+          "value": "AI systems must be protected against unauthorized access, manipulation, and misuse through appropriate security controls, including access control, encryption, and monitoring."
+        },
+        "applicability": {
+          "present": true,
+          "value": "All organizations with AI systems"
+        },
+        "evidence": {
+          "present": true,
+          "value": "Security control implementation records, security assessment results, incident response records, monitoring logs"
+        },
+        "guidance": {
+          "present": true,
+          "value": [
+            "Conduct security risk assessments",
+            "Implement security controls",
+            "Monitor security events",
+            "Test security regularly",
+            "Respond to incidents"
+          ]
+        },
+        "status": {
+          "present": true,
+          "value": "published"
+        }
+      },
+      "statement_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "applicability_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "source_occurrences": [
+        {
+          "pointer": "/edges/derives_from/0",
+          "ref": "REF-EUAIA",
+          "issuer": "European Parliament and Council of the European Union",
+          "instrument_kind": "regulation",
+          "historical_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2024"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Article 15"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "Article 15(1),(4)-(5)",
+          "supported_source_fact": "Appropriate cybersecurity/resilience controls are risk-related, including AI-specific threats.",
+          "actor_conditions_exceptions": "High-risk systems; appropriate and risk-proportionate controls.",
+          "observation_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng/pdf#page=61",
+          "proposed_next_action": "Do not equate every test/control named in UGR with statutory encryption/access-control specification.",
+          "official_instrument_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/1",
+          "ref": "REF-ISO42001",
+          "issuer": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+          "instrument_kind": "international_standard",
+          "historical_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Annex A (Security)"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "source_fact_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "actual_locator_review": null,
+          "supported_source_fact": null,
+          "actor_conditions_exceptions": "No substantive scope or exceptions assessed; source-text evidence unavailable.",
+          "observation_url": null,
+          "proposed_next_action": "Acquire an authorized ISO/IEC 42001:2023 normative copy; inspect the recorded clause and independently assess a specific relation.",
+          "official_instrument_url": "https://www.iso.org/standard/42001",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/2",
+          "ref": "REF-NIST-AIRMF",
+          "issuer": "National Institute of Standards and Technology (NIST)",
+          "instrument_kind": "voluntary_framework",
+          "historical_version": {
+            "present": true,
+            "value": "1.0"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "1.0"
+          },
+          "historical_locator": {
+            "present": false
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "MEASURE 2.7; MANAGE 1.3 separately",
+          "supported_source_fact": "Security/resilience evaluation and risk treatment are related outcome areas.",
+          "actor_conditions_exceptions": "Voluntary and risk-based controls.",
+          "observation_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf#page=35",
+          "proposed_next_action": "Review particular access, encryption and monitoring controls as implementation choices.",
+          "official_instrument_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+          "verification_remains_pending": true
+        }
+      ],
+      "scope_review": "Art15(1),(4),(5) covered high-risk system design maintained through lifecycle, resilience under errors/faults, risk-appropriate protection against unauthorized manipulation, where appropriate AI-specific poisoning/evasion/confidentiality threats. Art16(a) provider duty; context includes separate relevant sector/other cybersecurity law assessed independently. NIST AI RMF MEASURE2.7 evaluates and records security/resilience; MANAGE1.3 prioritizes actions to treat risks (not specific encryption schedule). ISO Annex A (Security) is broad, normative text unavailable; do not infer clause existence or content. UGR52 distinct FD04 untouched.",
+      "learning_explanation_en": "Covered high-risk AI systems under original EU Article 15 need appropriate cybersecurity and resilience throughout lifecycle. Access control, encryption, monitoring and test cadence are context-dependent controls chosen against assessed threats; there is no universal Article 15 technology checklist.",
+      "learning_explanation_th": "ระบบ AI ความเสี่ยงสูงที่เข้าข่ายตามมาตรา 15 ฉบับต้นฉบับต้องมีความมั่นคงปลอดภัยไซเบอร์และความทนทานที่เหมาะสมตลอดวงจรชีวิต การควบคุมสิทธิ์ การเข้ารหัส การเฝ้าระวัง และความถี่การทดสอบเป็นมาตรการตามบริบทและภัยคุกคามที่ประเมิน ไม่ใช่รายการเทคโนโลยีบังคับสากลตามมาตรา 15",
+      "synthetic_example": "Synthetic internal classifier has a mock unauthenticated request and changed model artifact. Observe whether authorization denies the request, checksum mismatch is detected, and alert reaches an accountable operator; preserve no real credentials or attacks. Encryption presence is not proof of confidentiality or control effectiveness.",
+      "example_test_plan": "Define threat model and intended boundaries; verify representative authorization failures, integrity tampering in a sandbox, alerts and incident response chain, expected false positives and residual risk; note out-of-scope threats.",
+      "example_executed": false,
+      "human_reviewer_role": "AI security engineer + EU AI law",
+      "reviewer_identity": null,
+      "human_review_completed": false,
+      "founder_decision_requested": "Review documented controls as UAGF choices, not universally mandatory technology; assess missing NIST locator MEASURE2.7 plus MANAGE1.3 separately; procure licensed ISO via approved route only and resolve exact Annex A locator; FD04 unchanged.",
+      "mutation_authorized": false,
+      "verified_legal_equivalence": false
+    },
+    {
+      "id": "UGR-61",
+      "label": "Data Subject Rights",
+      "record_path": "ckm-2.0.0-alpha/requirements/UGR-61.yaml",
+      "record_blob": "dc5eb6f52c62718561ce61e180deb755a481196a",
+      "historical": {
+        "statement": {
+          "present": true,
+          "value": "The organization must support data subject rights in AI systems, including the right to access, correct, delete, restrict processing, object, and data portability, with documented procedures and response timelines."
+        },
+        "applicability": {
+          "present": true,
+          "value": "Organizations processing personal data through AI systems"
+        },
+        "evidence": {
+          "present": true,
+          "value": "Rights request procedures, request response records, response time monitoring, training records"
+        },
+        "guidance": {
+          "present": true,
+          "value": [
+            "Map data subject rights to AI systems",
+            "Define response procedures",
+            "Implement request mechanisms",
+            "Train staff",
+            "Monitor response times"
+          ]
+        },
+        "status": {
+          "present": true,
+          "value": "published"
+        }
+      },
+      "statement_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "applicability_disposition": {
+        "number": 2,
+        "label": "Partial support"
+      },
+      "source_occurrences": [
+        {
+          "pointer": "/edges/derives_from/0",
+          "ref": "REF-TH-PDPA",
+          "issuer": "Kingdom of Thailand (2019 Royal Gazette; DIT is the hosting authority)",
+          "instrument_kind": "legislation",
+          "historical_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2019"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Sections 30-36"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 2,
+            "label": "Partial support"
+          },
+          "source_fact_disposition": {
+            "number": 1,
+            "label": "Evidence-supported within stated scope"
+          },
+          "actual_locator_review": "Sections 30-36",
+          "supported_source_fact": "These provisions include access, portability, objection, erasure, restriction and correction-related rights, subject to statutory details.",
+          "actor_conditions_exceptions": "Data subjects within the PDPA's applicable territorial and statutory scope; data controllers; each right has conditions and exceptions. No nationality limitation is inferred.",
+          "observation_url": "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=17",
+          "proposed_next_action": "Map right-by-right and applicable exceptions/time periods rather than general unconditional access.",
+          "official_instrument_url": "https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf",
+          "verification_remains_pending": true
+        },
+        {
+          "pointer": "/edges/derives_from/1",
+          "ref": "REF-ISO42001",
+          "issuer": "International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC)",
+          "instrument_kind": "international_standard",
+          "historical_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_reference_version": {
+            "present": true,
+            "value": "2023"
+          },
+          "historical_locator": {
+            "present": true,
+            "value": "Annex A (Privacy)"
+          },
+          "historical_edge_verification": "pending",
+          "mapping_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "source_fact_disposition": {
+            "number": 4,
+            "label": "Evidence unavailable"
+          },
+          "actual_locator_review": null,
+          "supported_source_fact": null,
+          "actor_conditions_exceptions": "No substantive scope or exceptions assessed; source-text evidence unavailable.",
+          "observation_url": null,
+          "proposed_next_action": "Acquire an authorized ISO/IEC 42001:2023 normative copy; inspect the recorded clause and independently assess a specific relation.",
+          "official_instrument_url": "https://www.iso.org/standard/42001",
+          "verification_remains_pending": true
+        }
+      ],
+      "scope_review": "Official Gazette vol136 part69a 27 May 2019 [DIT hosted PDF pp17–20](https://www.dit.go.th/media/csfpmuih/20260910153851_8894.pdf#page=17), printed pp68–71. §30 access/copy/origin where no consent, refusal limited under statutory conditions incl harm to others' rights; non-refusable requests promptly within 30 days, subject to Committee rule/extension. §31 portability limited machine-readable automated data, consent or §24(3)/other prescribed grounds, technical feasibility, legal/public-interest conditions and protection of others. §32 objection grounds and exceptions differ; direct marketing treated separately. §33 erasure/destruction/anonymization triggered by no longer needed, withdrawn consent without another basis, specified objections or unlawfulness; exemptions include expression, specified research/public health, legal claims and legal duties. §34 restriction in defined circumstances such as accuracy verification, request in lieu of deletion, legal claims or objection assessment. §§35–36 controller data accuracy/currentness/completeness and correction request handling/refusal records. Thai §4 exclusions and §5 territorial scope matter; check current subordinate rules/sector law; §30 deadline cannot be generalized to other rights. ISO Annex A (Privacy) exact wording unresolved.",
+      "learning_explanation_en": "The original Thai PDPA provides separate data-subject rights with different triggers, exceptions, actors and deadlines. The data controller generally responds; AI use does not create an unconditional right to delete all model data, automatic portability or one universal deadline. Assess each request in its actual legal context. Applicability depends on territorial and statutory scope, not nationality alone.",
+      "learning_explanation_th": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลของไทยฉบับต้นฉบับกำหนดสิทธิแต่ละประเภทโดยมีเงื่อนไข ข้อยกเว้น ผู้มีหน้าที่และระยะเวลาต่างกัน โดยทั่วไปผู้ควบคุมข้อมูลเป็นผู้ตอบสนอง การใช้ AI ไม่ได้ทำให้เกิดสิทธิลบข้อมูลทั้งหมดในโมเดลโดยไม่มีเงื่อนไข สิทธิขอโอนข้อมูลโดยอัตโนมัติ หรือระยะเวลาตอบสากล ต้องพิจารณาคำขอแต่ละประเภทตามบริบทกฎหมายจริง การใช้บังคับขึ้นกับขอบเขตทางกฎหมายและอาณาเขต ไม่ใช่สัญชาติเพียงอย่างเดียว",
+      "synthetic_example": "Synthetic person requests access and correction to a fake profile. Confirm identity safely, classify requests separately, invoke an access-reply timer only for the applicable hypothetical §30 rule, document any lawful refusal and check whether corrected values reach affected stores. An erasure request is not automatically proof of model unlearning.",
+      "example_test_plan": "Use fake accounts/records for requests covering each right and exceptions; measure completion per right, record lawful basis/reason, data coverage and limitation, verify downstream use after correction/restriction; never expose another person's data. No actual subjects.",
+      "example_executed": false,
+      "human_reviewer_role": "Thai PDPA lawyer + privacy/data subject rights engineer",
+      "reviewer_identity": null,
+      "human_review_completed": false,
+      "founder_decision_requested": "Review each right with Thai data protection counsel and responsible controller, confirm current subordinate rules and deadlines; clarify ISO Annex A exact locator in licensed copy; preserve historical broad text pending individual decision.",
+      "mutation_authorized": false,
+      "verified_legal_equivalence": false
+    }
+  ]
+}
