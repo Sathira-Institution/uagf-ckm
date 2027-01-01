@@ -1,132 +1,77 @@
-# Universal AI Governance Framework (UAGF)
+# UAGF — Universal AI Governance Knowledge Infrastructure
 
-**Connecting AI governance standards, regulations, and policies through a common knowledge model.**
+**Understand AI governance topics, trace their origins, and review evidence.**
+**เข้าใจหัวข้อกำกับดูแล AI ย้อนดูที่มา และทบทวนหลักฐาน**
+
+An open, evidence-based, vendor-neutral public-good initiative by [Sathira Institution](https://sathira.institute).
+
+**Start here / เริ่มที่นี่:** [Quickstart Card (ไทย · English)](docs/QUICKSTART.md) · [Project website](https://uagf.sathira.institute/)
 
 [![Status: Alpha](https://img.shields.io/badge/Status-2.0.0--alpha-orange)](#project-status)
 [![Knowledge license: CC BY 4.0](https://img.shields.io/badge/Knowledge-CC%20BY%204.0-blue.svg)](./LICENSE)
 
-An open public-good initiative by [Sathira Institution](https://sathira.institute).
+> **Alpha · Institutional release BLOCKED.** The public interactive Explorer is temporarily paused for accuracy review. See the [notice](https://explorer.sathira.institute/) or [Pages mirror](https://uagf.sathira.institute/explorer/). Historical records and local technical checks remain available. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
+>
+> **Alpha · ยังไม่เปิดเผยแพร่ระดับสถาบัน** Explorer แบบโต้ตอบพักชั่วคราวเพื่อตรวจความถูกต้อง แต่ยังเปิดดูระเบียนเดิมและตรวจทางเทคนิคในเครื่องได้
 
-**[Explorer temporarily paused for accuracy review · พักใช้งานเพื่อตรวจความถูกต้อง](https://explorer.sathira.institute/)** · [Pages notice](https://uagf.sathira.institute/explorer/)
+## 1. What is UAGF? / UAGF คืออะไร?
 
-The public interactive Alpha is temporarily paused. You can still inspect the historical Alpha records on GitHub without installation. All 90 source mappings remain pending and do not establish verified legal duties. Institutional release remains BLOCKED. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
+UAGF is an open knowledge infrastructure for organizing AI governance topics, recorded sources and evidence needs in one traceable format (CKM). It helps reviewers find context; it does not replace laws or standards.
 
-[Read the UGR-15 source record](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) · [Validate the snapshot](#2-validate-the-alpha-snapshot) · [Read the operator guide](./docs/GUIDE.md)
+UAGF เป็นโครงสร้างพื้นฐานองค์ความรู้แบบเปิด ช่วยจัดหัวข้อกำกับดูแล AI ที่มา และหลักฐานที่ควรพิจารณาไว้ในรูปแบบที่ตรวจย้อนกลับได้ (CKM) ไม่ได้ใช้แทนกฎหมายหรือมาตรฐานต้นฉบับ
 
-## What is UAGF?
+## 2. What problem does it solve? / แก้ปัญหาอะไร?
 
-UAGF helps people and software compare AI governance requirements across sources that use different terms, structures, and scopes. It organizes each requirement in a **Canonical Knowledge Model (CKM)** so you can trace its sources, see where it applies, and identify evidence to review.
+Related governance questions often occur across different documents, but their roles, scope and requirements may differ. Instead of losing context or copying evidence repeatedly, record its identity and version once, then relate it to each relevant review question.
 
-The original standards, regulations, and policies retain their authority. UAGF does not create a new standard or provide legal advice.
+ข้อพิจารณาด้านการกำกับดูแลอาจปรากฏในหลายเอกสาร แต่บทบาท ขอบเขต และเงื่อนไขต่างกันได้ การบันทึกหลักฐานพร้อมระบุรุ่นและที่มาช่วยให้ทบทวนซ้ำโดยไม่ต้องคัดลอกหลักฐานทุกครั้ง
 
-### Example: Human oversight
+**Example (fictional):** An organization has a review log recording who examined an AI action, when, the decision and the result. A reviewer considering the EU AI Act, ISO/IEC 42001 and Thailand's PDPA may refer to that log where relevant. For each question, independently check applicability, relevance, sufficiency, currency and permission; obtain additional evidence as needed. This is not a mapping to particular clauses or a claim that one log satisfies all three.
 
-When should a human be able to intervene in a high-risk AI system? Open [UGR-15 — Human Oversight for High-Risk AI](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) and look at three fields.
+**ตัวอย่างสมมติ:** องค์กรมีบันทึกว่าใครทบทวนการกระทำของ AI เมื่อใด ตัดสินใจอย่างไร และเกิดผลอะไร ผู้ทบทวนที่พิจารณา EU AI Act, ISO/IEC 42001 และ PDPA ของไทยอาจใช้บันทึกเดิมประกอบคำถามที่เกี่ยวข้องได้ แต่ต้องประเมินขอบเขต ความเกี่ยวข้อง ความเพียงพอ ความเป็นปัจจุบัน และสิทธิ์ใช้ข้อมูลแยกแต่ละกรณี พร้อมหาหลักฐานเพิ่มเมื่อจำเป็น ไม่ได้อ้างว่าบันทึกเดียวตอบครบทั้งสามฉบับ
 
-| Field | What you can learn |
-|---|---|
-| `statement` | What people should be able to do, including overriding or stopping the system |
-| `expected_evidence` | What to review, such as approval workflows, human review logs, and override records |
-| `edges.derives_from` | Which sources the record cites and whether each mapping has been verified |
+## 3. How do I start? / เริ่มใช้งานอย่างไร?
 
-UGR-15 lists Article 14 of the EU AI Act as a reference. The mapping is marked **pending**. The citation gives reviewers a place to start. It does not establish that a system meets the article's requirements.
-
-## How it works
-
-**One model. Many views.**
-
-```mermaid
-flowchart TD
-    A["Standards, regulations and policies"] --> B["Canonical Knowledge Model"]
-    B --> C["Validate the model"]
-    C --> D["Human-readable documents"]
-    C --> E["JSON and JSON-LD"]
-    C --> F["AI context"]
-```
-
-Use JSON or JSON-LD to build tools such as governance knowledge graphs and source mapping applications. A compact AI context can omit details such as expected evidence. The accompanying loss manifest lists omissions for review.
-
-## Getting started
-
-### 1. Explore on GitHub
-
-Browse the **2.0.0-alpha snapshot** without installing anything.
-
-| Resource | What it contains |
-|---|---|
-| [33 governance requirements](./ckm-2.0.0-alpha/requirements/) | Statements, intent, applicability, and expected evidence |
-| [11 governance domains](./ckm-2.0.0-alpha/domains/) | Topics such as human oversight, privacy, and safety |
-| [7 external references](./ckm-2.0.0-alpha/references/) | Source records for instruments such as ISO/IEC 42001, NIST AI RMF, and Thailand's PDPA |
-| [6 controlled vocabularies](./ckm-2.0.0-alpha/cv/) | Shared terms for priority, risk, lifecycle stages, and other fields |
-
-### 2. Validate the Alpha snapshot
-
-Use Git, **Python 3.12** with `venv`, and a Bash shell. Other Python versions are unverified.
-
-```bash
-git clone https://github.com/Sathira-Institution/uagf-ckm.git
-cd uagf-ckm
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python validate_ckm.py ckm-2.0.0-alpha \
-  --require-ledger governance/UFD_Decisions_Ledger.yaml
-```
-
-For this snapshot, the final line should read
-
-```text
-RESULT: PASS | objects: 57 | errors: 0
-```
-
-This checks the snapshot against the validator's rules and the supplied decision ledger. External source verification is a separate review.
-
-### 3. Render one requirement
-
-In the same shell, generate a short AI context for UGR-15 in a temporary directory. Compare it with the loss manifest to see what the renderer omitted.
-
-```bash
-out_dir="$(mktemp -d)"
-python render_ckm.py --ckm ckm-2.0.0-alpha --ckm-release 2.0.0-alpha \
-  --profile registry-ai-context --scope object:UGR-15 \
-  --out "$out_dir/UGR-15.txt"
-cat "$out_dir/UGR-15.txt"
-printf '\n'
-cat "$out_dir/UGR-15.txt.loss-manifest.json"
-```
-
-The output displays `UGR-015`, the zero-padded form of `UGR-15`. Both identify the same requirement.
-
-### 4. What the runner checks
-
-The [end-to-end runner](./tests/run_e2e.py) checks a different view. It overlays `ckm-staging/` on the Alpha snapshot, reads a migration report, and compares three rendered profiles with committed baselines.
-
-Its five summary gates cover validation, the ingested requirement count, invariants, undeclared rendering differences, and reported manual authoring events. A pass does not establish full G1–G11 coverage or verify release file hashes.
-
-For reproducible checks, follow the [isolated verification guide](./docs/GUIDE.md#alpha-verification-without-make) and [replay migration separately](./docs/GUIDE.md#replay-migration-separately-diagnostic).
+- **No installation / ไม่ต้องติดตั้ง:** open the [fictional zero-install example](docs/examples/zero-install-example.md) or follow the [Thai/English Quickstart Card](docs/QUICKSTART.md) to read a sample and its limitations directly on GitHub.
+- **Local technical check / ตรวจในเครื่อง:** the card gives the tested Make commands and manual fallback on the reviewed main revision. Dependencies are required. / มีคำสั่ง Make และวิธีรันด้วยตนเองที่ทดสอบแล้ว ต้องติดตั้ง dependencies ก่อน
+- **Feedback / แจ้งข้อสังเกต:** [report an issue](https://github.com/Sathira-Institution/uagf-ckm/issues) with the topic ID, source edition and locator if relevant. Do not include personal, confidential or security-sensitive data.
 
 ## Project status
 
-**Alpha — historical records available for inspection and technical review; public interactive Explorer paused.** Institutional release remains BLOCKED.
+**Historical ≠ source verified.** Alpha contains 57 objects (33 requirements, 11 domains, 7 source records, 6 controlled vocabularies). All 90 source mappings are pending. A historical lifecycle value such as `status: published` does not mean its source mapping is verified. A technical PASS neither validates legal applicability nor authorizes release.
 
-- All 90 source mappings in the Alpha snapshot are pending verification.
-- The committed view passes its scoped checks. A fresh migration still produces undeclared JSON-LD differences. See [reconciliation and authority checks](./docs/reconciliation-and-authority-gate.md).
-- The [Alpha manifest](./ckm-2.0.0-alpha/release_manifest.json) records “Universal AI Governance Knowledge Infrastructure” as the canonical name. See the [decision ledger](./governance/UFD_Decisions_Ledger.yaml) and [release notes](./RELEASE.md) for governance decisions and release limits.
+**ข้อมูลเดิม ≠ การยืนยันแหล่งอ้างอิง** Alpha มี 57 ระเบียน การเชื่อมโยงแหล่งอ้างอิงทั้ง 90 รายการยังรอตรวจสอบ สถานะระเบียน `status: published` ไม่ใช่ผลยืนยันแหล่งอ้างอิง ผลผ่านทางเทคนิคไม่ได้รับรองหน้าที่ตามกฎหมายหรืออนุมัติการเผยแพร่
+
+- [Review-only accuracy register](docs/reviews/accuracy-gate-2026-12-30.md) and [five Golden Example review packs](docs/reviews/golden-examples-review.md): documented review, not independent human verification.
+- [Reconciliation and authority checks](docs/reconciliation-and-authority-gate.md): committed view passes scoped checks; fresh migration remains blocked.
+- [Authority & Semantic Contract](docs/authority-contract.md) · [Decision ledger](governance/UFD_Decisions_Ledger.yaml) · [Release notes](RELEASE.md) · [Alpha manifest](ckm-2.0.0-alpha/release_manifest.json): decisions apply only within their expressly recorded scope.
 
 > UAGF provides verification infrastructure. Verification is not compliance certification. Organizational applicability and legal compliance remain the responsibility of the user and their qualified advisors.
 
-Read the [UAGF Authority & Semantic Contract](./docs/authority-contract.md) for the scope of verification.
+## Getting started
+
+Operator navigation (for existing links and reproducibility):
+
+### 1. Explore on GitHub
+
+[Historical requirements](./ckm-2.0.0-alpha/requirements/) · [Domains](./ckm-2.0.0-alpha/domains/) · [Source records](./ckm-2.0.0-alpha/references/) · [Controlled vocabularies](./ckm-2.0.0-alpha/cv/)
+
+### 2. Validate the Alpha snapshot
+
+[Manual commands and expected result](docs/GUIDE.md#newcomer-standalone-alpha-verification).
+
+### 3. Render one requirement
+
+[Historical rendering commands and loss manifest](docs/GUIDE.md#newcomer-historical-render).
+
+### 4. What the runner checks
+
+[Implemented scope and limitations](docs/GUIDE.md#what-the-end-to-end-runner-checks).
 
 ## Contributing
 
-We welcome corrections, technical reviews, and feedback. For a proposed mapping correction, include the requirement ID, source edition, exact section, and the part of the requirement it supports.
-
-[Report an issue](https://github.com/Sathira-Institution/uagf-ckm/issues) · [Contribution guidelines](./CONTRIBUTING.md) · [Report a security concern privately](./SECURITY.md)
+[Contribution guidelines](./CONTRIBUTING.md) · [Private security disclosure](./SECURITY.md)
 
 ## License
 
 UAGF knowledge content is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [repository license](./LICENSE). Third-party materials remain subject to their respective licenses and rights.
-
----
-
-*Making AI governance knowledge accessible, interoperable, and reusable for everyone.*

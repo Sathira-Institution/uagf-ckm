@@ -252,3 +252,55 @@ Institutional publication still needs explicit scoped Founder ledger approval,
 a complete dataset established through the authorized release process, and the
 remaining institutional release controls. Technical preparation supplies none
 of those decisions.
+
+
+---
+
+## Newcomer standalone Alpha verification
+
+Use Git, Python 3.12 with venv, Bash/POSIX tools and network access for package installation. This sequence pins the reviewed current layout; it also works independently of the integrated Make shortcuts. Other Python versions and native Windows shells are unverified.
+
+```bash
+git clone https://github.com/Sathira-Institution/uagf-ckm.git
+cd uagf-ckm
+git checkout 130747c637b2166a197c08c0ee74247ce0884f8d
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python validate_ckm.py ckm-2.0.0-alpha \
+  --require-ledger governance/UFD_Decisions_Ledger.yaml
+```
+
+Expected final line for these inputs:
+
+```text
+RESULT: PASS | objects: 57 | errors: 0
+```
+
+Checks defined technical rules on the supplied snapshot and ledger, not external source accuracy or legal compliance. See the [isolated verification guide](#alpha-verification-without-make).
+
+## Newcomer historical render
+
+In the same environment, write the historical AI context and omission report to a fresh temporary directory, not committed outputs.
+
+```bash
+out_dir="$(mktemp -d)"
+python render_ckm.py --ckm ckm-2.0.0-alpha --ckm-release 2.0.0-alpha \
+  --profile registry-ai-context --scope object:UGR-15 \
+  --out "$out_dir/UGR-15.txt"
+printf 'Files: %s\n' "$out_dir"
+cat "$out_dir/UGR-15.txt"
+cat "$out_dir/UGR-15.txt.loss-manifest.json"
+```
+
+Inspect both files. The output uses `UGR-015`, the zero-padded form of the same recorded ID. “Force: Normative” and “Obligation” are historical record labels, not confirmation of applicable law. The printed source-of-truth URI is a recorded identifier, not a tested public page. The loss manifest lists what the compact view omits.
+
+ข้อความที่ได้เป็นข้อมูลเดิม รายงานสิ่งที่ไม่ได้แสดง (loss manifest) ระบุข้อจำกัดของมุมมองย่อ ไม่ยืนยันหน้าที่ตามกฎหมายหรือความเพียงพอของหลักฐาน
+
+## What the end-to-end runner checks
+
+The [end-to-end runner](../tests/run_e2e.py) checks a different view. It overlays `ckm-staging/` on the Alpha snapshot, reads a migration report, and compares three rendered profiles with committed baselines.
+
+Its five summary gates cover validation, the ingested requirement count, invariants, undeclared rendering differences, and reported manual authoring events. A pass does not establish full G1–G11 coverage or verify release file hashes.
+
+For reproducible checks, follow the [isolated verification guide](#alpha-verification-without-make) and [replay migration separately](#replay-migration-separately-diagnostic).
