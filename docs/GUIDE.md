@@ -23,10 +23,20 @@ institutional release (but not the technical pipeline):
 
 Verified runtime: **Python 3.12** (3.12.14 on the verification host). Other Python
 versions are unverified. Install Python 3.12 with venv support before starting.
-Run this Bash sequence from the repository root. Make is optional convenience
-only; it was unavailable on the verification host, so its targets are UNVERIFIED.
-The existing Make targets use repository output paths and are not substitutes for
-this isolated sequence.
+Run this Bash sequence from the repository root. It is a separate developer
+verification flow. The newcomer Make targets (`make help`, `make setup`,
+`make check` and `make demo`) are a narrower convenience path: help
+prints instructions, setup creates `.venv`, check validates only the
+Alpha snapshot with the decision ledger, and demo additionally renders UGR-15
+and a loss manifest into a fresh temporary directory. Neither checks source
+mapping accuracy or release hashes. The draft Markdown example is a historical
+render with pending source mappings, not approved educational or legal content.
+
+The older `make test` target runs isolated technical-staging preparation and the
+committed-overlay E2E runner's five implemented summary gates, without replaying
+migration or supplying the E2E ledger argument. It writes reports in the
+checkout. The older `make render` target also writes in the checkout. Neither is a
+substitute for the isolated sequence below.
 
 The runner writes some reports relative to its working directory even when
 `--out-summary` is supplied. Copy only its required inputs and scripts to a fresh
