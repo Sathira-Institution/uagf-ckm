@@ -137,14 +137,14 @@ def test_local_foundations_evidence_separates_locator_from_description(tmp_path)
     ("A &amp; B", " "), ("</table>", ""), ("<h2>", "<h2>5. Other</h2><h2>"),
 ])
 def test_foundations_rejects_ambiguous_or_invalid_input(old, new):
-    from review_foundations import parse_source
+    from tools.review.review_foundations import parse_source
 
     with pytest.raises(ValueError):
         parse_source(foundations_html().replace(old, new).encode())
 
 
 def test_foundations_requires_one_complete_source():
-    from review_foundations import parse_source
+    from tools.review.review_foundations import parse_source
 
     raw = foundations_html().encode()
     for invalid in (b"", raw + raw, raw[:raw.rindex(b"<tr>")] + b"</table>"):
@@ -154,7 +154,7 @@ def test_foundations_requires_one_complete_source():
 
 def test_foundations_does_not_normalize_changed_wording():
     from migrate_ckm import DOMAIN_CANON
-    from review_foundations import compare_source
+    from tools.review.review_foundations import compare_source
 
     raw = foundations_html(8).replace(DOMAIN_CANON["DOM-GOV"], "Changed.").encode()
     view = {f"domains/{k}.yaml": {"id": k, "label": "A & B", "concern_statement": v}
@@ -207,7 +207,7 @@ def test_triage_preserves_pending_evidence(triage_review):
                                   "new_scope", "new_input", "wrong_pointer", "empty"])
 def test_triage_refuses_drift_even_with_same_counts(triage_review, fault):
     from copy import deepcopy
-    from review_triage import annotate
+    from tools.review.review_triage import annotate
 
     review = deepcopy(triage_review)
     rows = review["fields"]
@@ -304,7 +304,7 @@ def test_sandbox_observed_section_is_provisional(tmp_path):
                                    "wrong_original", "jurisdiction"])
 def test_sandbox_rejects_scope_drift(sandbox_review, fault):
     from copy import deepcopy
-    from review_sandbox import check_scope
+    from tools.review.review_sandbox import check_scope
 
     trial = deepcopy(sandbox_review["sandbox"])
     delta = trial["replay_to_trial"]
@@ -332,7 +332,7 @@ def test_sandbox_rejects_scope_drift(sandbox_review, fault):
 def test_sandbox_refuses_unexpected_unesco_edge_without_mutation(bad):
     from copy import deepcopy
     from reconcile_ckm import load_dataset
-    from review_sandbox import REQUIREMENT, trial_copy
+    from tools.review.review_sandbox import REQUIREMENT, trial_copy
 
     # Only the ten domain records and the two UNESCO-related records are needed here.
     from migrate_ckm import DOMAIN_CANON
@@ -361,7 +361,7 @@ def test_sandbox_graph_explains_status_differences_without_masking_them(sandbox_
 
 @pytest.mark.parametrize("fault", ["extra", "missing", "wrong_status"])
 def test_sandbox_fails_on_unexplained_graph_change(fault):
-    from review_sandbox import graph_review
+    from tools.review.review_sandbox import graph_review
     before = {"d": {"type": "Domain", "id": "DOM-X", "status": "published"}}
     replay = {"d": dict(before["d"], status="proposed")}
     if fault == "extra":
@@ -418,7 +418,7 @@ def test_lifecycle_keeps_both_views_and_all_gates(lifecycle_report, sandbox_revi
 def test_lifecycle_rejects_broken_chain(sandbox_review, fault):
     from copy import deepcopy
     from reconcile_ckm import load_dataset
-    from review_lifecycle import reconcile_lifecycle
+    from tools.review.review_lifecycle import reconcile_lifecycle
     report = deepcopy(sandbox_review)
     rows = report["sandbox"]["lifecycle"]
     entry = next(r for r in rows if r["id"] == "DOM-FAIRNESS")
@@ -452,7 +452,7 @@ def test_lifecycle_rejects_broken_chain(sandbox_review, fault):
 def test_lifecycle_rejects_altered_archive(tmp_path, relative):
     import shutil
     from reconcile_ckm import load_dataset
-    from review_lifecycle import verify_archive
+    from tools.review.review_lifecycle import verify_archive
     root = tmp_path / "archive"
     shutil.copytree(ROOT / "ckm-2.0.0-alpha", root)
     base = load_dataset(root)
@@ -485,7 +485,7 @@ def test_policy_trial_preserves_prior_evidence_and_held_fields(lifecycle_report)
 def policy_inputs():
     from tempfile import TemporaryDirectory
     from reconcile_ckm import load_dataset, merged_view
-    from review_sandbox import trial_copy
+    from tools.review.review_sandbox import trial_copy
     with TemporaryDirectory() as work:
         result = run("migrate_ckm.py", "--mode", "diagnostic", "--out", work + "/raw",
                      "--report", work + "/report.json")
@@ -499,8 +499,8 @@ def policy_inputs():
                                     "activation", "escalation", "extra", "verification"])
 def test_policy_rejects_unintended_change(lifecycle_report, policy_inputs, fault):
     from copy import deepcopy
-    from review_policy import check_policy, policy_copy
-    from review_sandbox import REF
+    from tools.review.review_policy import check_policy, policy_copy
+    from tools.review.review_sandbox import REF
     original, committed = policy_inputs
     copy = deepcopy(original)
     policy = policy_copy(original, committed)
