@@ -7,9 +7,9 @@
 
 An open public-good initiative by [Sathira Institution](https://sathira.institute).
 
-**[Open UAGF Explorer · Interactive Alpha](https://explorer.sathira.institute/#UGR-015)** · [ภาษาไทย](https://explorer.sathira.institute/?lang=th#UGR-015)
+**[Explorer temporarily paused for accuracy review · พักใช้งานเพื่อตรวจความถูกต้อง](https://explorer.sathira.institute/)** · [Pages notice](https://uagf.sathira.institute/explorer/)
 
-Explore 33 requirements, follow their connections, and inspect suggested evidence directly in your browser. All source mappings are pending review. No installation required. This is an exploration prototype, not an institutional release approval. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
+The public interactive Alpha is temporarily paused. You can still inspect the historical Alpha records on GitHub without installation. All 90 source mappings remain pending and do not establish verified legal duties. Institutional release remains BLOCKED. See the [public-surface QA and deployment limits](docs/reviews/explorer-ptp-2026-12-30.md).
 
 [Read the UGR-15 source record](./ckm-2.0.0-alpha/requirements/UGR-15.yaml) · [Validate the snapshot](#2-validate-the-alpha-snapshot) · [Read the operator guide](./docs/GUIDE.md)
 
@@ -107,7 +107,7 @@ For reproducible checks, follow the [isolated verification guide](./docs/GUIDE.m
 
 ## Project status
 
-**Alpha — available for exploration, experimentation, and technical review.** Institutional release remains pending.
+**Alpha — historical records available for inspection and technical review; public interactive Explorer paused.** Institutional release remains BLOCKED.
 
 - All 90 source mappings in the Alpha snapshot are pending verification.
 - The committed view passes its scoped checks. A fresh migration still produces undeclared JSON-LD differences. See [reconciliation and authority checks](./docs/reconciliation-and-authority-gate.md).
