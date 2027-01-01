@@ -93,6 +93,7 @@ function contrast(fg, bg) {
         }
         await p.getByRole('button',{name:'ภาษาไทย'}).click();
         assert.equal(await p.locator('html').getAttribute('lang'),'th');
+        await p.locator('.historical-record summary').click();
         assert.match(await p.locator('.statement').innerText(),/Deepfake content/);
         if (mobile) await p.getByRole('button',{name:'ค้นหา',exact:true}).click();
         const searchColors=await p.locator('.search').evaluate(el=>[

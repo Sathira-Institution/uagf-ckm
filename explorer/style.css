@@ -95,7 +95,7 @@ h3 svg{color:#007565}
 .facts p,li,.sources p,dialog p{color:#405968;font-size:1rem;line-height:1.58}
 ol{margin:4px 0;padding-left:20px}
 .source{border-bottom:1px solid var(--border);padding:15px 0;flex-wrap:wrap}
-.source span{color:#805519;background:#fff5df;border-radius:5px;padding:3px 7px;font-size:.875rem}
+.source>span{color:#805519;background:#fff5df;border-radius:5px;padding:3px 7px;font-size:.875rem}
 .sources>p{padding:14px 0}
 .source a,footer a,dialog a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:550}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;margin-top:15px;padding-top:20px}
@@ -199,3 +199,78 @@ article{container-type:inline-size}
 #feedback-form button[type="submit"],dialog button[data-action^="choose-profile:"]{background:var(--teal);color:white;padding:10px;border-radius:7px}
 textarea:focus-visible,pre:focus-visible{outline:3px solid #388add;outline-offset:1px}
 dialog section{border-top:1px solid #dce6e5;padding:12px 0}
+
+/* Beginner-first navigation: editorial views over the unchanged Alpha snapshot. */
+.guided .workspace{grid-template-columns:minmax(0,1fr)}
+.guided #library{display:none!important}
+.guided main{background:#f7fafa}
+.guide-page{max-width:1040px;padding:25px 5% 40px;overflow-wrap:anywhere}
+.guide-page h1{line-height:1.22;margin:.5rem 0 .9rem}
+.guide-eyebrow{font-size:.9rem;color:var(--teal);font-weight:700;letter-spacing:.01em}
+.guide-lead{font-size:1.08rem;line-height:1.65;color:#385361;max-width:720px}
+.guide-page p{margin:.55rem 0}
+.guide-questions{display:grid;grid-template-columns:1fr;gap:10px;margin:17px 0;padding:0}
+.guide-questions>div,.guide-build>section,.guide-example{background:white;border:1px solid #d2e2df;border-radius:10px;padding:15px}
+.guide-questions dt,.guide-status dt{font-weight:750;color:#103d40;font-size:1.04rem}
+.guide-questions dd,.guide-status dd{margin:5px 0 0;color:#405968;line-height:1.6}
+.guide-heading{margin:24px 0 12px;font-size:1.25rem}
+.guide-routes{display:grid;grid-template-columns:1fr;gap:10px;margin:0;width:100%}
+.guide-routes a.guide-link{display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;text-align:start;background:white;border:1px solid var(--control-border);border-radius:10px;padding:15px;min-height:88px;line-height:1.5;color:var(--ink);font-size:1rem;text-decoration:none}
+.guide-routes a.guide-link:hover,.guide-routes a.guide-link:focus-visible{background:#e4f4ef}
+.guide-routes strong,.guide-description{display:block}
+.guide-routes .guide-description{font-weight:400;color:#405968;margin:3px 0}
+.guide-icon{display:grid!important;place-items:center;min-width:38px;height:38px;border-radius:8px;color:#006e62;background:#ddf2ed}
+.guide-icon svg{width:22px;height:22px}
+.guide-page .guide-routes a span{display:block}
+.guide-link,.beginner-return{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;padding:8px 12px;border:1px solid var(--control-border);border-radius:7px;line-height:1.45;color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.guide-primary{background:#006e62;color:white;border-color:#006e62;text-decoration:none}
+.guide-primary:hover{background:#005149;color:white}
+.guide-back,.beginner-return{border:0;padding:4px 0;margin-bottom:6px;font-size:.94rem}
+.guide-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.guide-build{display:grid;gap:12px;margin:16px 0;grid-template-columns:1fr}
+.guide-build section{display:flex;flex-direction:column;align-items:flex-start}
+.guide-build .guide-primary{margin-top:auto}
+.guide-warning{background:#fff4db;color:#694014;padding:12px 14px;border-radius:8px}
+.guide-example{margin:20px 0 14px}
+.guide-status{margin:28px 0 12px;background:white;border:1px solid #d2e2df;border-radius:10px;padding:16px}
+.guide-status h2{font-size:1.15rem}
+.guide-status dl{margin:8px 0}
+.guide-status dl>div{border-top:1px solid #d2e2df;padding:10px 0}
+.guide-status dt span{font-weight:400;font-size:.9rem}
+.guide-status a{text-decoration:underline;color:var(--teal)}
+.guide-blocked{color:#754715;margin:10px 0}
+.guide-page footer{background:transparent}
+.walkthrough{scroll-margin-top:12px}
+.walkthrough h3:focus{outline:3px solid #388add;outline-offset:3px}
+@media(min-width:600px){.guide-routes,.guide-build{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.guide-questions,.guide-exercises{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.guide-page .guide-routes a.guide-link{display:flex}.guide-page .guide-routes a span{display:block}.guide-page{padding:16px 5% 32px}}
+
+.guide-preview-status{color:#754715;background:#fff4db;border-radius:7px;padding:7px 10px;font-size:.92rem;font-weight:650;line-height:1.45}
+
+/* Phase 2: explicit historical-review boundary and mobile path entry. */
+.historical-record{margin:16px 0 10px;padding:12px 14px;border:1px solid #d3dfdc;border-radius:8px;background:#f7faf9}
+.historical-record h2{font-size:1rem;color:#103f42}
+.historical-statement-note,.historical-detail-note{margin:.45rem 0;color:#754715;font-size:.94rem}
+.historical-detail-note{padding:10px 0 0}
+.historical-citation{display:block;color:#405968;overflow-wrap:anywhere;font-size:.94rem}
+.historical-citation strong{color:#754715}
+.citation-warning{color:#754715;font-weight:600}
+.historical-citation[data-citation-state="mismatch"] .citation-warning{color:#a12d27}
+.citations-intro,.connection-note{margin:.55rem 0}
+.learning-note{display:block;border-left:4px solid #006e62;padding:12px 14px;background:#edf6f2;color:#103f42}
+.learning-note p{margin:.45rem 0}
+.guide-jump{min-height:44px;background:#006e62;color:white;padding:8px 14px;border-radius:7px;font-weight:650}
+.guide-jump:hover{background:#005149;color:white}
+#start-paths{scroll-margin-top:12px}
+#start-paths:focus{outline:3px solid #388add;outline-offset:3px}
+
+.catalog-note{margin:8px 0;font-size:.88rem}
+
+.reader-guidance{margin:12px 0;padding:12px 14px;background:#fff4db;border-radius:8px;color:#694014;font-size:.94rem}
+.reader-guidance p{margin:.4rem 0}.reader-guidance a{color:var(--teal);text-decoration:underline}
+
+/* Raw archival fields require deliberate disclosure, never default learning text. */
+.historical-record summary,.raw-history summary{cursor:pointer;display:list-item;padding:.7rem .8rem;border:1px solid #687e83;border-radius:6px;font-weight:650;color:#174b4b;background:#fff}
+.raw-history{padding:.25rem 0 1rem}
+.raw-history[open] summary,.historical-record details[open] summary{margin-bottom:.7rem}

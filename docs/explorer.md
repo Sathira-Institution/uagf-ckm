@@ -63,3 +63,15 @@ See [the PTP review and reproducible verification record](reviews/explorer-ptp-2
 ## Illustrative P2 draft views
 
 The separate stacked P2 proposal adds AI Agent and Generative AI shortlists, synthetic rehearsal fixtures and a feedback-draft form. Read [the P2 review handoff](reviews/explorer-p2-draft.md) for selection rules, evidence limits, reproduction and issue routing. This is an editorial proposal, not ratified governance content or an authorized deployment.
+
+## Beginner-first candidate (separate Draft)
+
+The proposed Start here, Learn, Build and Practice paths make the existing Alpha knowledge accessible to newcomers while preserving Explore, direct requirement links and the same pinned CKM. See [beginner UX review and real-user acceptance plan](reviews/explorer-beginner-draft.md). This candidate is not authorization to publish, approve a mapping, or certify compliance.
+
+## Phase 2 closure and accuracy boundary (Draft)
+
+See [Phase 2 candidate review](reviews/explorer-phase2-closure.md): plain-language journeys, historical-only display, pinned bilingual review cautions, navigation/accessibility fixes and exact-head regression. Content/source approval and publication authority remain separate.
+
+### Historical review integrity (candidate)
+
+The beginner Draft binds the existing 33 requirements and 90 historical source occurrences to a separately pinned review register. Exact text and source references remain historical, pending records, not legal duties or verified supporting evidence. Open the historical disclosure intentionally to inspect raw wording; illustrative paths and examples are questions only. JSON retains the original selected fields and adds a separate `editorial_review` scope/limitations envelope. Integrity mismatch blocks educational display, source rendering and export. See [Phase 2 closure notes](reviews/explorer-phase2-closure.md); this is not substantive review acceptance or publication authority. Offline browser use requires Web Crypto for integrity and session storage for language persistence across document reloads; external issuer and GitHub links require connectivity.
